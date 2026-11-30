@@ -1,191 +1,115 @@
-<section class="test-creation-wrapper">
-  <!-- test-creation.component.html -->
-  <div class="test-creation-container">
-    <div class="form-header">
-      <h2>Create New Test</h2>
-      <p class="subtitle">
-        Configure your test parameters and question selection
-      </p>
+<div class="ec-page ct">
+  <div class="ec-page-head">
+    <div>
+      <h1>Create a test</h1>
+      <p>Name it, choose how the questions are picked, and set when you'll sit it.</p>
     </div>
+  </div>
 
-    <form [formGroup]="testForm">
-      <!-- Question Filter Section -->
-      <div class="form-section card">
-        <div class="section-header">
-          <h3>Question Filters</h3>
-          <div class="divider"></div>
+  <form [formGroup]="testForm" class="ct-form">
+    <!-- 1. Name and time -->
+    <section class="ct-card">
+      <header class="ct-card__head">
+        <span class="ct-step" [class.done]="basicsDone">1</span>
+        <div>
+          <h2>Name and time</h2>
+          <p>Start right away or schedule it for later.</p>
         </div>
-
-        <div class="row gutter">
-          <div class="col-md-3 col-sm-6">
-            <div class="form-group">
-              <label class="form-label">Level</label>
-              <nz-select
-                class="form-select"
-                formControlName="level"
-                nzAllowClear
-              >
-                <nz-option
-                  *ngFor="let level of getDataOFquestionlevelVar"
-                  [nzValue]="level.questionLevelId"
-                  [nzLabel]="level.questionLevel"
-                >
-                </nz-option>
-              </nz-select>
-            </div>
-          </div>
-
-          <div class="col-md-3 col-sm-6">
-            <div class="form-group">
-              <label class="form-label">Type</label>
-              <nz-select
-                class="form-select"
-                formControlName="type"
-                nzAllowClear
-              >
-                <nz-option
-                  *ngFor="let type of getDataOFquestiontypeVar"
-                  [nzValue]="type.questionTypeId"
-                  [nzLabel]="type.questionType"
-                >
-                </nz-option>
-              </nz-select>
-            </div>
-          </div>
-
-          <div class="col-md-3 col-sm-6">
-            <div class="form-group">
-              <label class="form-label">Used</label>
-              <nz-select
-                class="form-select"
-                formControlName="used"
-                nzAllowClear
-              >
-                <nz-option nzLabel="Used" nzValue="True"></nz-option>
-                <nz-option nzLabel="Not Used" nzValue="False"></nz-option>
-              </nz-select>
-            </div>
-          </div>
-
-          <div class="col-md-3 col-sm-6">
-            <div class="form-group">
-              <label class="form-label">Previously Asked</label>
-              <nz-select
-                class="form-select"
-                formControlName="asked"
-                nzAllowClear
-              >
-                <nz-option nzLabel="Asked" nzValue="True"></nz-option>
-                <nz-option nzLabel="Not Asked" nzValue="False"></nz-option>
-              </nz-select>
-            </div>
-          </div>
-        </div>
+      </header>
+      <div class="ct-grid">
+        <label class="ct-field ct-field--wide">
+          <span>Test name</span>
+          <input nz-input formControlName="testName" placeholder="For example: Kinematics revision" maxlength="80" />
+          <small class="ct-err" *ngIf="testForm.get('testName')?.invalid && testForm.get('testName')?.touched">Give the test a name.</small>
+        </label>
+        <label class="ct-field">
+          <span>Date</span>
+          <input type="date" [min]="minDate" class="form-control" formControlName="testDate" />
+        </label>
+        <label class="ct-field">
+          <span>Starts at</span>
+          <input type="time" class="form-control" formControlName="startTime" />
+        </label>
+        <label class="ct-field">
+          <span>Ends at</span>
+          <input type="time" class="form-control" formControlName="endTime" />
+        </label>
       </div>
-      <div class="row">
-        <div class="form-group">
-          <label for="testName">Test Name:</label>
-          <input
-            id="testName"
-            nz-input
-            formControlName="testName"
-            placeholder="Enter test name"
-          />
-          <div
-            *ngIf="
-              testForm.get('testName')?.invalid &&
-              testForm.get('testName')?.touched
-            "
-          >
-            <nz-alert
-              nzType="error"
-              nzMessage="Test name is required"
-            ></nz-alert>
-          </div>
-        </div>
-
-        <div class="form-group col-sm-3 mt-3">
-          <label for="testDate">Test Date:</label>
-          <input
-            type="date"
-            [min]="minDate"
-            id="testDate"
-            class="form-control"
-            formControlName="testDate"
-          />
-        </div>
-
-        <div class="form-group col-sm-3 mt-3">
-          <label for="testType">Test Type:</label>
-          <nz-select
-            id="testType"
-            formControlName="testType"
-            (ngModelChange)="onTestTypeChange($event)"
-            placeholder="Select a test type"
-          >
-            <nz-option
-              *ngFor="let type of testTypes"
-              [nzValue]="type"
-              [nzLabel]="type"
-            ></nz-option>
-          </nz-select>
-          <div
-            *ngIf="
-              testForm.get('testType')?.invalid &&
-              testForm.get('testType')?.touched
-            "
-          >
-            <nz-alert
-              nzType="error"
-              nzMessage="Test Type is required"
-            ></nz-alert>
-          </div>
-        </div>
-
-        <div class="form-group col-sm-3 mt-3">
-          <label for="startTime">Test startTime:</label>
-          <input
-            id="startTime"
-            class="form-control"
-            type="time"
-            formControlName="startTime"
-            placeholder="Enter startTime"
-          />
-          <div
-            *ngIf="
-              testForm.get('startTime')?.invalid &&
-              testForm.get('startTime')?.touched
-            "
-          >
-            <nz-alert
-              nzType="error"
-              nzMessage="Start Time is required"
-            ></nz-alert>
-          </div>
-        </div>
-
-        <div class="form-group col-sm-3 mt-3">
-          <label for="endTime">Test endTime:</label>
-          <input
-            id="endTime"
-            class="form-control"
-            type="time"
-            formControlName="endTime"
-            placeholder="Enter endTime"
-          />
-          <div
-            *ngIf="
-              testForm.get('endTime')?.invalid &&
-              testForm.get('endTime')?.touched
-            "
-          >
-            <nz-alert
-              nzType="error"
-              nzMessage="End Time is required"
-            ></nz-alert>
-          </div>
-        </div>
+      <div class="ct-quick">
+        <span class="ct-quick__label">Start now, for</span>
+        <button type="button" *ngFor="let m of quickDurations" (click)="startNow(m)" [class.on]="quickPicked === m">
+          {{ durationText(m) }}
+        </button>
+        <span class="ct-quick__dur" *ngIf="durationLabel" [class.bad]="durationLabel === 'Ends before it starts'">{{ durationLabel }}</span>
       </div>
+    </section>
+
+    <!-- 2. How questions are picked -->
+    <section class="ct-card">
+      <header class="ct-card__head">
+        <span class="ct-step" [class.done]="!!testForm.get('testType')?.value">2</span>
+        <div>
+          <h2>How should the questions be picked?</h2>
+          <p>Each type asks for different details in the next step.</p>
+        </div>
+      </header>
+      <div class="ct-types" role="radiogroup" aria-label="Test type">
+        <label class="ct-type" *ngFor="let t of testTypeOptions" [class.on]="testForm.get('testType')?.value === t.value">
+          <input type="radio" formControlName="testType" [value]="t.value" (change)="onTestTypeChange(t.value)" />
+          <strong>{{ t.label }}</strong>
+          <span>{{ t.hint }}</span>
+        </label>
+      </div>
+      <small class="ct-err" *ngIf="testForm.get('testType')?.invalid && testForm.get('testType')?.touched">Choose a test type.</small>
+
+      <details class="ct-filters" [open]="activeFilterCount > 0">
+        <summary>
+          <ec-icon name="filter" [size]="15"></ec-icon>
+          Narrow down the question pool
+          <em *ngIf="activeFilterCount">{{ activeFilterCount }} on</em>
+          <span class="ct-filters__opt">Optional</span>
+        </summary>
+        <div class="ct-grid ct-grid--4">
+          <label class="ct-field">
+            <span>Difficulty</span>
+            <nz-select formControlName="level" nzAllowClear nzPlaceHolder="Any">
+              <nz-option *ngFor="let level of getDataOFquestionlevelVar" [nzValue]="level.questionLevelId" [nzLabel]="level.questionLevel"></nz-option>
+            </nz-select>
+          </label>
+          <label class="ct-field">
+            <span>Question type</span>
+            <nz-select formControlName="type" nzAllowClear nzPlaceHolder="Any">
+              <nz-option *ngFor="let type of getDataOFquestiontypeVar" [nzValue]="type.questionTypeId" [nzLabel]="type.questionType"></nz-option>
+            </nz-select>
+          </label>
+          <label class="ct-field">
+            <span>Seen before</span>
+            <nz-select formControlName="used" nzAllowClear nzPlaceHolder="Either">
+              <nz-option nzLabel="Used in a test" nzValue="True"></nz-option>
+              <nz-option nzLabel="Never used" nzValue="False"></nz-option>
+            </nz-select>
+          </label>
+          <label class="ct-field">
+            <span>Past-year questions</span>
+            <nz-select formControlName="asked" nzAllowClear nzPlaceHolder="Either">
+              <nz-option nzLabel="Asked in a past exam" nzValue="True"></nz-option>
+              <nz-option nzLabel="Not asked before" nzValue="False"></nz-option>
+            </nz-select>
+          </label>
+        </div>
+      </details>
+    </section>
+
+    <!-- 3. Questions -->
+    <section class="ct-card" *ngIf="testForm.get('testType')?.value; else pickType">
+      <header class="ct-card__head">
+        <span class="ct-step">3</span>
+        <div>
+          <h2>Choose the questions</h2>
+          <p>{{ selectedType?.detail }}</p>
+        </div>
+      </header>
+      <div class="ct-body">
       <div
         *ngIf="testForm.get('testType')?.value === 'Create Topic Wise Test'"
         class="topic-wise-test"
@@ -210,7 +134,7 @@
         </div>
         <!-- Subject Selection -->
         <div class="form-group">
-          <label for="subjectId">Subject:</label>
+          <label for="subjectId">Subject</label>
           <nz-select
             id="subjectId"
             formControlName="subjectId"
@@ -228,7 +152,7 @@
 
         <!-- Chapter Selection -->
         <div class="form-group" *ngIf="selectedSubject">
-          <label for="chapterId">Chapter:</label>
+          <label for="chapterId">Chapter</label>
           <nz-select
             id="chapterId"
             formControlName="chapterId"
@@ -377,7 +301,7 @@
         </div>
         <!-- Subject Selection -->
         <div class="form-group">
-          <label for="subjectId">Subject:</label>
+          <label for="subjectId">Subject</label>
           <nz-select
             id="subjectId"
             formControlName="subjectId"
@@ -395,7 +319,7 @@
 
         <!-- Total Questions Input -->
         <div class="form-group">
-          <label for="totalQuestions">Total Questions:</label>
+          <label for="totalQuestions">Total Questions</label>
           <input
             id="totalQuestions"
             type="number"
@@ -408,7 +332,7 @@
 
         <!-- Chapter Weightage Display -->
         <div *ngIf="chaptersArray.length > 0" class="chapters-weightage">
-          <label>Chapter-wise Question Distribution:</label>
+          <label>Chapter-wise Question Distribution</label>
           <div [formArrayName]="'chapters'">
             <div
               *ngFor="let chapter of chaptersArray.controls; let i = index"
@@ -591,7 +515,7 @@
 
         <!-- Subject Selection -->
         <div class="form-group">
-          <label for="subjectId">Subject:</label>
+          <label for="subjectId">Subject</label>
           <nz-select
             id="subjectId"
             formControlName="subjectId"
@@ -623,7 +547,7 @@
 
         <!-- Chapter Selection with Question Counts -->
         <div *ngIf="chaptersArray.length > 0" class="chapters-section">
-          <label>Previous Year Questions by Chapter:</label>
+          <label>Previous Year Questions by Chapter</label>
           <div [formArrayName]="'chapters'" class="chapters-grid">
             <div
               *ngFor="let chapter of chaptersArray.controls; let i = index"
@@ -637,7 +561,7 @@
                   }}</span>
                 </div>
                 <div class="question-input">
-                  <label [for]="'pyqQuestionCount-' + i">Questions:</label>
+                  <label [for]="'pyqQuestionCount-' + i">Questions</label>
                   <input
                     [id]="'pyqQuestionCount-' + i"
                     type="number"
@@ -690,7 +614,7 @@
 
         <!-- Subject Selection -->
         <div class="form-group">
-          <label for="subjectId">Subject:</label>
+          <label for="subjectId">Subject</label>
           <nz-select
             id="subjectId"
             formControlName="subjectId"
@@ -849,7 +773,7 @@
         </div>
         <!-- Subject Selection -->
         <div class="form-group">
-          <label for="subjectId">Subject:</label>
+          <label for="subjectId">Subject</label>
           <nz-select
             id="subjectId"
             formControlName="subjectId"
@@ -1000,7 +924,7 @@
         </div>
         <!-- Subject Selection -->
         <div class="form-group">
-          <label for="subjectId">Subject:</label>
+          <label for="subjectId">Subject</label>
           <nz-select
             id="subjectId"
             formControlName="subjectId"
@@ -1037,7 +961,7 @@
           <!-- Level Controls -->
           <div class="level-controls">
             <div class="level-group">
-              <label for="easyCount">Easy Questions:</label>
+              <label for="easyCount">Easy Questions</label>
               <input
                 id="easyCount"
                 type="number"
@@ -1049,7 +973,7 @@
             </div>
 
             <div class="level-group">
-              <label for="mediumCount">Medium Questions:</label>
+              <label for="mediumCount">Medium Questions</label>
               <input
                 id="mediumCount"
                 type="number"
@@ -1061,7 +985,7 @@
             </div>
 
             <div class="level-group">
-              <label for="hardCount">Hard Questions:</label>
+              <label for="hardCount">Hard Questions</label>
               <input
                 id="hardCount"
                 type="number"
@@ -1091,16 +1015,28 @@
           </div>
         </div>
       </div>
-      <div class="form-actions">
-        <button
-          nz-button
-          nzType="primary"
-          (click)="saveTest()"
-          [disabled]="testForm.invalid"
-        >
-          Save Test
-        </button>
       </div>
-    </form>
-  </div>
-</section>
+    </section>
+    <ng-template #pickType>
+      <div class="ct-card ct-card--ghost">
+        <span class="ct-step">3</span>
+        <span>Pick a test type above, then choose the questions here.</span>
+      </div>
+    </ng-template>
+
+    <div class="ct-bar">
+      <div class="ct-bar__info">
+        <ng-container *ngIf="testForm.valid; else missing">
+          <strong>{{ testForm.get('testName')?.value }}</strong>
+          <span>{{ selectedType?.label }} · {{ testForm.get('testDate')?.value | date: 'EEE d MMM' }},
+            {{ testForm.get('startTime')?.value }}–{{ testForm.get('endTime')?.value }}</span>
+        </ng-container>
+        <ng-template #missing>
+          <strong>Almost there</strong>
+          <span>Still needed: {{ missingFields.join(', ') }}</span>
+        </ng-template>
+      </div>
+      <button type="button" class="btn btn-primary btn-lg" (click)="saveTest()" [disabled]="testForm.invalid">Save test</button>
+    </div>
+  </form>
+</div>

@@ -83,6 +83,87 @@ export class TestComponent {
     'Create Random Test',
     'Level Wise Test'
   ];
+
+  // ---------- UI v2 helpers (presentation only) ----------
+  testTypeOptions = [
+    { value: 'Create Chapter Wise Test', label: 'One chapter', hint: 'Questions from a single chapter', detail: 'Pick a subject, then set how many questions come from the chapters you want.' },
+    { value: 'Create Topic Wise Test', label: 'Topics', hint: 'Choose topics inside a chapter', detail: 'Pick the class, subject and chapter, then set a count for each topic.' },
+    { value: 'Create Subject Wise Test', label: 'Whole subject', hint: 'Spread across a subject', detail: 'Pick a subject, then set how many questions come from each chapter.' },
+    { value: 'Create Group Wise Test', label: 'Several subjects', hint: 'One paper, many subjects', detail: 'Choose subjects and how many questions each chapter gives.' },
+    { value: 'Create Weightage Wise Test', label: 'Exam weightage', hint: 'Chapters weighted like the real exam', detail: 'Pick a subject and a total; chapters are split by their exam weightage.' },
+    { value: 'Create PYQ Wise Test', label: 'Past-year questions', hint: 'Only questions asked before', detail: 'Pick a subject, then how many past-year questions per chapter.' },
+    { value: 'Create Numerical Wise Test', label: 'Numericals', hint: 'Only numerical questions', detail: 'Pick a subject, then how many numericals per chapter.' },
+    { value: 'Create Theoretical Wise Test', label: 'Theory', hint: 'Only theory questions', detail: 'Pick a subject, then how many theory questions per chapter.' },
+    { value: 'Level Wise Test', label: 'By difficulty', hint: 'Set easy, medium and hard', detail: 'Pick a subject and chapters, then how many easy, medium and hard questions.' },
+    { value: 'Create Random Test', label: 'Surprise me', hint: 'A random mix from your syllabus', detail: 'Pick a subject and how many questions; we choose them at random.' },
+  ];
+  quickDurations = [30, 60, 90, 180];
+  quickPicked: number | null = null;
+
+  get selectedType() {
+    const v = this.testForm?.get('testType')?.value;
+    return this.testTypeOptions.find((t) => t.value === v) || null;
+  }
+
+  get basicsDone(): boolean {
+    return ['testName', 'testDate', 'startTime', 'endTime'].every((k) => this.testForm?.get(k)?.valid);
+  }
+
+  get activeFilterCount(): number {
+    return ['level', 'type', 'used', 'asked'].filter((k) => {
+      const v = this.testForm?.get(k)?.value;
+      return v !== null && v !== undefined && v !== '';
+    }).length;
+  }
+
+  get missingFields(): string[] {
+    const names: Record<string, string> = {
+      testName: 'a name',
+      testType: 'a test type',
+      testDate: 'a date',
+      startTime: 'a start time',
+      endTime: 'an end time',
+    };
+    const missing = Object.keys(names).filter((k) => this.testForm?.get(k)?.invalid).map((k) => names[k]);
+    return missing.length ? missing : ['the question counts'];
+  }
+
+  get durationLabel(): string {
+    const s = this.testForm?.get('startTime')?.value;
+    const e = this.testForm?.get('endTime')?.value;
+    if (!s || !e) return '';
+    const [sh, sm] = String(s).split(':').map(Number);
+    const [eh, em] = String(e).split(':').map(Number);
+    const mins = eh * 60 + em - (sh * 60 + sm);
+    if (isNaN(mins)) return '';
+    if (mins <= 0) return 'Ends before it starts';
+    return `${this.durationText(mins)} long`;
+  }
+
+  durationText(m: number): string {
+    if (m < 60) return `${m} min`;
+    const h = Math.floor(m / 60);
+    const r = m % 60;
+    return r ? `${h} h ${r} min` : `${h} ${h === 1 ? 'hour' : 'hours'}`;
+  }
+
+  /** Fill today's date and a start/end time from now. */
+  startNow(minutes: number): void {
+    const pad = (n: number) => String(n).padStart(2, '0');
+    const now = new Date();
+    const start = new Date(now.getTime() + 60 * 1000);
+    let end = new Date(start.getTime() + minutes * 60 * 1000);
+    if (end.getDate() !== start.getDate()) {
+      end = new Date(start);
+      end.setHours(23, 59, 0, 0);
+    }
+    this.testForm.patchValue({
+      testDate: `${start.getFullYear()}-${pad(start.getMonth() + 1)}-${pad(start.getDate())}`,
+      startTime: `${pad(start.getHours())}:${pad(start.getMinutes())}`,
+      endTime: `${pad(end.getHours())}:${pad(end.getMinutes())}`,
+    });
+    this.quickPicked = minutes;
+  }
   // Add this to your existing interfaces and properties
   weightageConfigs: any;
   // = [
