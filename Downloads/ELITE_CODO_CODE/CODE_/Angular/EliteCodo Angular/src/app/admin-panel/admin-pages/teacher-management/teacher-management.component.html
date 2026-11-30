@@ -1,6 +1,6 @@
-<mat-card class="m-2 p-3">
-    <h3 class="text-center form-heaading" style="color: var(--ec-accent-ink);">Teacher Management*</h3>
-</mat-card>
+<div class="ec-page-head ec-mgmt-head">
+  <h1>Teachers</h1>
+</div>
 
 
 <div class="container-fluid">
@@ -86,31 +86,29 @@
                     <ng-container matColumnDef="edit">
                         <th mat-header-cell *matHeaderCellDef mat-sort-header> Action </th>
                         <td mat-cell *matCellDef="let element">
-                            <button style="background: var(--ec-accent);color: white;" type="button" class="btn mx-1"
+                            <button type="button" class="btn ec-act "
                                 title="Edit teacher" (click)="edit(element.id,myDialog)">
                                 <i class="fa fa-pencil-square"></i>
                             </button>
-                            <button style="background: var(--ec-accent);color: white;" type="button" class="btn mx-1"
+                            <button type="button" class="btn ec-act "
                                 title="Access Management" (click)="seeStandard(element.id)">
                                 <i class="fa fa-plus-circle" aria-hidden="true"></i>
                             </button>
                             <!-- Active/Inactive Toggle Button -->
-                            <button *ngIf="element.status === 'inactive'" style="background: var(--ec-success);color: white;"
-                                type="button" class="btn mx-1" title="Activate Teacher"
+                            <button *ngIf="element.status === 'inactive'" type="button" class="btn ec-act " title="Activate Teacher"
                                 (click)="updateStatus(element.id, true)">
                                 <i class="fa fa-check-circle" aria-hidden="true"></i> Activate
                             </button>
 
-                            <button *ngIf="element.status === 'Active'" style="background: var(--ec-danger);color: white;"
-                                type="button" class="btn mx-1" title="Deactivate Teacher"
+                            <button *ngIf="element.status === 'Active'" type="button" class="btn ec-act ec-act--danger" title="Deactivate Teacher"
                                 (click)="updateStatus(element.id, false)">
                                 <i class="fa fa-times-circle" aria-hidden="true"></i> Deactivate
                             </button>
-                            <!-- <button style="background: var(--ec-warning);color: white;" type="button" class="btn mx-1"
+                            <!-- <button type="button" class="btn ec-act "
                                 title="Change Password" (click)="ChangePassword(element.id,changePassword)">
                                 <i class="fa fa-unlock-alt" aria-hidden="true"></i>
                             </button> -->
-                            <button style="background: var(--ec-danger);color: white;" type="button" class="btn mx-1"
+                            <button type="button" class="btn ec-act ec-act--danger"
                                 title="Delete Teacher" (click)="deleteTeacher(element.id)">
                                 <i class="fa fa-trash" aria-hidden="true"></i>
                             </button>

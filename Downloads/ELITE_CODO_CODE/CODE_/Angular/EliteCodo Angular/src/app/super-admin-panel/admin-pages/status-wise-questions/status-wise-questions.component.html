@@ -10,9 +10,9 @@
 
 <ng-container *ngIf="!loading && !errorMsg">
 
-    <mat-card class="m-2 p-3">
-        <h3 class="text-center form-heaading" style="color: var(--ec-accent-ink);">View {{questionStatus}} Questions*</h3>
-    </mat-card>
+    <div class="ec-page-head ec-mgmt-head">
+  <h1>{{questionStatus}} questions</h1>
+</div>
 
     <div class="question-card" *ngFor="let question of paginatedQuestions">
         <!-- Column 1 -->

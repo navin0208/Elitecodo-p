@@ -129,13 +129,13 @@
                                             <i class="fa fa-address-card" aria-hidden="true"></i>
                                         </button>
                                         <button *ngIf="data.status === 'inactive'"
-                                            style="background: var(--ec-success);color: white;" type="button" class="btn mx-1"
+                                            type="button" class="btn ec-act "
                                             title="Activate Teacher" (click)="updateStatus(data.id, true)">
                                             <i class="fa fa-check-circle" aria-hidden="true"></i> Activate
                                         </button>
 
                                         <button *ngIf="data.status === 'Active'"
-                                            style="background: var(--ec-danger);color: white;" type="button" class="btn mx-1"
+                                            type="button" class="btn ec-act ec-act--danger"
                                             title="Deactivate Teacher" (click)="updateStatus(data.id, false)">
                                             <i class="fa fa-times-circle" aria-hidden="true"></i> Deactivate
                                         </button>

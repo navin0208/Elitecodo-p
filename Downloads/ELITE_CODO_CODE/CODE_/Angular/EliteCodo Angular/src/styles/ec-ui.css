@@ -655,3 +655,57 @@ kbd,
 .ec-app.is-bare .ec-scrim { display: none; }
 .ec-app.is-bare .ec-content { padding: 0; }
 .ec-app.is-bare .ec-watermark { left: 0; top: 0; }
+
+/* ================= Management pages (lists of students, teachers, chapters…) ================= */
+.ec-mgmt-head { margin: 0.25rem 0 1.25rem; }
+.ec-mgmt-head h1 { margin: 0; }
+.mat-mdc-card {
+  box-shadow: none !important;
+  border: 1px solid var(--ec-border);
+  border-radius: var(--ec-radius-lg) !important;
+  background: var(--ec-surface) !important;
+}
+.btn.ec-act,
+[data-ec-act] {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  height: 32px;
+  min-width: 32px;
+  padding: 0 0.55rem !important;
+  margin: 2px !important;
+  border: 1px solid var(--ec-border-strong) !important;
+  background: var(--ec-surface) !important;
+  color: var(--ec-text-2) !important;
+  border-radius: var(--ec-radius-sm) !important;
+  font-size: 0.8rem !important;
+  font-weight: 600;
+  line-height: 1;
+  box-shadow: none !important;
+}
+.btn.ec-act:hover,
+[data-ec-act]:hover {
+  border-color: var(--ec-accent) !important;
+  background: var(--ec-accent-soft) !important;
+  color: var(--ec-accent-ink) !important;
+}
+.btn.ec-act--danger,
+[data-ec-act='danger'] { color: var(--ec-danger) !important; }
+.btn.ec-act--danger:hover,
+[data-ec-act='danger']:hover {
+  border-color: #fecaca !important;
+  background: var(--ec-danger-soft) !important;
+  color: var(--ec-danger) !important;
+}
+td:has(.ec-act),
+td:has([data-ec-act]) { white-space: nowrap; }
+/* Keep row actions visible when a wide table scrolls sideways */
+td:has(.ec-act),
+td:has([data-ec-act]) {
+  position: sticky;
+  right: 0;
+  z-index: 1;
+  background: var(--ec-surface) !important;
+  box-shadow: -10px 0 10px -10px rgba(20, 16, 12, 0.18);
+}

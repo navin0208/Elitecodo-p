@@ -1,6 +1,6 @@
-<mat-card class="m-2 p-3">
-    <h3 class="text-center form-heaading" style="color: var(--ec-accent-ink);">Standard Management*</h3>
-</mat-card>
+<div class="ec-page-head ec-mgmt-head">
+  <h1>Standards</h1>
+</div>
 
 
 <div class="container-fluid">
@@ -71,7 +71,7 @@
                     <ng-container matColumnDef="edit">
                         <th mat-header-cell *matHeaderCellDef mat-sort-header> Action </th>
                         <td mat-cell *matCellDef="let element">
-                            <button style="background: var(--ec-accent);color: white;" type="button" class="btn "
+                            <button data-ec-act="plain" type="button" class="btn "
                                 title="Edit teacher" (click)="edit(element.standardId,myDialog)">
                                 <i class="fa fa-pencil-square"></i>
                             </button>

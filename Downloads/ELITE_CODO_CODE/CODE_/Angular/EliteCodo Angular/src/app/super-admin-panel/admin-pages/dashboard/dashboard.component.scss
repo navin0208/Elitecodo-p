@@ -1559,3 +1559,62 @@ $border-radius-lg: 16px;
     margin: 0;
   }
 }
+/* ---------- UI v2 ---------- */
+.dashboard-container { padding: 0 !important; background: transparent !important; max-width: 1280px; margin: 0 auto; }
+.sa-counts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+.sa-count {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--ec-border);
+  border-radius: var(--ec-radius-lg);
+  background: var(--ec-surface);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s var(--ec-ease);
+
+  &:hover { border-color: var(--ec-accent); }
+  strong { font-size: 1.75rem; font-weight: 750; letter-spacing: -0.03em; line-height: 1.1; color: var(--ec-text); }
+}
+.sa-count__label { font-size: 0.82rem; font-weight: 600; color: var(--ec-text-2); }
+.sa-count__bar {
+  display: block;
+  width: 100%;
+  height: 5px;
+  margin: 0.45rem 0 0.25rem;
+  border-radius: 3px;
+  background: var(--ec-surface-3);
+  overflow: hidden;
+
+  i { display: block; height: 100%; background: var(--ec-success); border-radius: 3px; }
+}
+.sa-count__meta { font-size: 0.75rem; color: var(--ec-text-3); }
+
+/* Section headings: plain, no coloured bars */
+.chart-header h3, .chart-header h2, .sales-header h3, .sales-header h2, .section-header h3, .section-header h2 {
+  color: var(--ec-text) !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  padding-left: 0 !important;
+  border-left: 0 !important;
+}
+.chart-header h3::before, .chart-header h2::before, .sales-header h3::before, .sales-header h2::before,
+.section-header h3::before, .section-header h2::before { display: none !important; }
+.tab-btn {
+  background: transparent !important;
+  color: var(--ec-text-2) !important;
+  border: 1px solid var(--ec-border) !important;
+  box-shadow: none !important;
+}
+.tab-btn.active {
+  background: var(--ec-accent-soft) !important;
+  color: var(--ec-accent-ink) !important;
+  border-color: var(--ec-accent-soft-2) !important;
+}
