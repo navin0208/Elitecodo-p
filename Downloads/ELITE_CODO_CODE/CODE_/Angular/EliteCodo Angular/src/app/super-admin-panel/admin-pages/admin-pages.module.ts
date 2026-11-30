@@ -90,6 +90,7 @@ import { AllAcceptedQuestionsComponent } from './all-accepted-questions/all-acce
 import { AdminManagementComponent } from './admin-management/admin-management.component';
 import { RoleNotificationComponent } from './role-notification/role-notification.component';
 import { ReportOfQuestionComponent } from './report-of-question/report-of-question.component';
+import { UiModule } from '../../ui/ui.module';
 
 @NgModule({
   declarations: [
@@ -126,6 +127,7 @@ import { ReportOfQuestionComponent } from './report-of-question/report-of-questi
     ReportOfQuestionComponent
   ],
   imports: [
+    UiModule,
     CommonModule,
     AdminPagesRoutingModule,
     MatTableModule,

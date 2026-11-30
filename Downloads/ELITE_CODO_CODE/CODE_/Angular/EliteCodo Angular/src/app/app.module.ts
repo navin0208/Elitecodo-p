@@ -17,6 +17,7 @@ import { ToastrModule } from 'ngx-toastr';
 import { HomeComponent } from './home/home.component';
 import { NzTabsModule } from 'ng-zorro-antd/tabs';
 import { MatDialogModule } from '@angular/material/dialog';
+import { UiModule } from './ui/ui.module';
 registerLocaleData(en);
 
 @NgModule({
@@ -26,6 +27,7 @@ registerLocaleData(en);
     
   ],
   imports: [
+    UiModule,
     BrowserModule,
     AppRoutingModule,
     FormsModule,

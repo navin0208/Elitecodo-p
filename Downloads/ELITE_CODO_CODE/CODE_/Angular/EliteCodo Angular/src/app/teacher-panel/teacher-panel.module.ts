@@ -14,6 +14,7 @@ import { NzDropDownModule } from 'ng-zorro-antd/dropdown';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { NzTabsModule } from 'ng-zorro-antd/tabs';
 import { NotificationsComponent } from './notifications/notifications.component';
+import { UiModule } from '../ui/ui.module';
 // import { SafePipe } from './teacher-panel-master/safe.pipe';
 @NgModule({
   declarations: [
@@ -25,6 +26,7 @@ import { NotificationsComponent } from './notifications/notifications.component'
   ],
   
   imports: [
+    UiModule,
     CommonModule,
     TeacherPanelRoutingModule,
     NzDropDownModule,

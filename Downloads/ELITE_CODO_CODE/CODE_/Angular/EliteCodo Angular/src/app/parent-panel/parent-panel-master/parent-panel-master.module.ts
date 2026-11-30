@@ -87,6 +87,7 @@ import { NzTimePickerModule } from 'ng-zorro-antd/time-picker';
 import { NzSegmentedModule } from 'ng-zorro-antd/segmented';
 import { NotificationComponent } from './notification/notification.component';
 import { PCompleteComponent } from './p-complete/p-complete.component';
+import { UiModule } from '../../ui/ui.module';
 
 @NgModule({
   declarations: [
@@ -99,6 +100,7 @@ import { PCompleteComponent } from './p-complete/p-complete.component';
     PCompleteComponent
   ],
   imports: [
+    UiModule,
     CommonModule,
     ParentPanelMasterRoutingModule,
     FormsModule,

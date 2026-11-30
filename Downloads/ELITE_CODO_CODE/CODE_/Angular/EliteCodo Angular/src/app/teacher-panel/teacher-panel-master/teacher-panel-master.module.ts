@@ -112,6 +112,7 @@ import { SafePipe } from './safe.pipe';
 import { AllOfflineTestComponent } from './all-offline-test/all-offline-test.component';
 import { RoleNotificationComponent } from './role-notification/role-notification.component';
 import { TesttopicComponent } from './testtopic/testtopic.component';
+import { UiModule } from '../../ui/ui.module';
 
 @NgModule({
   declarations: [
@@ -151,6 +152,7 @@ import { TesttopicComponent } from './testtopic/testtopic.component';
     TesttopicComponent,
   ],
   imports: [
+    UiModule,
     CommonModule,
     TeacherPanelMasterRoutingModule,
     FormsModule,

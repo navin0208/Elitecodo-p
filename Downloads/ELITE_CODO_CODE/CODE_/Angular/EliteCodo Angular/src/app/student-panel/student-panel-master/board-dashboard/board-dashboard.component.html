@@ -1,61 +1,136 @@
-<!-- <div class="col-md-3 text-center bg-light board_custom_option" (click)="routToBoardDash('exam-marks-distribution')">
-      <div class="img">
-        <img src="../../../../assets/images/BoardsImage/result_icon.png" style="height: clamp(100px, 180px, 180px)"
-          alt="" />
-      </div>
-
-      <div class="image-title py-2">Exam Result</div>
-    </div> -->
-
-<!-- Upload Content -->
-
-<!-- <div class="col-md-3 text-center bg-light board_custom_option" (click)="routToBoardDash('upload-content')">
-            <div class="img">
-                <img src="../../../../assets/images/BoardsImage/upload.jpg" style="height:clamp(100px, 180px, 180px)"
-                    alt="">
-            </div>
-
-            <div class="image-title py-2">
-                Upload Content
-            </div>
-        </div> -->
-
-<!-- <div class="col-md-3 text-center bg-light board_custom_option" (click)="routToBoardDash('question-bank')">
-      <div class="img">
-        <img src="../../../../assets/images/BoardsImage/question-bank.jpg" style="height: clamp(100px, 180px, 180px)"
-          alt="" />
-      </div>
-
-      <div class="image-title py-2">Question Bank</div>
-    </div> -->
-
-
-<!-- <div class="col-md-3 text-center bg-light board_custom_option" (click)="routToBoardDash('Formulae')">
-      <div class="img">
-        <img src="../../../../assets/images/BoardsImage/formulae.jpg" style="height: clamp(100px, 180px, 180px)"
-          alt="" />
-      </div>
-
-      <div class="image-title py-2">Formulae</div>
-    </div> -->
-
-<!-- dashboard.component.html -->
-<div class="dashboard-container" [ngStyle]="{ 'background-color': http.getBackgroundColor() }">
-  <div class="dashboard-header">
-    <h1>Learning Dashboard</h1>
-    <p>Manage your educational journey in one place</p>
+<div class="ec-page">
+  <div class="ec-page-head">
+    <div>
+      <h1>{{ greeting }}, {{ firstName }}</h1>
+      <p *ngIf="!loading && stats.taken">You've taken {{ stats.taken }} {{ stats.taken === 1 ? 'test' : 'tests' }} for {{ board }}. Your average is {{ stats.average }}%.</p>
+      <p *ngIf="!loading && !stats.taken">This is your space for {{ board }}. Start with a short practice test to see where you stand.</p>
+      <p *ngIf="loading">Loading your progress for {{ board }}…</p>
+    </div>
+    <div class="ec-page-head__actions">
+      <button type="button" class="btn btn-outline-secondary" (click)="go('join-test')">
+        <ec-icon name="play" [size]="15"></ec-icon><span class="ms-2">Join a test</span>
+      </button>
+      <button type="button" class="btn btn-primary" (click)="go('test')">
+        <ec-icon name="plus" [size]="16"></ec-icon><span class="ms-2">Create a test</span>
+      </button>
+    </div>
   </div>
 
-  <div class="cards-container">
-    <div class="card-item" *ngFor="let card of dashboardCards" (click)="routToBoardDash(card.route)"
-      [ngClass]="{'card-highlighted': card.highlighted}">
-      <div class="card-icon">
-        <img [src]="card.image" [alt]="card.title">
+  <div class="ec-stats">
+    <div class="ec-stat">
+      <span class="ec-tint ec-tint--neutral"><ec-icon name="file"></ec-icon></span>
+      <div><div class="ec-stat__value ec-num">{{ loading ? '–' : stats.taken }}</div><div class="ec-stat__label">Tests taken</div></div>
+    </div>
+    <div class="ec-stat">
+      <span class="ec-tint ec-tint--info"><ec-icon name="chart"></ec-icon></span>
+      <div><div class="ec-stat__value ec-num">{{ loading || !stats.taken ? '–' : stats.average + '%' }}</div><div class="ec-stat__label">Average score</div></div>
+    </div>
+    <div class="ec-stat">
+      <span class="ec-tint"><ec-icon name="trophy"></ec-icon></span>
+      <div><div class="ec-stat__value ec-num">{{ loading || !stats.taken ? '–' : stats.best + '%' }}</div><div class="ec-stat__label">Best score</div></div>
+    </div>
+    <div class="ec-stat">
+      <span class="ec-tint ec-tint--success"><ec-icon name="check"></ec-icon></span>
+      <div><div class="ec-stat__value ec-num">{{ loading ? '–' : stats.passed }}</div><div class="ec-stat__label">Passed</div></div>
+    </div>
+  </div>
+
+  <div class="ec-feature" *ngIf="upcoming.length; else practiceNudge">
+    <div class="bd-date">
+      <span>{{ upcoming[0].testDate | date: 'EEE' }}</span>
+      <strong>{{ upcoming[0].testDate | date: 'd' }}</strong>
+      <span>{{ upcoming[0].testDate | date: 'MMM' }}</span>
+    </div>
+    <div class="ec-feature__body">
+      <h2>{{ upcoming[0].testName }}</h2>
+      <p>
+        {{ upcoming[0].startTime | slice: 0:5 }}–{{ upcoming[0].endTime | slice: 0:5 }}
+        · {{ upcoming[0].questionCount }} questions
+        <ng-container *ngIf="upcoming[0].subjectName?.length"> · {{ upcoming[0].subjectName.join(', ') }}</ng-container>
+        <ng-container *ngIf="upcoming.length > 1"> · {{ upcoming.length - 1 }} more scheduled</ng-container>
+      </p>
+    </div>
+    <div class="ec-feature__actions">
+      <button type="button" class="btn btn-primary" (click)="go('join-test')">Open scheduled tests</button>
+    </div>
+  </div>
+  <ng-template #practiceNudge>
+    <div class="ec-feature">
+      <span class="bd-mark"><ec-icon name="target" [size]="22"></ec-icon></span>
+      <div class="ec-feature__body">
+        <h2>No test scheduled right now</h2>
+        <p>Build your own: pick chapters or topics, choose the number of questions and start when you're ready.</p>
       </div>
-      <div class="card-content">
-        <h3>{{card.title}}</h3>
-        <p>{{card.description}}</p>
+      <div class="ec-feature__actions">
+        <button type="button" class="btn btn-primary" (click)="go('test')">Create a practice test</button>
       </div>
+    </div>
+  </ng-template>
+
+  <div class="ec-grid-2">
+    <section class="ec-card">
+      <div class="ec-card__head">
+        <h2>Recent results</h2>
+        <a *ngIf="results.length" (click)="go('exam-marks-distribution')" role="button">View all</a>
+      </div>
+      <div *ngIf="loading" class="bd-loading">
+        <span class="bd-sk" *ngFor="let i of [1, 2, 3]"></span>
+      </div>
+      <div class="table-responsive" *ngIf="!loading && results.length">
+        <table class="table bd-table">
+          <thead>
+            <tr><th>Test</th><th>Date</th><th class="text-end">Score</th><th>Result</th></tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let r of results | slice: 0:6">
+              <td>
+                <span class="bd-test">{{ r.name }}</span>
+                <span class="bd-sub">{{ r.type }}</span>
+              </td>
+              <td class="ec-muted">{{ r.date | date: 'd MMM' }}</td>
+              <td class="text-end ec-num">
+                <strong>{{ r.percentage }}%</strong>
+                <span class="bd-sub">{{ r.obtained }}/{{ r.total }}</span>
+              </td>
+              <td><span class="ec-pill" [ngClass]="'ec-pill--' + tone(r)">{{ r.status || '—' }}</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="ec-empty" *ngIf="!loading && !results.length">
+        <span class="ec-tint ec-tint--neutral"><ec-icon name="trophy"></ec-icon></span>
+        <h3>No results yet</h3>
+        <p>Your marks show up here after you submit your first test.</p>
+      </div>
+    </section>
+
+    <div class="bd-side">
+      <section class="ec-card">
+        <div class="ec-card__head"><h2>Practice and learn</h2></div>
+        <div class="ec-rows">
+          <button type="button" class="ec-row" *ngFor="let s of practice" (click)="go(s.route, s.query)">
+            <span class="ec-tint ec-tint--sm ec-tint--neutral"><ec-icon [name]="s.icon" [size]="17"></ec-icon></span>
+            <span class="ec-row__main">
+              <span class="ec-row__title">{{ s.title }}</span>
+              <span class="ec-row__sub">{{ s.description }}</span>
+            </span>
+            <span class="ec-row__end"><ec-icon name="chevron-right" [size]="16"></ec-icon></span>
+          </button>
+        </div>
+      </section>
+      <section class="ec-card">
+        <div class="ec-card__head"><h2>Results and help</h2></div>
+        <div class="ec-rows">
+          <button type="button" class="ec-row" *ngFor="let s of help" (click)="go(s.route, s.query)">
+            <span class="ec-tint ec-tint--sm ec-tint--neutral"><ec-icon [name]="s.icon" [size]="17"></ec-icon></span>
+            <span class="ec-row__main">
+              <span class="ec-row__title">{{ s.title }}</span>
+              <span class="ec-row__sub">{{ s.description }}</span>
+            </span>
+            <span class="ec-row__end"><ec-icon name="chevron-right" [size]="16"></ec-icon></span>
+          </button>
+        </div>
+      </section>
     </div>
   </div>
 </div>

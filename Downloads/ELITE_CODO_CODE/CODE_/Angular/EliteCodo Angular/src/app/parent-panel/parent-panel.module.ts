@@ -5,6 +5,7 @@ import { ParentPanelRoutingModule } from './parent-panel-routing.module';
 import { ParentPanelComponent } from './parent-panel/parent-panel.component';
 import { NavbarComponent } from './navbar/navbar.component';
 import { BackgroundThemeComponent } from './background-theme/background-theme.component';
+import { UiModule } from '../ui/ui.module';
 
 
 @NgModule({
@@ -14,6 +15,7 @@ import { BackgroundThemeComponent } from './background-theme/background-theme.co
     BackgroundThemeComponent
   ],
   imports: [
+    UiModule,
     CommonModule,
     ParentPanelRoutingModule
   ]

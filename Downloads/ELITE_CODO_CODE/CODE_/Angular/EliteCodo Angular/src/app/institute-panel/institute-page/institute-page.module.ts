@@ -57,6 +57,7 @@ import { ParentManagementComponent } from './parent-management/parent-management
 import { AssignStandardWisedataComponent } from './assign-standard-wisedata/assign-standard-wisedata.component';
 import { ReportsComponent } from './reports/reports.component';
 import { AssignStandardWiseDataToStudentComponent } from './assign-standard-wise-data-to-student/assign-standard-wise-data-to-student.component';
+import { UiModule } from '../../ui/ui.module';
 
 @NgModule({
   declarations: [
@@ -69,6 +70,7 @@ import { AssignStandardWiseDataToStudentComponent } from './assign-standard-wise
     AssignStandardWiseDataToStudentComponent
   ],
   imports: [
+    UiModule,
     CommonModule,
     InstitutePageRoutingModule,
     NzDropDownModule,

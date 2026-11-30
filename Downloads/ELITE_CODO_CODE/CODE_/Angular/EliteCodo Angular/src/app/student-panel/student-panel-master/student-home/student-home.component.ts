@@ -10,7 +10,7 @@ import { Observable } from 'rxjs';
 @Component({
   selector: 'app-student-home',
   templateUrl: './student-home.component.html',
-  styleUrls: ['./student-home.component.scss', '../../../../assets/css/loading.css'],
+  styleUrls: ['./student-home.component.scss'],
   animations: [
     trigger('fadeInOut', [
       transition(':enter', [
@@ -36,9 +36,25 @@ export class StudentHomeComponent {
   ngOnInit(): void {
     this.fetchExams();
   }
-  routToBoardDash(board: any) {
-    console.log({ board });
+  failed: Record<string, boolean> = {};
+  lastExam = localStorage.getItem('ec.lastExam') || '';
 
+  get firstName(): string {
+    const n = (sessionStorage.getItem('userFullName') || '').trim();
+    return n && n !== 'null' ? n.split(/\s+/)[0] : 'there';
+  }
+
+  get greeting(): string {
+    const h = new Date().getHours();
+    return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+  }
+
+  initials(name: string): string {
+    return (name || '?').replace(/[^A-Za-z0-9 ]/g, ' ').trim().split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+  }
+
+  routToBoardDash(board: any) {
+    try { localStorage.setItem('ec.lastExam', board.entranceExamName); } catch { /* ignore */ }
     sessionStorage.setItem('entranceExamIdOfStudent', board.entranceExamId);
     this.route.navigateByUrl(`student/${board.entranceExamName}/dashboard`)
   }
@@ -123,7 +139,6 @@ export class StudentHomeComponent {
   }
 
   refreshExams(): void {
-    this.toastr.info('Retrying...', 'Please wait');
     this.fetchExams();
   }
 }

@@ -1,117 +1,131 @@
-import { Component, inject } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { MainURL } from 'src/app/ConfigUrl/config';
 import { HttpmethodsService } from 'src/app/share-services/httpMethodService/httpmethods.service';
-import { animate, style, transition, trigger } from '@angular/animations';
-interface DashboardCard {
+
+interface Shortcut {
   title: string;
   description: string;
-  image: string;
+  icon: string;
   route: string;
-  highlighted?: boolean;
+  query?: Record<string, any>;
 }
+
+interface ResultRow {
+  name: string;
+  type: string;
+  date: string;
+  percentage: number;
+  obtained: number;
+  total: number;
+  status: string;
+}
+
 @Component({
   selector: 'app-board-dashboard',
   templateUrl: './board-dashboard.component.html',
   styleUrls: ['./board-dashboard.component.scss'],
-  animations: [
-    trigger('cardAnimation', [
-      transition(':enter', [
-        style({ opacity: 0, transform: 'translateY(20px)' }),
-        animate(
-          '0.3s ease-out',
-          style({ opacity: 1, transform: 'translateY(0)' })
-        ),
-      ]),
-    ]),
-  ],
 })
-export class BoardDashboardComponent {
-  dashboardCards: DashboardCard[] = [
-    {
-      title: 'Study Resources',
-      description: 'Access learning materials, textbooks, and guides',
-      image: '../../../../assets/images/BoardsImage/study_resources.png',
-      route: 'study_resources',
-      highlighted: true,
-    },
-    {
-      title: 'Question bank',
-      description:
-        'Explore a comprehensive collection of questions and answers for effective exam preparation',
-      image: '../../../../assets/images/BoardsImage/question-bank.jpg',
-      route: 'question-bank',
-      highlighted: true,
-    },
-    {
-      title: 'Create Tests',
-      description:
-        'Create and take custom mock tests for practice and self-assessment',
-      image: '../../../../assets/images/BoardsImage/tests.jpg',
-      route: 'test',
-      highlighted: true,
-    },
-    {
-      title: 'Join Test',
-      description: 'Participate in scheduled and Mock examinations',
-      image: '../../../../assets/images/BoardsImage/join.jpg',
-      route: 'join-test',
-      highlighted: true,
-    },
-    {
-      title: 'Exam Results',
-      description: 'View your performance and grade distribution',
-      image: '../../../../assets/images/BoardsImage/tests3.jpg',
-      route: 'exam-marks-distribution',
-      highlighted: true,
-    },
-    {
-      title: 'Communication',
-      description: 'Connect with instructors',
-      image: '../../../../assets/images/BoardsImage/communication.jpg',
-      route: 'communication',
-      highlighted: true,
-    },
-    {
-      title: 'Important Questions',
-      description: 'Connect with instructors',
-      image:
-        '../../../../assets/images/BoardsImage/important-question-bank.jpg',
-      route: `important-questions?studentId=${sessionStorage.getItem(
-        'studentId'
-      )}`,
-      highlighted: true,
-    },
-    {
-      title: 'Feedback',
-      description: 'Submit and review course evaluations',
-      image: '../../../../assets/images/BoardsImage/feedbacak.png',
-      route: 'student-feedback-managment',
-      highlighted: true,
-    },
-  ];
-  route = inject(Router);
+export class BoardDashboardComponent implements OnInit {
+  router = inject(Router);
   activateROut = inject(ActivatedRoute);
   http = inject(HttpmethodsService);
-  ReactWebPage = MainURL.ReactWeb;
-  BackgroundColor: any;
 
-  routToBoardDash(board: any) {
-    console.log({ board });
+  board = '';
+  loading = true;
+  results: ResultRow[] = [];
+  upcoming: any[] = [];
+  stats = { taken: 0, average: 0, best: 0, passed: 0 };
 
-    const boardName = this.activateROut.snapshot.paramMap.get('name');
-    this.route.navigateByUrl(`student/${boardName}/${board}`);
-    let studentID = sessionStorage.getItem('studentId');
-    this.BackgroundColor = localStorage.getItem('backgroundColor');
-    let modiField = this.BackgroundColor ? this.BackgroundColor.replace('#', '') : 'default';
-    console.log(modiField);
+  practice: Shortcut[] = [
+    { title: 'Question bank', description: 'Every approved question for this exam', icon: 'database', route: 'question-bank' },
+    { title: 'Important questions', description: 'Questions your teachers marked', icon: 'star', route: 'important-questions' },
+    { title: 'Study resources', description: 'Notes, PDFs and videos', icon: 'book', route: 'study_resources' },
+  ];
+  help: Shortcut[] = [
+    { title: 'All results', description: 'Marks by test and subject', icon: 'trophy', route: 'exam-marks-distribution' },
+    { title: 'Messages', description: 'Talk to your teachers', icon: 'message', route: 'communication' },
+    { title: 'Feedback', description: 'Tell us what to fix', icon: 'flag', route: 'student-feedback-managment' },
+  ];
 
-    if (board == 'AddQuestion') {
-      window.location.href = `${this.ReactWebPage}/create-question/${modiField}/${studentID}`;
-    } else if (board == 'ViewQuestions') {
-      window.location.href = `${this.ReactWebPage}/question-list/${modiField}/${studentID}`;
-    } else if (board == 'test') {
-      this.route.navigate([`/student/${boardName}/test`]);
+  get firstName(): string {
+    const n = (sessionStorage.getItem('userFullName') || '').trim();
+    return n && n !== 'null' ? n.split(/\s+/)[0] : 'there';
+  }
+
+  get greeting(): string {
+    const h = new Date().getHours();
+    return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+  }
+
+  ngOnInit(): void {
+    this.board = this.activateROut.snapshot.paramMap.get('name') || '';
+    this.important();
+    this.load();
+  }
+
+  private important(): void {
+    this.practice[1].query = { studentId: sessionStorage.getItem('studentId') };
+  }
+
+  private load(): void {
+    const id = sessionStorage.getItem('studentId');
+    if (!id) {
+      this.loading = false;
+      return;
     }
+    let pending = 2;
+    const done = () => {
+      pending -= 1;
+      if (pending === 0) this.loading = false;
+    };
+    this.http.getRequest(`api/test/getAllTestResult/${id}`).subscribe({
+      next: (res: any) => {
+        const list: any[] = Array.isArray(res) ? res : [];
+        const rows: ResultRow[] = list.map((r) => ({
+          name: r.name || 'Untitled test',
+          type: this.typeLabel(r.semester),
+          date: r.date,
+          percentage: Math.round(Number(r.percentage) || 0),
+          obtained: r.obtainedMarks ?? 0,
+          total: r.totalMarks ?? 0,
+          status: r.status || '',
+        }));
+        rows.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+        this.results = rows;
+        const pct = rows.map((r) => r.percentage);
+        this.stats = {
+          taken: rows.length,
+          average: pct.length ? Math.round(pct.reduce((a, b) => a + b, 0) / pct.length) : 0,
+          best: pct.length ? Math.max(...pct) : 0,
+          passed: rows.filter((r) => /pass/i.test(r.status)).length,
+        };
+        done();
+      },
+      error: () => done(),
+    });
+    this.http.getRequest(`api/test/getStudentIdWiseTests/${id}`).subscribe({
+      next: (res: any) => {
+        const list: any[] = Array.isArray(res) ? res : [];
+        this.upcoming = list.filter((t) => !/ended|completed|expired/i.test(t.status || ''));
+        done();
+      },
+      error: () => done(),
+    });
+  }
+
+  typeLabel(t: string): string {
+    if (!t) return 'Test';
+    return t.replace(/^Create\s+/i, '').replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+  }
+
+  tone(r: ResultRow): string {
+    if (/fail/i.test(r.status)) return 'danger';
+    if (r.percentage >= 75) return 'success';
+    if (r.percentage >= 40) return 'warning';
+    return 'danger';
+  }
+
+  go(route: string, query?: Record<string, any>): void {
+    this.router.navigate([`/student/${this.board}/${route}`], { queryParams: query });
   }
 }

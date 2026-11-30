@@ -1,0 +1,147 @@
+/*
+ * EliteCodo UI v2 — design tokens.
+ * Three themes from the redesign references; Saffron is the default because
+ * it matches the orange in the EliteCodo logo. The theme is set on <html>
+ * as data-ec-theme and remembered per browser (see EcThemeService).
+ */
+
+:root,
+:root[data-ec-theme='saffron'] {
+  --ec-font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --ec-accent: #ea580c;
+  --ec-accent-hover: #c2410c;
+  --ec-accent-soft: #fff1e6;
+  --ec-accent-soft-2: #ffe2c7;
+  --ec-accent-ink: #c2410c;
+  --ec-on-accent: #ffffff;
+
+  --ec-bg: #f5f4ef;
+  --ec-surface: #ffffff;
+  --ec-surface-2: #faf9f6;
+  --ec-surface-3: #f1f0eb;
+  --ec-border: #e9e7e0;
+  --ec-border-strong: #d7d4cb;
+
+  --ec-text: #1c1917;
+  --ec-text-2: #57534e;
+  --ec-text-3: #8a847c;
+
+  --ec-ink: #231f1c;
+  --ec-ink-2: #36312d;
+  --ec-ink-text: #f5f1ec;
+  --ec-ink-muted: #b7aea5;
+
+  --ec-highlight: #fff4dc;
+  --ec-highlight-ink: #8a4b08;
+
+  --ec-radius-sm: 8px;
+  --ec-radius: 10px;
+  --ec-radius-lg: 14px;
+  --ec-radius-xl: 18px;
+}
+
+:root[data-ec-theme='blue'] {
+  --ec-font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --ec-accent: #1d4ed8;
+  --ec-accent-hover: #1e40af;
+  --ec-accent-soft: #edf3ff;
+  --ec-accent-soft-2: #dbe7fe;
+  --ec-accent-ink: #1d4ed8;
+
+  --ec-bg: #f5f7fb;
+  --ec-surface-2: #f8fafd;
+  --ec-surface-3: #eef2f8;
+  --ec-border: #e3e8f0;
+  --ec-border-strong: #cbd3e1;
+
+  --ec-text: #0b1220;
+  --ec-text-2: #475467;
+  --ec-text-3: #8493a8;
+
+  --ec-ink: #0b1b3f;
+  --ec-ink-2: #1a2b57;
+  --ec-ink-text: #eef3ff;
+  --ec-ink-muted: #9fb0d3;
+
+  --ec-highlight: #edf3ff;
+  --ec-highlight-ink: #1d4ed8;
+
+  --ec-radius-sm: 8px;
+  --ec-radius: 10px;
+  --ec-radius-lg: 12px;
+  --ec-radius-xl: 16px;
+}
+
+:root[data-ec-theme='violet'] {
+  --ec-font: 'Outfit', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --ec-accent: #6d28d9;
+  --ec-accent-hover: #5b21b6;
+  --ec-accent-soft: #f1ecfe;
+  --ec-accent-soft-2: #e3d8fd;
+  --ec-accent-ink: #6d28d9;
+
+  --ec-bg: #f1f0f9;
+  --ec-surface-2: #f8f7fd;
+  --ec-surface-3: #efedf8;
+  --ec-border: #e6e3f2;
+  --ec-border-strong: #d1cce8;
+
+  --ec-text: #1b1830;
+  --ec-text-2: #514e69;
+  --ec-text-3: #8a87a3;
+
+  --ec-ink: #1e1b2e;
+  --ec-ink-2: #2e2a44;
+  --ec-ink-text: #f3f0ff;
+  --ec-ink-muted: #b2abd3;
+
+  --ec-highlight: #fff3c4;
+  --ec-highlight-ink: #7a5400;
+
+  --ec-radius-sm: 10px;
+  --ec-radius: 12px;
+  --ec-radius-lg: 16px;
+  --ec-radius-xl: 22px;
+}
+
+:root {
+  --ec-success: #15803d;
+  --ec-success-soft: #dcfce7;
+  --ec-warning: #b45309;
+  --ec-warning-soft: #fef3c7;
+  --ec-danger: #dc2626;
+  --ec-danger-soft: #fee2e2;
+  --ec-info: #0369a1;
+  --ec-info-soft: #e0f2fe;
+
+  --ec-shadow-1: 0 1px 2px rgba(20, 16, 12, 0.05);
+  --ec-shadow-2: 0 1px 2px rgba(20, 16, 12, 0.04), 0 6px 18px -8px rgba(20, 16, 12, 0.12);
+  --ec-shadow-pop: 0 18px 40px -12px rgba(20, 16, 12, 0.25), 0 2px 6px rgba(20, 16, 12, 0.06);
+  --ec-focus: 0 0 0 3px color-mix(in srgb, var(--ec-accent) 22%, transparent);
+
+  --ec-sidebar-w: 248px;
+  --ec-topbar-h: 64px;
+  --ec-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* Institute brand colour (from the account's colour theme), set at runtime */
+  --ec-brand: var(--ec-accent);
+
+  /* Old global names still read by some screens, pointed at the new tokens */
+  --primary-color: var(--ec-accent);
+  --secondary-color: var(--ec-accent-hover);
+  --accent-color: var(--ec-accent);
+  --success-color: var(--ec-success);
+  --warning-color: var(--ec-warning);
+  --danger-color: var(--ec-danger);
+  --light-color: var(--ec-surface-2);
+  --dark-color: var(--ec-text);
+  --background-color: var(--ec-bg);
+  --text-color: var(--ec-text);
+  --card-background: var(--ec-surface);
+  --border-radius: var(--ec-radius-lg);
+  --box-shadow: var(--ec-shadow-2);
+  --transition: all 0.2s var(--ec-ease);
+}

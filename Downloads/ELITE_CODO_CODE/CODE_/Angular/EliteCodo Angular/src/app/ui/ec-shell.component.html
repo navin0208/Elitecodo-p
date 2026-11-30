@@ -1,0 +1,147 @@
+<div class="ec-app" [class.is-collapsed]="collapsed" [class.is-drawer-open]="drawerOpen">
+  <aside class="ec-sidebar" aria-label="Main navigation">
+    <div class="ec-sidebar__brand">
+      <span class="ec-logo" [class.has-img]="brandLogo && !logoFailed">
+        <img *ngIf="brandLogo && !logoFailed" [src]="brandLogo" alt="" (error)="logoFailed = true" />
+        <span *ngIf="!brandLogo || logoFailed">{{ brandInitials }}</span>
+      </span>
+      <span class="ec-sidebar__brand-text">
+        <strong [title]="brandName">{{ brandName }}</strong>
+        <small *ngIf="brandCaption">{{ brandCaption }}</small>
+      </span>
+      <button type="button" class="ec-icon-btn ec-sidebar__close" (click)="drawerOpen = false" aria-label="Close menu">
+        <ec-icon name="x"></ec-icon>
+      </button>
+    </div>
+
+    <nav class="ec-nav">
+      <div class="ec-nav__section" *ngFor="let section of nav">
+        <div class="ec-nav__label" *ngIf="section.label">{{ section.label }}</div>
+        <ng-container *ngFor="let item of section.items">
+          <a *ngIf="item.href; else routed" class="ec-nav__item" [href]="item.href" [title]="item.label">
+            <ec-icon [name]="item.icon"></ec-icon>
+            <span class="ec-nav__text">{{ item.label }}</span>
+            <ec-icon class="ec-nav__ext" name="external" [size]="14"></ec-icon>
+          </a>
+          <ng-template #routed>
+            <a class="ec-nav__item" [routerLink]="item.link" [queryParams]="item.queryParams"
+              routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: !!item.exact }" [title]="item.label">
+              <ec-icon [name]="item.icon"></ec-icon>
+              <span class="ec-nav__text">{{ item.label }}</span>
+            </a>
+          </ng-template>
+        </ng-container>
+      </div>
+    </nav>
+
+    <div class="ec-sidebar__foot">
+      <div class="ec-context" *ngIf="context">
+        <div class="ec-context__label">{{ context.label }}</div>
+        <div class="ec-context__value" [title]="context.value">{{ context.value }}</div>
+        <a *ngIf="context.actionLink" class="ec-context__action" [routerLink]="context.actionLink">
+          {{ context.actionLabel || 'Change' }} <ec-icon name="arrow-right" [size]="14"></ec-icon>
+        </a>
+      </div>
+      <ng-content select="[ecSidebarFoot]"></ng-content>
+    </div>
+  </aside>
+
+  <div class="ec-scrim" (click)="drawerOpen = false"></div>
+
+  <div class="ec-main">
+    <header class="ec-topbar">
+      <button type="button" class="ec-icon-btn ec-topbar__menu" (click)="drawerOpen = true" aria-label="Open menu">
+        <ec-icon name="menu"></ec-icon>
+      </button>
+      <button type="button" class="ec-icon-btn ec-topbar__collapse" (click)="toggleCollapse()"
+        [attr.aria-label]="collapsed ? 'Expand sidebar' : 'Collapse sidebar'" [title]="collapsed ? 'Expand sidebar' : 'Collapse sidebar'">
+        <ec-icon name="sidebar"></ec-icon>
+      </button>
+      <button *ngIf="showBack" type="button" class="ec-icon-btn" (click)="back.emit()" title="Go back" aria-label="Go back">
+        <ec-icon name="arrow-left"></ec-icon>
+      </button>
+
+      <button type="button" class="ec-search" (click)="openPalette()">
+        <ec-icon name="search" [size]="16"></ec-icon>
+        <span>Search pages</span>
+        <kbd>{{ shortcutLabel }}</kbd>
+      </button>
+
+      <div class="ec-topbar__spacer"></div>
+
+      <button *ngIf="showNotifications" type="button" class="ec-icon-btn ec-icon-btn--framed" (click)="notifications.emit()"
+        title="Notifications" aria-label="Notifications">
+        <ec-icon name="bell"></ec-icon>
+      </button>
+
+      <div class="ec-user">
+        <button type="button" class="ec-user__btn" (click)="menuOpen = !menuOpen" [attr.aria-expanded]="menuOpen">
+          <span class="ec-avatar">
+            <img *ngIf="userAvatar && !avatarFailed" [src]="userAvatar" alt="" (error)="avatarFailed = true" />
+            <span *ngIf="!userAvatar || avatarFailed">{{ initials }}</span>
+          </span>
+          <span class="ec-user__text">
+            <strong>{{ displayName }}</strong>
+            <small *ngIf="userRole">{{ userRole }}</small>
+          </span>
+          <ec-icon name="chevron-down" [size]="16" class="ec-user__chev"></ec-icon>
+        </button>
+
+        <div class="ec-menu" *ngIf="menuOpen" role="menu">
+          <div class="ec-menu__head">
+            <strong>{{ displayName }}</strong>
+            <small *ngIf="userRole">{{ userRole }}</small>
+          </div>
+          <div class="ec-menu__group">
+            <div class="ec-menu__label">Colour theme</div>
+            <div class="ec-theme-pick">
+              <button type="button" *ngFor="let t of theme.themes" class="ec-theme-pick__opt"
+                [class.is-on]="theme.current === t.id" (click)="setTheme(t.id)" [attr.aria-pressed]="theme.current === t.id">
+                <span class="ec-theme-pick__dot" [style.background]="t.swatch"></span>
+                {{ t.name }}
+              </button>
+            </div>
+          </div>
+          <button type="button" class="ec-menu__item" (click)="openPalette()">
+            <ec-icon name="search" [size]="16"></ec-icon> Search pages <kbd>{{ shortcutLabel }}</kbd>
+          </button>
+          <button type="button" class="ec-menu__item ec-menu__item--danger" (click)="menuOpen = false; logout.emit()">
+            <ec-icon name="logout" [size]="16"></ec-icon> Log out
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="ec-content">
+      <div class="ec-watermark" *ngIf="watermark" aria-hidden="true">
+        <img [src]="watermark" alt="" onerror="this.parentNode.style.display='none'" />
+      </div>
+      <ng-content></ng-content>
+    </main>
+  </div>
+</div>
+
+<div class="ec-palette" *ngIf="paletteOpen" (click)="closePalette()">
+  <div class="ec-palette__box" (click)="$event.stopPropagation()" role="dialog" aria-label="Search pages">
+    <div class="ec-palette__input">
+      <ec-icon name="search"></ec-icon>
+      <input #paletteInput type="text" [(ngModel)]="query" (ngModelChange)="filter()" (keydown)="paletteKey($event)"
+        placeholder="Go to a page…" autocomplete="off" spellcheck="false" />
+      <kbd>Esc</kbd>
+    </div>
+    <div class="ec-palette__list">
+      <button type="button" *ngFor="let r of results; let i = index" class="ec-palette__item"
+        [class.is-active]="i === activeIndex" (mouseenter)="activeIndex = i" (click)="open(r.item)">
+        <ec-icon [name]="r.item.icon" [size]="16"></ec-icon>
+        <span class="ec-palette__name">{{ r.item.label }}</span>
+        <span class="ec-palette__meta">{{ isRecent(r) ? 'Recent' : r.section }}</span>
+      </button>
+      <div class="ec-palette__empty" *ngIf="!results.length">No page matches “{{ query }}”.</div>
+    </div>
+    <div class="ec-palette__foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> move</span>
+      <span><kbd>Enter</kbd> open</span>
+      <span><kbd>/</kbd> opens this from anywhere</span>
+    </div>
+  </div>
+</div>

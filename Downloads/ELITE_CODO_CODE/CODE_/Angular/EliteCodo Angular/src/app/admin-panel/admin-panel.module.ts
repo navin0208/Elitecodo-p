@@ -11,11 +11,13 @@ import { NzButtonModule } from 'ng-zorro-antd/button';
 import { NzAvatarModule } from 'ng-zorro-antd/avatar';
 import { NzBadgeModule } from 'ng-zorro-antd/badge';
 import { MatDialogModule } from '@angular/material/dialog';
+import { UiModule } from '../ui/ui.module';
 @NgModule({
   declarations: [
     AdminlayoutComponent
   ],
   imports: [
+    UiModule,
     CommonModule,
     AdminPanelRoutingModule,
     IconsProviderModule,

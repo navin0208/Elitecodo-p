@@ -22,6 +22,7 @@ import { PricingComponent } from './pricing/pricing.component';
 import { SignupComponent } from './signup/signup.component';
 import { PlanCustomizerComponent } from './plan-customizer/plan-customizer.component';
 import { SubscriptionSummaryComponent } from './subscription-summary/subscription-summary.component';
+import { UiModule } from '../ui/ui.module';
 // ✅ No need to import guard here - it's providedIn: 'root'
 
 @NgModule({
@@ -40,6 +41,7 @@ import { SubscriptionSummaryComponent } from './subscription-summary/subscriptio
     SubscriptionSummaryComponent
   ],
   imports: [
+    UiModule,
     CommonModule,
     AuthRoutingModule,
     FormsModule,

@@ -11,11 +11,13 @@ import { MatDialogModule } from '@angular/material/dialog';
 
 import { SuperAdminPanelRoutingModule } from './super-admin-panel-routing.module';
 import { AdminlayoutComponent } from './adminlayout/adminlayout.component';
+import { UiModule } from '../ui/ui.module';
 
 
 @NgModule({
   declarations: [AdminlayoutComponent],
   imports: [
+    UiModule,
     CommonModule,
     SuperAdminPanelRoutingModule,
     IconsProviderModule,

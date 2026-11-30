@@ -1,10 +1,5 @@
-<app-navbar></app-navbar>
-<div class="watermark-wrapper">
-    <h1 class="data">
-        <img [src]="watermarkImage" alt="" height="450">
-    </h1>
-</div>
-<div class="make">
-    <router-outlet></router-outlet>
-    <app-background-theme></app-background-theme>
-</div>
+<ec-shell [nav]="nav" [brandName]="brandName" [brandLogo]="logo" brandCaption="Student" [userName]="session.name"
+  userRole="Student" [userAvatar]="session.avatar" [context]="context" [showBack]="showBack" [showNotifications]="true"
+  [watermark]="watermark" (back)="goBack()" (logout)="logout()" (notifications)="openNotifications()">
+  <router-outlet></router-outlet>
+</ec-shell>

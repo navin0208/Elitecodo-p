@@ -82,6 +82,7 @@ import { NzPageHeaderModule } from 'ng-zorro-antd/page-header';
 import { NzSegmentedModule } from 'ng-zorro-antd/segmented';
 import { NzDropDownModule } from 'ng-zorro-antd/dropdown';
 import { ImportantQuestionsComponent } from './important-questions/important-questions.component';
+import { UiModule } from '../../ui/ui.module';
 
 
 @NgModule({
@@ -108,6 +109,7 @@ import { ImportantQuestionsComponent } from './important-questions/important-que
     // FormatTimePipe,
   ],
   imports: [
+    UiModule,
     CommonModule,
     StudentPanelMasterRoutingModule,
     FormsModule,

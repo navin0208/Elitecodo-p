@@ -68,6 +68,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 import { NzEmptyModule } from 'ng-zorro-antd/empty';
 import { NzTagModule } from 'ng-zorro-antd/tag';
 import { NzFormModule } from 'ng-zorro-antd/form';
+import { UiModule } from '../../ui/ui.module';
 
 
 @NgModule({
@@ -91,6 +92,7 @@ import { NzFormModule } from 'ng-zorro-antd/form';
 
   ],
   imports: [
+    UiModule,
     CommonModule,
     AdminPagesRoutingModule,
     MatTableModule,
