@@ -1,92 +1,66 @@
-<!-- Exam Selection Component HTML -->
-<section class="exam-selection">
-  <div class="container">
-    <div class="row justify-content-center">
-      <div class="col-lg-10">
-        <div class="selection-card">
-          <!-- Main Content Area -->
-          <div *ngIf="!emptyErr">
-            <div class="header-section">
-              <h1 class="text-center">Select Your Exam</h1>
-              <button class="refresh-btn" (click)="refreshExams()" [disabled]="loading" title="Refresh exams">
-                <i class="bi bi-arrow-clockwise" [ngClass]="{'spinning': loading}"></i>
-              </button>
-            </div>
+<div class="ec-page sh">
+  <div class="ec-page-head">
+    <div>
+      <h1>{{ greeting }}, {{ firstName }}</h1>
+      <p>Choose the board you're teaching today. Tests, questions and reports are kept per board.</p>
+    </div>
+    <button type="button" class="btn btn-outline-secondary" (click)="refreshExams()" [disabled]="loading">
+      <ec-icon name="refresh" [size]="16" [class.sh-spin]="loading"></ec-icon>
+      <span class="ms-2">Refresh</span>
+    </button>
+  </div>
 
-            <!-- Loading State -->
-            <div *ngIf="loading" class="loading-container">
-              <div class="pulse-loader">
-                <span></span>
-                <span></span>
-                <span></span>
-              </div>
-              <p class="loading-text">Fetching Available Exams...</p>
-            </div>
-
-            <!-- Error Message -->
-            <div *ngIf="errorMsg" class="alert-custom fade show" role="alert">
-              <div class="alert-content">
-                <div class="alert-icon">
-                  <i class="bi bi-exclamation-circle"></i>
-                </div>
-                <div class="alert-message">
-                  <h4>Connection Error</h4>
-                  <p>We couldn't load your exams at this moment. Please check your connection and try again.</p>
-                </div>
-                <div class="alert-actions">
-                  <button class="btn btn-refresh" (click)="refreshExams()">
-                    <i class="bi bi-arrow-clockwise me-2"></i>Retry
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <!-- Exam Cards -->
-            <div *ngIf="!loading && !errorMsg" class="exam-grid">
-              <div class="exam-item" *ngFor="let item of examByTeacher" (click)="routToBoardDash(item)">
-                <div class="exam-card">
-                  <div class="exam-image">
-                    <img [src]="item.image" [alt]="item.entranceExamName" class="img-fluid" onerror="this.onerror=null;this.src='assets/images/elitecodo.png'">
-                  </div>
-                  <div class="exam-details">
-                    <h3>{{item.entranceExamName}}</h3>
-                    <span class="exam-indicator"></span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- No Access Error -->
-
-          <div *ngIf="emptyErr" class="access-error">
-            <div class="error-illustration">
-              <i class="bi bi-lock"></i>
-            </div>
-            <div class="error-content">
-              <h2>Access Required</h2>
-              <p class="user-greeting">Hello, {{getUserName()}}</p>
-              <p class="error-message">Your account needs additional Exam permissions to access the exam portal. Please
-                contact your administrator to set up your access.</p>
-              <div class="error-actions">
-                <!-- <button class="btn btn-primary btn-lg" (click)="contactSupport()">
-                  <i class="bi bi-headset me-2"></i>Contact Support
-                </button> -->
-                <button class="btn btn-outline-secondary btn-lg" (click)="Logout()">
-                  <i class="bi bi-arrow-left me-2"></i>Go Back
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+  <!-- Loading -->
+  <div class="sh-grid" *ngIf="loading">
+    <div class="sh-card sh-card--skeleton" *ngFor="let i of [1, 2, 3]">
+      <span class="sh-sk sh-sk--img"></span>
+      <span class="sh-sk sh-sk--line"></span>
+      <span class="sh-sk sh-sk--short"></span>
     </div>
   </div>
 
-  <!-- Background Animation -->
-  <div class="animated-background">
-    <ul class="circles">
-      <li *ngFor="let i of [1,2,3,4,5,6,7,8,9,10]"></li>
-    </ul>
+  <!-- Could not load -->
+  <div class="ec-card" *ngIf="!loading && errorMsg">
+    <div class="ec-empty">
+      <span class="ec-tint ec-tint--warning"><ec-icon name="alert"></ec-icon></span>
+      <h3>Your boards didn't load</h3>
+      <p>Check your internet connection, then try again.</p>
+      <button type="button" class="btn btn-primary mt-3" (click)="refreshExams()">Try again</button>
+    </div>
   </div>
-</section>
+
+  <!-- Exams -->
+  <div class="sh-grid" *ngIf="!loading && !errorMsg && !emptyErr">
+    <button type="button" class="sh-card" *ngFor="let item of examByTeacher" (click)="routToBoardDash(item)"
+      [class.is-last]="item.entranceExamName === lastExam">
+      <span class="sh-media">
+        <img *ngIf="item.image && !failed[item.entranceExamId]" [src]="item.image" alt=""
+          (error)="failed[item.entranceExamId] = true" />
+        <span *ngIf="!item.image || failed[item.entranceExamId]" class="sh-initials">{{ initials(item.entranceExamName) }}</span>
+      </span>
+      <span class="sh-body">
+        <span class="sh-name">{{ item.entranceExamName }}</span>
+        <span class="sh-meta" *ngIf="item.entranceExamName === lastExam">Opened last time</span>
+        <span class="sh-meta" *ngIf="item.entranceExamName !== lastExam">Tests, questions and class reports</span>
+      </span>
+      <span class="sh-go"><ec-icon name="arrow-right"></ec-icon></span>
+    </button>
+  </div>
+
+  <!-- No exam on this account -->
+  <div class="ec-card sh-noaccess" *ngIf="!loading && emptyErr">
+    <span class="ec-tint ec-tint--neutral"><ec-icon name="lock"></ec-icon></span>
+    <div class="sh-noaccess__body">
+      <h2>No board is linked to your account yet</h2>
+      <p>Your institute or admin links boards, classes and subjects to your account. Once they do, they show up here.</p>
+      <ol>
+        <li>Ask your institute or admin to link your board.</li>
+        <li>Come back and press <strong>Refresh</strong>.</li>
+      </ol>
+      <div class="sh-noaccess__actions">
+        <button type="button" class="btn btn-primary" (click)="contactSupport()">Send a message to support</button>
+        <button type="button" class="btn btn-outline-secondary" (click)="Logout()">Log out</button>
+      </div>
+    </div>
+  </div>
+</div>

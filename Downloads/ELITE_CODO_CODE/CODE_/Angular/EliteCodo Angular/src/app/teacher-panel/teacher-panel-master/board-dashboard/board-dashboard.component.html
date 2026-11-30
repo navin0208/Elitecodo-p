@@ -1,165 +1,130 @@
-<section>
-    <div class="row justify-content-center container-fluid" id="grid_collection">
-
-        <!-- <div class="col-md-3 text-center bg-light board_custom_option" (click)="routToBoardDash('offline_test')">
-            <div class="img">
-                <img src="../../../../assets/images/BoardsImage/result_icon.png"
-                    style="height:clamp(100px, 180px, 180px)" alt="">
-            </div>
-
-            <div class="image-title py-2">
-                Exam Result
-            </div>
-        </div>
-        <div class="col-md-3 text-center bg-light board_custom_option" (click)="routToBoardDash('upload-content')">
-            <div class="img">
-                <img src="../../../../assets/images/BoardsImage/upload.jpg" style="height:clamp(100px, 180px, 180px)"
-                    alt="">
-            </div>
-
-            <div class="image-title py-2">
-                Upload Content
-            </div>
-        </div>
-
-
-        <div class="col-md-3 text-center bg-light board_custom_option" (click)="routToBoardDash('tests')">
-            <div class="img">
-                <img src="../../../../assets/images/BoardsImage/tests.jpg" style="height:clamp(100px, 180px, 180px)"
-                    alt="">
-            </div>
-
-            <div class="image-title py-2">
-                Tests
-            </div>
-        </div>
-
-        <div class="col-md-3 text-center bg-light board_custom_option" (click)="routToBoardDash('AddQuestion')">
-            <div class="img">
-                <img src="../../../../assets/images/BoardsImage/tests2.jpg" style="height:clamp(100px, 180px, 180px)"
-                    alt="">
-            </div>
-
-            <div class="image-title py-2">
-                Add Question
-            </div>
-        </div>
-        <div class="col-md-3 text-center bg-light board_custom_option" (click)="routToBoardDash('ViewQuestions')">
-            <div class="img">
-                <img src="../../../../assets/images/BoardsImage/tests2.jpg" style="height:clamp(100px, 180px, 180px)"
-                    alt="">
-            </div>
-
-            <div class="image-title py-2">
-                View Questions
-            </div>
-        </div>
-
-
-        <div class="col-md-3 text-center bg-light board_custom_option" (click)="routToBoardDash('Overall-Reports')">
-            <div class="img">
-                <img src="../../../../assets/images/BoardsImage/tests3.jpg" style="height:clamp(100px, 180px, 180px)"
-                    alt="">
-            </div>
-
-            <div class="image-title py-2">
-                Overall Reports
-            </div>
-        </div>
-        <div class="col-md-3 text-center bg-light board_custom_option" (click)="routToBoardDash('communication')">
-            <div class="img">
-                <img src="https://img01.flagma.co.il/photo/ishchu-onlayn-rabotu-znayu-russkiy-i-angliyskiy-1698648_medium.jpg"
-                    style="height:clamp(100px, 180px, 180px)" alt="">
-            </div>
-
-            <div class="image-title py-2">
-                Communication
-            </div>
-        </div>
-        <div class="col-md-3 text-center bg-light board_custom_option" (click)="routToBoardDash('add-user')">
-            <div class="img">
-                <img src="../../../../assets/images/BoardsImage/add-user.png" style="height:clamp(100px, 180px, 180px)"
-                    alt="">
-            </div>
-
-            <div class="image-title py-2">
-                Add Users
-            </div>
-        </div>
-        <div class="col-md-3 text-center bg-light board_custom_option"
-            (click)="routToBoardDash('teacher-feedback-managemnt')">
-            <div class="img">
-                <img src="../../../../assets/images/BoardsImage/feedbacak.png" style="height:clamp(100px, 180px, 180px)"
-                    alt="">
-            </div>
-
-            <div class="image-title py-2">
-                Feedbacks
-            </div>
-        </div> -->
-
-        <div class="dashboard-container">
-            <div class="dashboard-header">
-                <h1>Teacher Dashboard</h1>
-                <p>Manage your classes, students, and educational resources in one place</p>
-            </div>
-
-
-            <div class="cards-container">
-                <div class="card-item" *ngFor="let card of teacherDashboardCards" (click)="routToBoardDash(card.route)"
-                    [ngClass]="{'card-highlighted': card.highlighted}">
-                    <div class="card-icon">
-                        <img [src]="card.image" [alt]="card.title">
-                    </div>
-                    <div class="card-content">
-                        <h3>{{card.title}}</h3>
-                        <p>{{card.description}}</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
+<div class="ec-page">
+  <div class="ec-page-head">
+    <div>
+      <h1>{{ greeting }}, {{ firstName }}</h1>
+      <p>
+        {{ board }} · {{ counts.studentCount }} {{ counts.studentCount === 1 ? 'student' : 'students' }}
+        · {{ counts.upcomingTestCount }} upcoming {{ counts.upcomingTestCount === 1 ? 'test' : 'tests' }}
+      </p>
     </div>
-</section>
-<!-- <div class="col-md-3 text-center bg-light board_custom_option" (click)="routToBoardDash('cet')">
-            <div class="img">
-                <img src="../../../../assets/images/BoardsImage/tests3.jpg" style="height:clamp(100px, 180px, 180px)"
-                    alt="">
-            </div>
+    <div class="ec-page-head__actions">
+      <button type="button" class="btn btn-outline-secondary" (click)="addQuestion()">
+        <ec-icon name="plus" [size]="15"></ec-icon><span class="ms-2">Add a question</span>
+      </button>
+      <button type="button" class="btn btn-primary" (click)="go('tests')">
+        <ec-icon name="clipboard" [size]="15"></ec-icon><span class="ms-2">Create a test</span>
+      </button>
+    </div>
+  </div>
 
-            <div class="image-title py-2">
-                Reports
-            </div>
-        </div> -->
+  <div class="ec-stats">
+    <div class="ec-stat">
+      <span class="ec-tint ec-tint--neutral"><ec-icon name="clipboard"></ec-icon></span>
+      <div><div class="ec-stat__value ec-num">{{ loading ? '–' : counts.totalTestCount }}</div><div class="ec-stat__label">Tests created</div></div>
+    </div>
+    <div class="ec-stat">
+      <span class="ec-tint"><ec-icon name="calendar"></ec-icon></span>
+      <div><div class="ec-stat__value ec-num">{{ loading ? '–' : counts.upcomingTestCount }}</div><div class="ec-stat__label">Coming up</div></div>
+    </div>
+    <div class="ec-stat">
+      <span class="ec-tint ec-tint--success"><ec-icon name="check"></ec-icon></span>
+      <div><div class="ec-stat__value ec-num">{{ loading ? '–' : counts.completedTestCount }}</div><div class="ec-stat__label">Completed</div></div>
+    </div>
+    <div class="ec-stat">
+      <span class="ec-tint ec-tint--info"><ec-icon name="users"></ec-icon></span>
+      <div><div class="ec-stat__value ec-num">{{ loading ? '–' : counts.studentCount }}</div><div class="ec-stat__label">Students</div></div>
+    </div>
+  </div>
 
-<!-- <div class="col-md-3 text-center bg-light board_custom_option" (click)="routToBoardDash('question-bank')">
-            <div class="img">
-                <img src="../../../../assets/images/BoardsImage/question-bank.jpg"
-                    style="height:clamp(100px, 180px, 180px)" alt="">
-            </div>
+  <div class="ec-feature" *ngIf="next; else noNext">
+    <div class="td-date">
+      <span>{{ next.testDate | date: 'EEE' }}</span>
+      <strong>{{ next.testDate | date: 'd' }}</strong>
+      <span>{{ next.testDate | date: 'MMM' }}</span>
+    </div>
+    <div class="ec-feature__body">
+      <h2>{{ state(next) === 'live' ? 'Running now: ' : 'Next: ' }}{{ next.testName }}</h2>
+      <p>{{ next.startTime | slice: 0:5 }}–{{ next.endTime | slice: 0:5 }} · {{ next.questionCount }} questions
+        <ng-container *ngIf="next.marks"> · {{ next.marks }} marks</ng-container>
+        <ng-container *ngIf="next.standardName?.length"> · Class {{ next.standardName.join(', ') }}</ng-container></p>
+    </div>
+    <div class="ec-feature__actions">
+      <button type="button" class="btn btn-primary" (click)="go('tests')">Open tests</button>
+    </div>
+  </div>
+  <ng-template #noNext>
+    <div class="ec-feature">
+      <div class="ec-feature__body">
+        <h2>Nothing scheduled for your students</h2>
+        <p>A dated test gives them something to work towards. Pick chapters and a time; they'll see a countdown.</p>
+      </div>
+      <div class="ec-feature__actions">
+        <button type="button" class="btn btn-primary" (click)="go('tests')">Schedule a test</button>
+      </div>
+    </div>
+  </ng-template>
 
-            <div class="image-title py-2">
-                Question Bank
-            </div>
-        </div> -->
+  <div class="ec-grid-2">
+    <section class="ec-card">
+      <div class="ec-card__head">
+        <h2>Your tests</h2>
+        <a role="button" (click)="go('tests')" *ngIf="tests.length">Manage</a>
+      </div>
+      <div class="table-responsive" *ngIf="tests.length">
+        <table class="table td-table">
+          <thead><tr><th>Test</th><th>When</th><th class="text-end">Questions</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr *ngFor="let t of tests | slice: 0:6">
+              <td><span class="td-strong">{{ t.testName }}</span><span class="td-sub">{{ typeLabel(t.typeOfTest) }}<ng-container *ngIf="t.subjectName?.length"> · {{ t.subjectName.join(', ') }}</ng-container></span></td>
+              <td class="ec-muted">{{ t.testDate | date: 'd MMM' }}, {{ t.startTime | slice: 0:5 }}</td>
+              <td class="text-end ec-num">{{ t.questionCount }}</td>
+              <td>
+                <span class="ec-pill ec-pill--success" *ngIf="state(t) === 'live'">Live</span>
+                <span class="ec-pill ec-pill--accent" *ngIf="state(t) === 'upcoming'">Scheduled</span>
+                <span class="ec-pill" *ngIf="state(t) === 'ended'">Ended</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="ec-empty" *ngIf="!tests.length && !loading">
+        <span class="ec-tint ec-tint--neutral"><ec-icon name="clipboard"></ec-icon></span>
+        <h3>No tests yet</h3>
+        <p>Your first test can be one chapter and ten questions.</p>
+      </div>
+    </section>
 
-<!-- <div class="col-md-3 text-center bg-light board_custom_option" (click)="routToBoardDash('cet')">
-            <div class="img">
-                <img src="../../../../assets/images/BoardsImage/formulae.jpg" style="height:clamp(100px, 180px, 180px)"
-                    alt="">
-            </div>
+    <div class="td-side">
+      <section class="ec-card">
+        <div class="ec-card__head">
+          <h2>Students to watch</h2>
+          <a role="button" (click)="go('all-students')" *ngIf="students.length">All students</a>
+        </div>
+        <div class="ec-rows" *ngIf="students.length">
+          <div class="ec-row td-student" *ngFor="let s of students | slice: 0:5">
+            <span class="ec-avatar">{{ (s.name || '?').charAt(0) }}</span>
+            <span class="ec-row__main">
+              <span class="ec-row__title">{{ s.name }}</span>
+              <span class="ec-row__sub">{{ s.clazz || 'No class' }}<ng-container *ngIf="s.rollNo"> · roll {{ s.rollNo }}</ng-container></span>
+            </span>
+            <span class="td-avg" [class.low]="(s.average ?? 0) < 40">{{ (s.average ?? 0) | number: '1.0-0' }}%</span>
+          </div>
+        </div>
+        <div class="ec-empty" *ngIf="!students.length && !loading">
+          <p>Students linked to you will show here, lowest average first.</p>
+        </div>
+      </section>
 
-            <div class="image-title py-2">
-                Formulae
-            </div>
-        </div> -->
-
-<!-- <div class="col-md-3 text-center bg-light board_custom_option" (click)="routToBoardDash('cet')">
-            <div class="img">
-                <img src="../../../../assets/images/BoardsImage/logout.png" style="height:clamp(100px, 180px, 180px)">
-            </div>
-
-            <div class="image-title py-2">
-                Logout
-            </div>
-        </div> -->
+      <section class="ec-card">
+        <div class="ec-card__head"><h2>More for this board</h2></div>
+        <div class="ec-rows">
+          <button type="button" class="ec-row" *ngFor="let s of shortcuts" (click)="go(s.route)">
+            <span class="ec-tint ec-tint--sm ec-tint--neutral"><ec-icon [name]="s.icon" [size]="17"></ec-icon></span>
+            <span class="ec-row__main"><span class="ec-row__title">{{ s.title }}</span><span class="ec-row__sub">{{ s.text }}</span></span>
+            <span class="ec-row__end"><ec-icon name="chevron-right" [size]="16"></ec-icon></span>
+          </button>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>

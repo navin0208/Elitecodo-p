@@ -51,7 +51,7 @@ export class ParentPanelComponent {
 
   get brandName(): string {
     const c = this.session.className;
-    return c && c !== 'null' ? c : 'EliteCodo';
+    return c && c !== 'null' && !/^\d+$/.test(c.trim()) ? c : 'EliteCodo';
   }
 
   get logo(): string | null {
