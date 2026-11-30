@@ -1,4 +1,6 @@
 import { Location } from '@angular/common';
+import { EcNavSection } from 'src/app/ui/ec-nav';
+import { confirmLogout } from 'src/app/ui/ec-confirm';
 import { Component, inject, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { DeviceManagementService } from 'src/app/share-services/devicemanagementServices/device-management.service';
@@ -16,9 +18,21 @@ export interface DeviceInfo {
 @Component({
   selector: 'app-adminlayout',
   templateUrl: './adminlayout.component.html',
-  styleUrls: ['./adminlayout.component.css', '../../../assets/css/myaccount.css']
+  styleUrls: ['./adminlayout.component.css']
 })
 export class AdminlayoutComponent implements OnInit {
+  nav: EcNavSection[] = [
+    { items: [{ label: 'Dashboard', icon: 'home', link: '/admin/layout', exact: true }] },
+    {
+      label: 'People',
+      items: [
+        { label: 'Teachers', icon: 'users', link: '/admin/layout/teacher-management', keywords: 'teacher registration' },
+        { label: 'Students', icon: 'cap', link: '/admin/layout/student-management', keywords: 'student registration' },
+        { label: 'Institutions', icon: 'building', link: '/admin/layout/Institution-management', keywords: 'institute' },
+      ],
+    },
+  ];
+
 
   isAdmmin: any;
   deviceService = inject(DeviceManagementService);
@@ -126,17 +140,8 @@ export class AdminlayoutComponent implements OnInit {
   }
 
   Logout() {
-    swal
-      .fire({
-        title: 'Are you sure you want to log out?',
-        icon: 'warning',
-        showCancelButton: true,
-        confirmButtonColor: '#3085D6',
-        cancelButtonColor: '#d33',
-        confirmButtonText: 'Yes, Log Out!',
-      })
-      .then((result) => {
-        if (result.isConfirmed) {
+    confirmLogout().then((ok) => {
+        if (ok) {
           this.logoutBySession();
           sessionStorage.removeItem('adminId');
           this.http.logout();

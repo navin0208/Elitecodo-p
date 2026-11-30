@@ -1,0 +1,40 @@
+<div class="ec-auth">
+  <aside class="ec-auth__brand">
+    <a routerLink="/" class="ec-auth__logo">
+      <span class="ec-auth__logo-mark"><img src="assets/images/elitecodo.png" alt="" /></span>
+      EliteCodo
+    </a>
+    <div class="ec-auth__pitch">
+      <h1>Know what to study next, chapter by chapter.</h1>
+      <ul>
+        <li><ec-icon name="clipboard" [size]="17"></ec-icon> Tests built from your exam's syllabus</li>
+        <li><ec-icon name="chart" [size]="17"></ec-icon> Results split by subject and chapter</li>
+        <li><ec-icon name="users" [size]="17"></ec-icon> Teachers and parents see the same progress</li>
+      </ul>
+    </div>
+    <p class="ec-auth__foot">© {{ year }} EliteCodo</p>
+  </aside>
+
+  <main class="ec-auth__panel">
+    <div class="ec-auth__box">
+      <nav class="ec-roles" *ngIf="role !== 'superadmin'" aria-label="Choose how you sign in">
+        <a *ngFor="let r of roles" [routerLink]="r.route" class="ec-roles__opt" [class.is-on]="r.id === role"
+          [attr.aria-current]="r.id === role ? 'page' : null">{{ r.label }}</a>
+      </nav>
+
+      <h2 class="ec-auth__title">Sign in<span *ngIf="role !== 'student'"> as {{ info.label | lowercase }}</span></h2>
+      <p class="ec-auth__sub">{{ info.blurb }}.</p>
+
+      <ng-content></ng-content>
+
+      <p class="ec-auth__caps" *ngIf="capsLock"><ec-icon name="alert" [size]="15"></ec-icon> Caps Lock is on</p>
+
+      <p class="ec-auth__alt" *ngIf="info.signup">
+        New to EliteCodo? <a [routerLink]="info.signup">{{ info.signupLabel }}</a>
+      </p>
+      <p class="ec-auth__alt" *ngIf="!info.signup && role !== 'superadmin'">
+        Accounts for {{ info.label | lowercase }}s are created by your institute.
+      </p>
+    </div>
+  </main>
+</div>

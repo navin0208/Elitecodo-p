@@ -1,0 +1,302 @@
+/* EliteCodo UI v2 — sign-in, sign-up and other public pages */
+
+.ec-auth {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: 100vh;
+  background: var(--ec-surface);
+}
+
+.ec-auth__brand {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2.5rem 3rem;
+  background: var(--ec-accent);
+  color: var(--ec-on-accent);
+  overflow: hidden;
+}
+.ec-auth__brand::after {
+  /* faint ruled lines, like an answer sheet */
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.07) 0 1px, transparent 1px 38px);
+  pointer-events: none;
+}
+.ec-auth__brand > * { position: relative; z-index: 1; }
+
+.ec-auth__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+.ec-auth__logo:hover { color: #fff; }
+.ec-auth__logo-mark {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--ec-radius);
+  background: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.ec-auth__logo-mark img { width: 100%; height: 100%; object-fit: contain; padding: 4px; }
+
+.ec-auth__pitch { max-width: 440px; }
+.ec-auth__pitch h1 {
+  color: #fff;
+  font-size: clamp(1.8rem, 2.6vw, 2.35rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.5rem;
+}
+.ec-auth__pitch ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.8rem; }
+.ec-auth__pitch li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.98rem;
+  color: rgba(255, 255, 255, 0.94);
+}
+.ec-auth__pitch li ec-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--ec-radius-sm);
+  background: rgba(255, 255, 255, 0.16);
+}
+.ec-auth__foot { margin: 0; font-size: 0.8rem; color: rgba(255, 255, 255, 0.75); }
+
+.ec-auth__panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+}
+.ec-auth__box { width: min(400px, 100%); }
+
+.ec-roles {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  background: var(--ec-surface-3);
+  border-radius: var(--ec-radius);
+  margin-bottom: 2rem;
+  overflow-x: auto;
+}
+.ec-roles__opt {
+  flex: 1;
+  text-align: center;
+  white-space: nowrap;
+  padding: 0.45rem 0.6rem;
+  border-radius: var(--ec-radius-sm);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ec-text-2);
+  text-decoration: none;
+}
+.ec-roles__opt:hover { color: var(--ec-text); }
+.ec-roles__opt.is-on {
+  background: var(--ec-surface);
+  color: var(--ec-accent-ink);
+  box-shadow: var(--ec-shadow-1), 0 0 0 1px var(--ec-border);
+}
+
+.ec-auth__title { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 0.25rem; }
+.ec-auth__sub { color: var(--ec-text-2); margin-bottom: 1.6rem; }
+
+.ec-auth-form { display: grid; gap: 1rem; }
+
+.ec-field { display: grid; gap: 0.4rem; margin: 0; }
+.ec-field__label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.8125rem;
+  font-weight: 650;
+  color: var(--ec-text);
+}
+.ec-field__aside { font-weight: 650; font-size: 0.8125rem; }
+.ec-field__control {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  height: 46px;
+  padding: 0 0.4rem 0 0.85rem;
+  border: 1px solid var(--ec-border-strong);
+  border-radius: var(--ec-radius);
+  background: var(--ec-surface);
+  color: var(--ec-text-3);
+  transition: border-color 0.15s var(--ec-ease), box-shadow 0.15s var(--ec-ease);
+}
+.ec-field__control:focus-within {
+  border-color: var(--ec-accent);
+  box-shadow: var(--ec-focus);
+  color: var(--ec-accent-ink);
+}
+.ec-field__control input,
+.ec-field__control select {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ec-text);
+  font-size: 0.95rem;
+}
+.ec-field__control input::placeholder { color: var(--ec-text-3); }
+.ec-field__btn {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: var(--ec-radius-sm);
+  background: transparent;
+  color: var(--ec-text-3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.ec-field__btn:hover { background: var(--ec-surface-3); color: var(--ec-text); }
+.ec-field__hint { font-size: 0.78rem; color: var(--ec-text-3); }
+.ec-field__error { font-size: 0.78rem; color: var(--ec-danger); }
+
+.ec-auth-submit {
+  height: 46px;
+  margin-top: 0.4rem;
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+}
+
+.ec-auth__caps {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.8rem 0 0;
+  font-size: 0.8125rem;
+  color: var(--ec-warning);
+  font-weight: 600;
+}
+.ec-auth__alt { margin: 1.5rem 0 0; text-align: center; color: var(--ec-text-2); font-size: 0.875rem; }
+.ec-auth__alt a { font-weight: 700; }
+
+.ec-auth-note {
+  display: flex;
+  gap: 0.9rem;
+  padding: 1rem;
+  border: 1px solid #fde68a;
+  background: #fffbeb;
+  border-radius: var(--ec-radius-lg);
+}
+.ec-auth-note h3 { font-size: 1rem; margin: 0.1rem 0 0.3rem; }
+.ec-auth-note p { font-size: 0.875rem; color: var(--ec-text-2); margin-bottom: 0.6rem; }
+.ec-auth-note__meta { display: grid; gap: 0.25rem; margin: 0 0 0.9rem; font-size: 0.8125rem; }
+.ec-auth-note__meta div { display: flex; gap: 0.5rem; }
+.ec-auth-note__meta dt { font-weight: 600; color: var(--ec-text-3); min-width: 82px; }
+.ec-auth-note__meta dd { margin: 0; color: var(--ec-text); }
+.ec-auth-note__actions { display: flex; flex-direction: column; gap: 0.5rem; }
+
+.ec-auth-auto {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1rem;
+  border-radius: var(--ec-radius-lg);
+  background: var(--ec-surface-2);
+  border: 1px solid var(--ec-border);
+}
+.ec-auth-auto strong { display: block; }
+.ec-auth-auto span { color: var(--ec-text-2); font-size: 0.875rem; }
+
+.ec-auth-spinner {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2.5px solid var(--ec-accent-soft-2);
+  border-top-color: var(--ec-accent);
+  animation: ec-spin 0.7s linear infinite;
+  flex: none;
+}
+.ec-auth-spinner--sm {
+  width: 16px;
+  height: 16px;
+  border-width: 2px;
+  border-color: rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+}
+@keyframes ec-spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 899.98px) {
+  .ec-auth { grid-template-columns: 1fr; }
+  .ec-auth__brand { padding: 1.25rem 1.25rem; }
+  .ec-auth__pitch,
+  .ec-auth__foot { display: none; }
+  .ec-auth__panel { align-items: flex-start; padding: 2rem 1.25rem 3rem; }
+  .ec-roles { margin-bottom: 1.5rem; }
+}
+
+/* ================= Public top bar (landing, plans, sign-up) ================= */
+.ec-public { min-height: 100vh; background: var(--ec-bg); display: flex; flex-direction: column; }
+.ec-pubnav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--ec-surface) 94%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--ec-border);
+}
+.ec-pubnav__inner {
+  max-width: 1160px;
+  margin: 0 auto;
+  height: 68px;
+  padding: 0 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+.ec-pubnav__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--ec-text);
+  letter-spacing: -0.01em;
+}
+.ec-pubnav__logo:hover { color: var(--ec-text); }
+.ec-pubnav__logo img { width: 36px; height: 36px; object-fit: contain; }
+.ec-pubnav__logo b { color: var(--ec-accent-ink); font-weight: 800; }
+.ec-pubnav__links { display: flex; gap: 1.5rem; }
+.ec-pubnav__links a { color: var(--ec-text-2); font-weight: 600; font-size: 0.9rem; }
+.ec-pubnav__links a:hover { color: var(--ec-text); }
+.ec-pubnav__end { margin-left: auto; display: flex; align-items: center; gap: 0.6rem; }
+.ec-pubnav__end .btn-link { color: var(--ec-text); }
+@media (max-width: 720px) {
+  .ec-pubnav__links { display: none; }
+  .ec-pubnav__inner { gap: 1rem; }
+}
+
+.ec-wrap { width: 100%; max-width: 1160px; margin: 0 auto; padding: 0 1.25rem; }
+
+/* Keep browser autofill from painting inputs blue/yellow */
+.ec-field__control input:-webkit-autofill,
+.ec-field__control input:-webkit-autofill:hover,
+.ec-field__control input:-webkit-autofill:focus,
+.form-control:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 40px var(--ec-surface) inset;
+  -webkit-text-fill-color: var(--ec-text);
+  caret-color: var(--ec-text);
+  transition: background-color 9999s ease-out;
+}

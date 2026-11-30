@@ -4,11 +4,12 @@ import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { EcIconComponent } from './ec-icon.component';
 import { EcShellComponent } from './ec-shell.component';
+import { EcAuthLayoutComponent } from './ec-auth-layout.component';
 
 /** Shared v2 UI pieces: icons and the app shell (sidebar, top bar, page search). */
 @NgModule({
-  declarations: [EcIconComponent, EcShellComponent],
+  declarations: [EcIconComponent, EcShellComponent, EcAuthLayoutComponent],
   imports: [CommonModule, FormsModule, RouterModule],
-  exports: [EcIconComponent, EcShellComponent],
+  exports: [EcIconComponent, EcShellComponent, EcAuthLayoutComponent],
 })
 export class UiModule {}

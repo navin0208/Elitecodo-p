@@ -35,7 +35,8 @@
               "src/styles/ec-tokens.css",
               "src/styles/ec-base.css",
               "src/styles/ec-vendor.css",
-              "src/styles/ec-ui.css"
+              "src/styles/ec-ui.css",
+              "src/styles/ec-auth.css"
             ],
             "scripts": []
           },

@@ -1,4 +1,6 @@
 import { Location } from '@angular/common';
+import { EcNavSection } from 'src/app/ui/ec-nav';
+import { confirmLogout } from 'src/app/ui/ec-confirm';
 import { Component, inject, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { HttpmethodsService } from 'src/app/share-services/httpMethodService/httpmethods.service';
@@ -8,9 +10,21 @@ import swal from 'sweetalert2';
 @Component({
   selector: 'app-institute-layout',
   templateUrl: './institute-layout.component.html',
-  styleUrls: ['./institute-layout.component.css', '../../../assets/css/myaccount.css']
+  styleUrls: ['./institute-layout.component.css']
 })
 export class InstituteLayoutComponent implements OnInit {
+  nav: EcNavSection[] = [
+    { items: [{ label: 'Dashboard', icon: 'home', link: '/institute/layout-institute/dashboard' }] },
+    {
+      label: 'People',
+      items: [
+        { label: 'Teachers', icon: 'users', link: '/institute/layout-institute/teacher-management', keywords: 'teacher registration' },
+        { label: 'Students', icon: 'cap', link: '/institute/layout-institute/student-management', keywords: 'student registration' },
+      ],
+    },
+    { label: 'Insights', items: [{ label: 'Reports', icon: 'chart', link: '/institute/layout-institute/reports' }] },
+  ];
+
 
   isAdmmin: any;
   isCollapsed = false;
@@ -116,17 +130,8 @@ export class InstituteLayoutComponent implements OnInit {
   }
 
   Logout() {
-    swal
-      .fire({
-        title: 'Are you sure you want to log out?',
-        icon: 'warning',
-        showCancelButton: true,
-        confirmButtonColor: '#3085D6',
-        cancelButtonColor: '#d33',
-        confirmButtonText: 'Yes, Log Out!',
-      })
-      .then((result) => {
-        if (result.isConfirmed) {
+    confirmLogout().then((ok) => {
+        if (ok) {
           sessionStorage.removeItem('adminId');
           this.http.logout();
         }

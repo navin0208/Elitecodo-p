@@ -1,4 +1,6 @@
 import { Location } from '@angular/common';
+import { EcNavSection } from 'src/app/ui/ec-nav';
+import { confirmLogout } from 'src/app/ui/ec-confirm';
 import { Component, inject, OnInit, OnDestroy, AfterViewInit, ChangeDetectorRef } from '@angular/core';
 import { Router, NavigationEnd, ActivatedRoute } from '@angular/router';
 import { HttpmethodsService } from 'src/app/share-services/httpMethodService/httpmethods.service';
@@ -11,9 +13,49 @@ import { Subscription } from 'rxjs';
 @Component({
   selector: 'app-adminlayout',
   templateUrl: './adminlayout.component.html',
-  styleUrls: ['./adminlayout.component.scss', '../../../assets/css/myaccount.css']
+  styleUrls: ['./adminlayout.component.scss']
 })
 export class AdminlayoutComponent implements OnInit, OnDestroy, AfterViewInit {
+  nav: EcNavSection[] = [
+    { items: [{ label: 'Dashboard', icon: 'home', link: '/super_admin/Slayout', exact: true }] },
+    {
+      label: 'Questions',
+      items: [
+        { label: 'Questions', icon: 'database', link: '/super_admin/Slayout/question-management', keywords: 'question management review' },
+        { label: 'Question reports', icon: 'flag', link: '/super_admin/Slayout/question_report', keywords: 'report' },
+      ],
+    },
+    {
+      label: 'People',
+      items: [
+        { label: 'Institutions', icon: 'building', link: '/super_admin/Slayout/Institution-management', keywords: 'institute' },
+        { label: 'Admins', icon: 'shield', link: '/super_admin/Slayout/admin-management' },
+        { label: 'Teachers', icon: 'users', link: '/super_admin/Slayout/teacher-management' },
+        { label: 'Students', icon: 'cap', link: '/super_admin/Slayout/student-management' },
+      ],
+    },
+    {
+      label: 'Syllabus',
+      items: [
+        { label: 'Standards', icon: 'layers', link: '/super_admin/Slayout/standard-management', keywords: 'class standard' },
+        { label: 'Exams', icon: 'award', link: '/super_admin/Slayout/exam-management', keywords: 'entrance exam board' },
+        { label: 'Subjects', icon: 'book', link: '/super_admin/Slayout/subject-management' },
+        { label: 'Chapters', icon: 'list', link: '/super_admin/Slayout/chapter-management' },
+        { label: 'Topics', icon: 'hash', link: '/super_admin/Slayout/topic-management' },
+        { label: 'Sub-topics', icon: 'hash', link: '/super_admin/Slayout/subTopic-management' },
+        { label: 'Chapter weightage', icon: 'scale', link: '/super_admin/Slayout/Chapter-Wise-weightage', keywords: 'weightage marks' },
+      ],
+    },
+    {
+      label: 'Question format',
+      items: [
+        { label: 'Years of appearance', icon: 'calendar', link: '/super_admin/Slayout/year-management', keywords: 'year asked' },
+        { label: 'Patterns', icon: 'grid', link: '/super_admin/Slayout/pattern-management', keywords: 'pattern master level' },
+        { label: 'Question types', icon: 'sliders', link: '/super_admin/Slayout/questionType-management' },
+      ],
+    },
+  ];
+
 
   isAdmmin: any;
   NameOFSuperAdmin!: string | null;
@@ -247,17 +289,8 @@ export class AdminlayoutComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   Logout() {
-    swal
-      .fire({
-        title: 'Are you sure you want to log out?',
-        icon: 'warning',
-        showCancelButton: true,
-        confirmButtonColor: '#3085D6',
-        cancelButtonColor: '#d33',
-        confirmButtonText: 'Yes, Log Out!',
-      })
-      .then((result) => {
-        if (result.isConfirmed) {
+    confirmLogout().then((ok) => {
+        if (ok) {
           sessionStorage.removeItem('adminId');
           this.http.logout();
         }
