@@ -519,3 +519,16 @@
       padding-bottom: 100%;
     }
   }
+/* UI v2: plain page heading instead of a coloured banner */
+.bank-header {
+  background: transparent !important;
+  color: var(--ec-text) !important;
+  padding: 0 0 1.25rem !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.bank-header::before,
+.bank-header::after { display: none !important; }
+.bank-title { color: var(--ec-text) !important; font-size: 1.65rem !important; }
+.bank-description p { color: var(--ec-text-2) !important; margin: 0.3rem 0 0; }
+.question-bank-wrapper { background: transparent !important; box-shadow: none !important; }

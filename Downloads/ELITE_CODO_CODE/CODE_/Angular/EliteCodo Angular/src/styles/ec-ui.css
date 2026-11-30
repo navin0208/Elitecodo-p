@@ -315,7 +315,7 @@ kbd,
   min-width: 0;
 }
 /* Page components render as blocks so older screens can size themselves */
-.ec-content > :not(router-outlet):not(.ec-watermark) { display: block; }
+.ec-content > :not(router-outlet):not(.ec-watermark) { display: block; position: relative; min-height: 1px; }
 .ec-watermark {
   position: fixed;
   inset: var(--ec-topbar-h) 0 0 var(--ec-sidebar-w);
