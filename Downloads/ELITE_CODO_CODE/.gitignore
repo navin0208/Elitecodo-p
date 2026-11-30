@@ -1,0 +1,5 @@
+# macOS Finder metadata
+.DS_Store
+
+# Local database dump with user records: never commit
+elitecodo_auth.sql
