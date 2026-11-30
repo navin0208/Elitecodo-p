@@ -1,13 +1,14 @@
 <header class="ec-pubnav">
   <div class="ec-pubnav__inner">
-    <a routerLink="/" class="ec-pubnav__logo"><img src="assets/images/elitecodo.png" alt="" /><span>Elite<b>Codo</b></span></a>
+    <a routerLink="/" class="lx-logo lx-logo--plain" aria-label="EliteCodo home"><img src="assets/images/elitecodo.png" alt="EliteCodo" /></a>
     <nav class="ec-pubnav__links">
-      <a routerLink="/" fragment="how">How it works</a>
+      <a routerLink="/" fragment="desks">Sign in</a>
+      <a routerLink="/" fragment="institutes">For institutes</a>
       <a routerLink="/auth/pricing">Plans</a>
     </nav>
     <div class="ec-pubnav__end">
-      <a class="btn btn-link" [routerLink]="signInLink">Sign in</a>
-      <a class="btn btn-primary" routerLink="/auth/pricing">Create account</a>
+      <a class="ec-pubnav__signin" [routerLink]="signInLink">Log in</a>
+      <a class="ec-pubnav__cta" routerLink="/auth/pricing">Get started</a>
     </div>
   </div>
 </header>

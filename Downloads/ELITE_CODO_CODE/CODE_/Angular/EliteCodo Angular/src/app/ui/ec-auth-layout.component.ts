@@ -34,6 +34,8 @@ export class EcAuthLayoutComponent implements OnInit {
 
   roles = EC_ROLES;
   capsLock = false;
+  /** 4×4 answer bubbles for the little badge next to the heading */
+  badge = [0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1].map(Boolean);
   year = new Date().getFullYear();
 
   get info(): EcRoleInfo {

@@ -1,61 +1,45 @@
-<ec-auth-layout role="parent" #auth>
-  <!-- Another device is signed in -->
-  <div *ngIf="showDeviceWarning" class="ec-auth-note" role="alertdialog" aria-labelledby="dw-title">
-    <span class="ec-tint ec-tint--warning"><ec-icon name="monitor"></ec-icon></span>
-    <div>
-      <h3 id="dw-title">You're signed in on another device</h3>
-      <p>{{ deviceWarningMessage || 'This account is already in use somewhere else.' }}</p>
-      <dl *ngIf="activeSessionInfo" class="ec-auth-note__meta">
-        <div><dt>Device</dt><dd>{{ activeSessionInfo.deviceName || 'Unknown device' }}</dd></div>
-        <div *ngIf="activeSessionInfo.lastActive"><dt>Last active</dt><dd>{{ activeSessionInfo.lastActive | date: 'd MMM, h:mm a' }}</dd></div>
-      </dl>
-      <div class="ec-auth-note__actions">
-        <button *ngIf="showForceLogoutOption" type="button" class="btn btn-primary" (click)="forceLogoutAndContinue()" [disabled]="isSubmitting">
-          {{ isSubmitting ? 'Signing out the other device…' : 'Sign out there and continue here' }}
-        </button>
-        <button type="button" class="btn btn-outline-secondary" (click)="cancelDeviceLogout()" [disabled]="isSubmitting">Cancel</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Signing in automatically from a saved session -->
-  <div *ngIf="isAutoLoggingIn" class="ec-auth-auto">
-    <span class="ec-auth-spinner" aria-hidden="true"></span>
-    <div>
-      <strong>Signing you in…</strong>
-      <span>Using your saved session on this device.</span>
-    </div>
-  </div>
-
-  <form *ngIf="!showDeviceWarning && !isAutoLoggingIn" (ngSubmit)="submit()" class="ec-auth-form" novalidate>
-    <label class="ec-field">
-      <span class="ec-field__label">Email</span>
-      <span class="ec-field__control">
-        <ec-icon name="mail" [size]="17"></ec-icon>
-        <input [(ngModel)]="adminLoginModel.username" [ngModelOptions]="{standalone: true}" type="email" name="username"
-          autocomplete="username" inputmode="email" placeholder="you@example.com" required autofocus />
-      </span>
-    </label>
-
-    <label class="ec-field">
-      <span class="ec-field__label">
-        Password
-        <a routerLink="/auth/Forgot-Password" class="ec-field__aside">Forgot password?</a>
-      </span>
-      <span class="ec-field__control">
-        <ec-icon name="lock" [size]="17"></ec-icon>
-        <input [(ngModel)]="adminLoginModel.password" [ngModelOptions]="{standalone: true}" [type]="passwordFieldType"
-          name="password" autocomplete="current-password" placeholder="Your password" required />
-        <button type="button" class="ec-field__btn" (click)="togglePasswordVisibility()"
-          [attr.aria-label]="passwordFieldType === 'password' ? 'Show password' : 'Hide password'">
-          <ec-icon [name]="passwordFieldType === 'password' ? 'eye' : 'eye-off'" [size]="17"></ec-icon>
-        </button>
-      </span>
-    </label>
-
-    <button type="submit" class="btn btn-primary ec-auth-submit" [disabled]="isSubmitting">
-      <span *ngIf="isSubmitting" class="ec-auth-spinner ec-auth-spinner--sm" aria-hidden="true"></span>
-      {{ isSubmitting ? 'Signing in…' : 'Sign in' }}
+<ec-auth-layout role="parent">
+  <!-- This account is open on another device -->
+  <div *ngIf="showDeviceWarning" class="ax-note" role="alert">
+    <strong>You're logged in somewhere else</strong>
+    <p>{{ deviceWarningMessage || 'This account is open on another device.' }}</p>
+    <p *ngIf="activeSessionInfo" class="ax-note__meta">
+      {{ activeSessionInfo.deviceName || 'Another device' }}<ng-container *ngIf="activeSessionInfo.lastActive">,
+      last active {{ activeSessionInfo.lastActive | date: 'd MMM, h:mm a' }}</ng-container>
+    </p>
+    <button *ngIf="showForceLogoutOption" type="button" class="ax-submit" (click)="forceLogoutAndContinue()" [disabled]="isSubmitting">
+      {{ isSubmitting ? 'Logging out the other device…' : 'Log out there, continue here' }}
     </button>
+    <button type="button" class="ax-plain" (click)="cancelDeviceLogout()" [disabled]="isSubmitting">Cancel</button>
+  </div>
+
+  <!-- Saved session on this device -->
+  <div *ngIf="isAutoLoggingIn" class="ax-auto">
+    <span class="ax-spin" aria-hidden="true"></span>
+    Logging you back in…
+  </div>
+
+  <form *ngIf="!showDeviceWarning && !isAutoLoggingIn" (ngSubmit)="submit()" novalidate>
+    <div class="ax-fields">
+      <label class="ax-field">
+        <input [(ngModel)]="adminLoginModel.username" [ngModelOptions]="{standalone: true}" type="email" name="username"
+          autocomplete="username" inputmode="email" placeholder=" " required />
+        <span>Email address</span>
+      </label>
+      <label class="ax-field">
+        <input [(ngModel)]="adminLoginModel.password" [ngModelOptions]="{standalone: true}" [type]="passwordFieldType"
+          name="password" autocomplete="current-password" placeholder=" " required />
+        <span>Password</span>
+        <button type="button" class="ax-field__show" (click)="togglePasswordVisibility()">
+          {{ passwordFieldType === 'password' ? 'Show' : 'Hide' }}
+        </button>
+      </label>
+    </div>
+
+    <button type="submit" class="ax-submit" [disabled]="isSubmitting">
+      <span *ngIf="isSubmitting" class="ax-spin ax-spin--light" aria-hidden="true"></span>
+      {{ isSubmitting ? 'Logging in' : 'Login' }}
+    </button>
+    <a routerLink="/auth/Forgot-Password" class="ax-forgot">Forgot your password?</a>
   </form>
 </ec-auth-layout>

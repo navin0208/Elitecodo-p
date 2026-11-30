@@ -1,0 +1,136 @@
+<div class="lx">
+  <section class="lx-hero">
+    <header class="lx-nav">
+      <a routerLink="/" class="lx-logo" aria-label="EliteCodo home"><img src="assets/images/elitecodo.png" alt="EliteCodo" /></a>
+      <nav class="lx-nav__links">
+        <a href="#desks">Sign in</a>
+        <a href="#institutes">For institutes</a>
+        <a routerLink="/auth/pricing">Plans</a>
+      </nav>
+      <a class="lx-nav__cta" routerLink="/auth/pricing">Get started</a>
+    </header>
+
+    <div class="lx-hero__inner">
+      <h1>Practise like it's<br />the real paper.</h1>
+      <p class="lx-hero__lead">
+        Chapter tests, past-year questions and an answer sheet that checks itself.
+        Your teacher sees the same marks you do.
+      </p>
+
+      <form class="lx-pick" (ngSubmit)="go()">
+        <label class="lx-pick__field">
+          <span>I'm signing in as a</span>
+          <select [(ngModel)]="pick" name="role" aria-label="Account type">
+            <option *ngFor="let r of roles" [value]="r.id">{{ r.label | lowercase }}</option>
+          </select>
+          <ec-icon name="chevron-down" [size]="16"></ec-icon>
+        </label>
+        <button type="submit">Continue</button>
+      </form>
+      <p class="lx-hero__new">New here? <a routerLink="/auth/pricing">See the plans</a></p>
+    </div>
+
+    <!-- A pencil-filled OMR sheet -->
+    <div class="lx-omr" aria-hidden="true">
+      <div class="lx-omr__top"><span>OMR answer sheet</span><span>Set B</span></div>
+      <div class="lx-omr__roll">Roll no.<span><i>2</i><i>4</i><i>0</i><i>1</i><i>7</i></span></div>
+      <ol>
+        <li *ngFor="let row of omr; let i = index">
+          <b>{{ i + 1 | number: '2.0' }}</b>
+          <span *ngFor="let l of letters; let j = index" [class.on]="row === j">{{ l }}</span>
+        </li>
+      </ol>
+    </div>
+
+    <!-- A marked result slip -->
+    <div class="lx-slip" aria-hidden="true">
+      <div class="lx-slip__head"><span>Chapter test · Physics</span><span>Mock 4</span></div>
+      <div class="lx-slip__score">
+        <strong>62</strong><span>/80</span>
+        <svg viewBox="0 0 130 70" class="lx-pen-circle"><path d="M14 38C10 18 48 6 82 9c30 3 46 19 38 36-8 16-46 22-78 16C18 56 4 45 9 33c3-8 14-13 27-16" /></svg>
+      </div>
+      <ul>
+        <li><span>Kinematics</span><i style="--v: 90%"></i><em>18/20</em></li>
+        <li><span>Laws of motion</span><i style="--v: 75%"></i><em>15/20</em></li>
+        <li><span>Work and energy</span><i style="--v: 80%"></i><em>16/20</em></li>
+        <li class="is-low"><span>Rotation</span><i style="--v: 65%"></i><em>13/20</em></li>
+      </ul>
+      <p class="lx-slip__note">revise rotation before Friday</p>
+    </div>
+  </section>
+
+  <section class="lx-desks" id="desks">
+    <div class="lx-wrap">
+      <div class="lx-head">
+        <h2>Same marks, four desks.</h2>
+        <p>Choose yours to sign in.</p>
+      </div>
+      <div class="lx-tickets">
+        <a class="lx-ticket" *ngFor="let d of doors" [routerLink]="route(d.id)">
+          <span class="lx-ticket__top"><span>Hall ticket</span><span>{{ d.no }}</span></span>
+          <strong>{{ d.title }}</strong>
+          <span class="lx-ticket__text">{{ d.text }}</span>
+          <span class="lx-ticket__go">Sign in <ec-icon name="arrow-right" [size]="15"></ec-icon></span>
+        </a>
+      </div>
+      <p class="lx-desks__more">
+        Running the platform? <a [routerLink]="route('admin')">Admin sign in</a> ·
+        <a [routerLink]="superAdmin.route">Super admin</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="lx-why">
+    <div class="lx-wrap lx-why__grid">
+      <div>
+        <h2>Every wrong answer points somewhere.</h2>
+        <p>
+          After each test you get marks by subject and by chapter, so the next hour of study goes where it's needed.
+          Past-year questions carry the year they were asked, and weightage follows the real exam.
+        </p>
+      </div>
+      <div class="lx-sheet" aria-hidden="true">
+        <div class="lx-sheet__row"><span>Thermodynamics</span><span class="lx-dots"><i></i><i></i><i></i><i></i><i></i></span><b>5/5</b></div>
+        <div class="lx-sheet__row"><span>Optics</span><span class="lx-dots"><i></i><i></i><i></i><i></i><i class="x"></i></span><b>4/5</b></div>
+        <div class="lx-sheet__row"><span>Electrostatics</span><span class="lx-dots"><i></i><i></i><i class="x"></i><i></i><i class="x"></i></span><b>3/5</b></div>
+        <div class="lx-sheet__row is-weak"><span>Rotation</span><span class="lx-dots"><i></i><i class="x"></i><i class="x"></i><i class="x"></i><i></i></span><b>2/5</b></div>
+        <span class="lx-sheet__arrow">start here
+          <svg viewBox="0 0 90 40"><path d="M4 6c18 2 40 6 56 16 8 5 14 9 22 14M70 22l12 14-17 2" /></svg>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <section class="lx-inst" id="institutes">
+    <div class="lx-wrap lx-inst__grid">
+      <div>
+        <h2>Running a coaching class?</h2>
+        <p>
+          Give each teacher their own board, share one question bank, print OMR papers for offline tests and read
+          reports for every batch. Students see your name and logo, not ours.
+        </p>
+        <div class="lx-inst__cta">
+          <a class="lx-btn" routerLink="/auth/institution-pricing">Register your institute</a>
+          <a class="lx-link" [routerLink]="route('institute')">Institute sign in</a>
+        </div>
+      </div>
+      <ul class="lx-inst__facts">
+        <li><b>Your brand</b><span>Name, logo, colour and watermark on every screen</span></li>
+        <li><b>Offline too</b><span>Printable papers and OMR sheets, marks entered later</span></li>
+        <li><b>Reports</b><span>By batch, subject and chapter, ready for parent meetings</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="lx-foot">
+    <div class="lx-wrap lx-foot__inner">
+      <a routerLink="/" class="lx-logo lx-logo--plain" aria-label="EliteCodo home"><img src="assets/images/elitecodo.png" alt="EliteCodo" /></a>
+      <nav>
+        <a routerLink="/auth/pricing">Plans</a>
+        <a href="#desks">Sign in</a>
+        <a routerLink="/auth/Forgot-Password">Forgot password</a>
+      </nav>
+      <small>© {{ year }} EliteCodo</small>
+    </div>
+  </footer>
+</div>
