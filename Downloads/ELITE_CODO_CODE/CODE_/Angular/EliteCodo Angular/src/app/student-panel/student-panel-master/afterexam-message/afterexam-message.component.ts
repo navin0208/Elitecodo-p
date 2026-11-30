@@ -34,6 +34,16 @@ export class AfterexamMessageComponent {
     this.testName = sessionStorage.getItem('testName') || 'Exam';
   }
 
+  get firstName(): string {
+    const n = (sessionStorage.getItem('userFullName') || this.studentName || '').trim();
+    return n && n !== 'null' && n !== 'Student' ? n.split(/\s+/)[0] : '';
+  }
+
+  goToResults() {
+    const boardName = this.activateROut.snapshot.paramMap.get('name');
+    this.router.navigateByUrl(`student/${boardName}/exam-marks-distribution`);
+  }
+
   goToDashboard() {
 
     const boardName = this.activateROut.snapshot.paramMap.get('name');

@@ -1,5 +1,5 @@
 <ec-shell [nav]="nav" [brandName]="brandName" [brandLogo]="logo" brandCaption="Student" [userName]="session.name"
   userRole="Student" [userAvatar]="session.avatar" [context]="context" [showBack]="showBack" [showNotifications]="true"
-  [watermark]="watermark" (back)="goBack()" (logout)="logout()" (notifications)="openNotifications()">
+  [watermark]="watermark" [bare]="bare" (back)="goBack()" (logout)="logout()" (notifications)="openNotifications()">
   <router-outlet></router-outlet>
 </ec-shell>

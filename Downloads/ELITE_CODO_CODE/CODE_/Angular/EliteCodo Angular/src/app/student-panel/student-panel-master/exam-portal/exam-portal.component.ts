@@ -694,6 +694,90 @@ export class ExamPortalComponent {
   }
 
   // Modified selectAnswer method with proper initialization
+  // ---------- UI v2: review before submit, keyboard answering ----------
+  reviewOpen = false;
+  letters = ['A', 'B', 'C', 'D'];
+
+  get answeredCount(): number {
+    return this.getAnsweredQuestionsCount();
+  }
+
+  get unansweredNumbers(): number[] {
+    return this.questions.map((_, i) => i).filter((i) => !this.answeredQuestions[i]);
+  }
+
+  get starredCount(): number {
+    return Object.values(this.importantQuestions).filter(Boolean).length;
+  }
+
+  get progressPct(): number {
+    return this.questions.length ? Math.round((this.answeredCount / this.questions.length) * 100) : 0;
+  }
+
+  get timeTone(): string {
+    if (this.remainingTime <= 60) return 'danger';
+    if (this.remainingTime <= 300) return 'warning';
+    return '';
+  }
+
+  isChosen(i: number): boolean {
+    return this.isMultiSelectQuestion()
+      ? !!(this.selectedMultiAnswers[this.currentQuestionIndex] && this.selectedMultiAnswers[this.currentQuestionIndex][i])
+      : this.selectedAnswer === i;
+  }
+
+  openReview(): void {
+    this.reviewOpen = true;
+  }
+
+  closeReview(): void {
+    this.reviewOpen = false;
+  }
+
+  jumpFromReview(i: number): void {
+    this.reviewOpen = false;
+    this.goToQuestion(i);
+  }
+
+  confirmSubmit(): void {
+    this.reviewOpen = false;
+    this.submitExam();
+  }
+
+  clearAnswer(): void {
+    const i = this.currentQuestionIndex;
+    this.selectedAnswer = null;
+    this.selectedAnswers[i] = null;
+    if (this.selectedMultiAnswers[i]) this.selectedMultiAnswers[i] = [false, false, false, false];
+    this.answeredQuestions[i] = false;
+  }
+
+  @HostListener('document:keydown', ['$event'])
+  onExamKey(e: KeyboardEvent): void {
+    if (!this.isExamActive || this.isExamSubmitted || e.ctrlKey || e.metaKey || e.altKey) return;
+    const tag = (e.target as HTMLElement)?.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if (this.reviewOpen) {
+      if (e.key === 'Escape') this.closeReview();
+      return;
+    }
+    const k = e.key.toLowerCase();
+    const map: Record<string, number> = { a: 0, b: 1, c: 2, d: 3, '1': 0, '2': 1, '3': 2, '4': 3 };
+    if (k in map) {
+      e.preventDefault();
+      this.selectAnswer(map[k]);
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      this.isLastQuestion ? this.openReview() : this.nextQuestion();
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      this.previousQuestion();
+    } else if (k === 's') {
+      e.preventDefault();
+      this.toggleImportantQuestion();
+    }
+  }
+
   selectAnswer(index: number) {
     const isMultiSelect = this.currentQuestion.multiAnswers.length > 1;
 

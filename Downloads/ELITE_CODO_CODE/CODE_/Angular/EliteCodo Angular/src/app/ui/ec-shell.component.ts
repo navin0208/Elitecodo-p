@@ -40,6 +40,8 @@ export class EcShellComponent implements OnInit, OnDestroy {
   @Input() showBack = false;
   @Input() showNotifications = false;
   @Input() watermark: string | null = null;
+  /** Focus mode: hide sidebar and top bar (used while a test is running). */
+  @Input() bare = false;
 
   @Output() back = new EventEmitter<void>();
   @Output() logout = new EventEmitter<void>();
@@ -221,6 +223,7 @@ export class EcShellComponent implements OnInit, OnDestroy {
   // ---------- Global keys and outside clicks ----------
   @HostListener('document:keydown', ['$event'])
   onKey(ev: KeyboardEvent): void {
+    if (this.bare) return; // exam screen owns the keyboard
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test((ev.target as HTMLElement)?.tagName) ||
       (ev.target as HTMLElement)?.isContentEditable;
     if ((ev.metaKey || ev.ctrlKey) && ev.key.toLowerCase() === 'k') {

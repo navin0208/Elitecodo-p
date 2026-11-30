@@ -1,61 +1,77 @@
-@media screen and (max-width: 500px) {
-    section {
-        position: absolute;
-        width: 100%;
-        transform: translateY(20px);
-    }
+.rs-trend { padding: 1.1rem 1.25rem 0.9rem; margin-bottom: 1.25rem; }
+.rs-trend__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.9rem;
+
+  h2 { font-size: 0.95rem; margin: 0; }
+  span { font-size: 0.78rem; color: var(--ec-text-3); }
 }
-
-@media screen and (max-width: 500px) {
-    #grid_collection {
-        margin: 20px;
-    }
+.rs-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.6rem;
+  height: 150px;
+  border-bottom: 1px solid var(--ec-border);
+  padding-bottom: 0;
 }
+.rs-bar {
+  flex: 1;
+  max-width: 56px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.25rem;
+  position: relative;
 
-section {
-    position: relative;
-    width: 100%;
+  i { display: block; width: 100%; border-radius: 6px 6px 0 0; background: var(--ec-accent); min-height: 3px; }
+  &.fail i { background: color-mix(in srgb, var(--ec-danger) 75%, var(--ec-surface)); }
+  small { position: absolute; bottom: -1.35rem; font-size: 0.68rem; color: var(--ec-text-3); }
 }
+.rs-bar__val { font-size: 0.72rem; font-weight: 700; color: var(--ec-text-2); }
+.rs-trend .rs-bars { margin-bottom: 1.4rem; }
 
-.exam-results-container {
-    padding: 24px;
+.rs-table { overflow: hidden; }
+.rs-loading { padding: 2rem; text-align: center; color: var(--ec-text-3); }
+.rs-name { display: block; font-weight: 650; }
+.rs-sub { display: block; font-size: 0.78rem; color: var(--ec-text-3); font-weight: 400; }
+.rs-grade { font-weight: 750; }
+.rs-actions { white-space: nowrap; }
+.rs-actions .btn { margin-left: 0.3rem; display: inline-flex; align-items: center; }
+:host ::ng-deep .rs-table .ant-table-pagination { padding: 0 1rem; }
 
-    .content {
-        margin-top: 24px;
-        background: var(--ec-surface);
-        padding: 24px;
-    }
+.rs-detail { padding-bottom: 1rem; border-bottom: 1px solid var(--ec-border); margin-bottom: 1rem; }
+.rs-detail__score {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  flex-wrap: wrap;
 
-    .ml-2 {
-        margin-left: 8px;
-    }
-
-    .mt-4 {
-        margin-top: 16px;
-    }
-
-    .result-detail-header {
-        text-align: center;
-        margin-bottom: 24px;
-
-        h2 {
-            font-size: 24px;
-            margin-bottom: 8px;
-        }
-
-        p {
-            margin-bottom: 4px;
-            color: var(--ec-text);
-        }
-    }
-
-    .result-statistics {
-        margin-top: 24px;
-        margin-bottom: 24px;
-    }
-
-    .result-actions {
-        display: flex;
-        justify-content: center;
-    }
+  strong { font-size: 2.4rem; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+  > span:not(.ec-pill) { color: var(--ec-text-2); }
 }
+.rs-detail__meta { font-size: 0.85rem; color: var(--ec-text-3); margin-top: 0.35rem; }
+.rs-detail__h { font-size: 0.95rem; margin-bottom: 0.75rem; }
+.rs-subjects { display: grid; gap: 0.85rem; }
+.rs-subject__top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  margin-bottom: 0.35rem;
+
+  span:first-child { font-weight: 650; }
+  span:last-child { color: var(--ec-text-2); }
+}
+.rs-subject__bar {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--ec-surface-3);
+  overflow: hidden;
+
+  i { display: block; height: 100%; background: var(--ec-accent); border-radius: 4px; }
+  &.fail i { background: var(--ec-danger); }
+}
+.rs-detail__actions { display: flex; justify-content: flex-end; gap: 0.5rem; margin-top: 1.5rem; }

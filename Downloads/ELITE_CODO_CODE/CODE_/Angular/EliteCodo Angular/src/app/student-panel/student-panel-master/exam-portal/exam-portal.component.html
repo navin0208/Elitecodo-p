@@ -1,142 +1,102 @@
-<section>
-    <div class="exam-layout">
-        <!-- Left Section: Questions -->
-        <div class="question-section">
-            <div class="question-container">
-                <div class="exam-header">
-                    <h1>{{getTestName()}}</h1>
-                    <div class="time-info">
-                        Time spent on question {{ currentQuestionIndex + 1 }}:
-                        {{ getTotalTimeSpent(currentQuestionIndex) }}s
-                    </div>
-                    <div class="marks-badge">
-                        {{ currentQuestion.marks }} Marks
-                    </div>
-                </div>
-
-                <div class="question-content">
-                    <div class="question-header">
-                        <span class="question-number">Question {{ currentQuestionIndex + 1 }}</span>
-
-                        <!-- New Important Question Checkbox -->
-                        <div class="important-star" [class.active]="importantQuestions[currentQuestionIndex]"
-                            (click)="toggleImportantQuestion()">
-                            <span class="anticon">
-                                <i nz-icon nzType="star" nzTheme="fill"></i>
-                            </span>
-                            <span class="star-label">Important</span>
-                        </div>
-
-                    </div>
-
-                    <!-- Question Text with HTML Support -->
-                    <div class="question-text" [innerHTML]="sanitizeHtml(currentQuestion.question)"></div>
-
-                    <!-- Options Grid -->
-                    <div class="options-grid">
-                        <div *ngFor="let optionNum of [1,2,3,4]; let i = index" class="option-wrapper" [class.selected]="isMultiSelectQuestion() 
-                          ? (selectedMultiAnswers[currentQuestionIndex] && selectedMultiAnswers[currentQuestionIndex][i]) 
-                          : selectedAnswer === i" (click)="selectAnswer(i)">
-                            <div class="option-content">
-                                <div class="option-marker">{{ ['A', 'B', 'C', 'D'][i] }}</div>
-                                <input *ngIf="isMultiSelectQuestion()" type="checkbox" class="multi-select-checkbox"
-                                    [checked]="selectedMultiAnswers[currentQuestionIndex] && selectedMultiAnswers[currentQuestionIndex][i]">
-                                <div class="option-text"
-                                    [innerHTML]="sanitizeHtml(currentQuestion['option' + optionNum])"></div>
-                            </div>
-                        </div>
-
-                    </div>
-
-                    <!-- Navigation -->
-                    <div class="navigation-buttons">
-                        <button nz-button nzType="default" [disabled]="currentQuestionIndex === 0"
-                            (click)="previousQuestion()" class="nav-button">
-                            <span nz-icon nzType="left"></span>
-                            Previous
-                        </button>
-                        <button nz-button nzType="primary" (click)="nextQuestion()" class="nav-button">
-                            {{ isLastQuestion ? 'Submit' : 'Next' }}
-                            <span nz-icon [nzType]="isLastQuestion ? 'check' : 'right'"></span>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Right Section -->
-        <div class="status-section">
-            <!-- Timer Card -->
-            <div class="timer-card" [class.warning]="remainingTime < 300">
-                <div class="timer-header">
-                    <span nz-icon nzType="clock-circle" nzTheme="outline"></span>
-                    <h3>Time Remaining</h3>
-                </div>
-                <div class="timer-display">{{ formatTime(remainingTime) }}</div>
-            </div>
-
-            <!-- Progress Card -->
-            <div class="progress-card">
-                <div class="progress-header">
-                    <h3>Exam Progress</h3>
-                </div>
-
-                <div class="progress-stats">
-                    <div class="stat-box">
-                        <div class="stat-circle total">
-                            <div class="stat-value">{{ questions.length }}</div>
-                            <div class="stat-label">Total Questions</div>
-                        </div>
-                    </div>
-
-                    <!-- <div class="stat-box">
-                        <div class="stat-circle answered">
-                            <div class="stat-value">{{ getAnsweredQuestionsCount() }}</div>
-                            <div class="stat-label">Questions Answered</div>
-                        </div>
-                    </div> -->
-
-                    <div class="stat-box">
-                        <div class="stat-circle remaining">
-                            <div class="stat-value">{{ questions.length - getAnsweredQuestionsCount() }}</div>
-                            <div class="stat-label">Questions Remaining</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="question-map">
-                    <div class="map-title">Questions Overview</div>
-                    <div class="map-legend">
-                        <div class="legend-item">
-                            <span class="legend-box answered"></span>
-                            <span>Answered</span>
-                        </div>
-                        <div class="legend-item">
-                            <span class="legend-box current"></span>
-                            <span>Current</span>
-                        </div>
-                        <div class="legend-item">
-                            <span class="legend-box important"></span>
-                            <span>Important</span>
-                        </div>
-                        <div class="legend-item">
-                            <span class="legend-box visited-unanswered"></span>
-                            <span>Visited & Unanswered</span>
-                        </div>
-                    </div>
-                    <div class="map-grid">
-                        <div *ngFor="let question of questions; let i = index" class="question-box" [ngClass]="{
-                            'current': currentQuestionIndex === i,
-                            'answered': answeredQuestions[i],
-                            'important': importantQuestions[i] && !answeredQuestions[i],
-                            'visited-unanswered': visitedQuestions[i] && !answeredQuestions[i] && currentQuestionIndex !== i,
-                            'unanswered': !answeredQuestions[i] && !importantQuestions[i] && !visitedQuestions[i]
-                        }" (click)="goToQuestion(i)">
-                            {{ i + 1 }}
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+<div class="xp">
+  <header class="xp-top">
+    <div class="xp-top__name">
+      <img src="assets/images/elitecodo.png" alt="" class="xp-top__logo" />
+      <div>
+        <strong>{{ getTestName() }}</strong>
+        <span>{{ questions.length }} questions</span>
+      </div>
     </div>
-</section>
+
+    <div class="xp-top__progress" aria-label="Progress">
+      <span><b class="ec-num">{{ answeredCount }}</b> of {{ questions.length }} answered</span>
+      <i><i [style.width.%]="progressPct"></i></i>
+    </div>
+
+    <div class="xp-timer" [ngClass]="timeTone" role="timer" aria-live="off">
+      <ec-icon name="clock" [size]="16"></ec-icon>
+      <span class="ec-num">{{ formatTime(remainingTime) }}</span>
+    </div>
+    <button type="button" class="btn btn-primary" (click)="openReview()">Submit test</button>
+  </header>
+
+  <div class="xp-body">
+    <main class="xp-q">
+      <div class="xp-q__head">
+        <span class="xp-q__no">Question {{ currentQuestionIndex + 1 }} <em>of {{ questions.length }}</em></span>
+        <span class="ec-chip">{{ currentQuestion.marks }} {{ currentQuestion.marks === 1 ? 'mark' : 'marks' }}</span>
+        <span class="xp-q__time ec-num">{{ getTotalTimeSpent(currentQuestionIndex) }}s on this question</span>
+        <button type="button" class="xp-star" [class.on]="importantQuestions[currentQuestionIndex]" (click)="toggleImportantQuestion()"
+          [attr.aria-pressed]="!!importantQuestions[currentQuestionIndex]" title="Save as important (S)">
+          <ec-icon name="star" [size]="16"></ec-icon>
+          {{ importantQuestions[currentQuestionIndex] ? 'Saved as important' : 'Save as important' }}
+        </button>
+      </div>
+
+      <div class="xp-q__text" [innerHTML]="sanitizeHtml(currentQuestion.question)"></div>
+      <p class="xp-q__multi" *ngIf="isMultiSelectQuestion()">More than one answer can be right. Select all that apply.</p>
+
+      <div class="xp-opts" role="group" aria-label="Options">
+        <button type="button" *ngFor="let optionNum of [1, 2, 3, 4]; let i = index" class="xp-opt" [class.on]="isChosen(i)"
+          [class.multi]="isMultiSelectQuestion()" (click)="selectAnswer(i)" [attr.aria-pressed]="isChosen(i)">
+          <span class="xp-opt__key">{{ letters[i] }}</span>
+          <span class="xp-opt__text" [innerHTML]="sanitizeHtml(currentQuestion['option' + optionNum])"></span>
+        </button>
+      </div>
+
+      <div class="xp-nav">
+        <button type="button" class="btn btn-outline-secondary" [disabled]="currentQuestionIndex === 0" (click)="previousQuestion()">
+          <ec-icon name="arrow-left" [size]="16"></ec-icon><span class="ms-2">Previous</span>
+        </button>
+        <button type="button" class="btn btn-link xp-clear" (click)="clearAnswer()" [disabled]="!answeredQuestions[currentQuestionIndex]">Clear answer</button>
+        <span class="xp-nav__spacer"></span>
+        <span class="xp-keys" aria-hidden="true"><kbd>A</kbd>–<kbd>D</kbd> answer · <kbd>←</kbd><kbd>→</kbd> move · <kbd>S</kbd> save</span>
+        <button type="button" class="btn btn-primary" *ngIf="!isLastQuestion" (click)="nextQuestion()">
+          <span class="me-2">Next</span><ec-icon name="arrow-right" [size]="16"></ec-icon>
+        </button>
+        <button type="button" class="btn btn-primary" *ngIf="isLastQuestion" (click)="openReview()">Review and submit</button>
+      </div>
+    </main>
+
+    <aside class="xp-pal" aria-label="All questions">
+      <div class="xp-pal__head">
+        <strong>All questions</strong>
+        <span>{{ questions.length - answeredCount }} left</span>
+      </div>
+      <div class="xp-pal__grid">
+        <button type="button" *ngFor="let q of questions; let i = index" (click)="goToQuestion(i)"
+          [class.answered]="answeredQuestions[i]" [class.current]="currentQuestionIndex === i"
+          [class.skipped]="visitedQuestions[i] && !answeredQuestions[i] && currentQuestionIndex !== i"
+          [class.starred]="importantQuestions[i]" [attr.aria-label]="'Question ' + (i + 1)">{{ i + 1 }}</button>
+      </div>
+      <ul class="xp-legend">
+        <li><i class="answered"></i>Answered</li>
+        <li><i class="skipped"></i>Seen, not answered</li>
+        <li><i></i>Not seen</li>
+        <li><i class="starred"></i>Saved as important</li>
+      </ul>
+    </aside>
+  </div>
+
+  <div class="xp-review" *ngIf="reviewOpen" (click)="closeReview()">
+    <div class="xp-review__box" role="dialog" aria-modal="true" aria-labelledby="xp-review-title" (click)="$event.stopPropagation()">
+      <h2 id="xp-review-title">Submit your test?</h2>
+      <p>You can't change answers after you submit.</p>
+      <div class="xp-review__stats">
+        <div><b class="ec-num">{{ answeredCount }}</b><span>answered</span></div>
+        <div [class.warn]="unansweredNumbers.length"><b class="ec-num">{{ unansweredNumbers.length }}</b><span>not answered</span></div>
+        <div><b class="ec-num">{{ formatTime(remainingTime) }}</b><span>time left</span></div>
+      </div>
+      <div class="xp-review__left" *ngIf="unansweredNumbers.length">
+        <span>Not answered yet. Tap one to go back to it:</span>
+        <div>
+          <button type="button" *ngFor="let i of unansweredNumbers" (click)="jumpFromReview(i)">{{ i + 1 }}</button>
+        </div>
+      </div>
+      <div class="xp-review__actions">
+        <button type="button" class="btn btn-outline-secondary" (click)="closeReview()">Keep going</button>
+        <button type="button" class="btn btn-primary" (click)="confirmSubmit()">Submit now</button>
+      </div>
+    </div>
+  </div>
+</div>

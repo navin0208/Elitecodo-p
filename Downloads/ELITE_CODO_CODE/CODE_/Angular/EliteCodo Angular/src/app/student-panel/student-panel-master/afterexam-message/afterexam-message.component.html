@@ -1,45 +1,15 @@
-<section>
-
-    <div class="completion-container">
-        <div class="completion-card" @fadeIn>
-            <!-- Success Icon -->
-            <div class="success-icon">
-                <i nz-icon nzType="check-circle" nzTheme="fill"></i>
-            </div>
-
-            <!-- Main Content -->
-            <div class="content">
-                <h1>Test Submitted Successfully!</h1>
-                <p class="student-name">Thank you, {{studentName}}!</p>
-                <p class="test-name">{{testName}} has been completed</p>
-
-                <!-- Stats Cards -->
-                <div class="stats-container">
-                    <div class="stat-card">
-                        <i nz-icon nzType="clock-circle" nzTheme="outline"></i>
-                        <p>Test Completed</p>
-                        <span>{{ currentDate | date:'medium' }}</span>
-                    </div>
-
-                    <div class="stat-card">
-                        <i nz-icon nzType="safety-certificate" nzTheme="outline"></i>
-                        <p>Responses Recorded</p>
-                        <span>All Secure</span>
-                    </div>
-                </div>
-
-                <!-- Message -->
-                <div class="message">
-                    <p>Your responses have been successfully recorded. You will receive your results as per the
-                        examination guidelines.</p>
-                </div>
-
-                <!-- Action Button -->
-                <button nz-button nzType="primary" (click)="goToDashboard()" class="dashboard-btn">
-                    <i nz-icon nzType="home" nzTheme="outline"></i>
-                    Return to Dashboard
-                </button>
-            </div>
-        </div>
+<div class="done">
+  <div class="done__card">
+    <span class="done__tick" aria-hidden="true"><ec-icon name="check" [size]="30" [stroke]="2.6"></ec-icon></span>
+    <h1>Submitted<span *ngIf="firstName">, {{ firstName }}</span>.</h1>
+    <p class="done__lead"><strong>{{ testName }}</strong> is in. Your marks, split by subject and chapter, are on the Results page.</p>
+    <dl class="done__facts">
+      <div><dt>Handed in</dt><dd>{{ currentDate | date: 'h:mm a, d MMM' }}</dd></div>
+      <div><dt>Answers</dt><dd>Saved, can't be changed</dd></div>
+    </dl>
+    <div class="done__actions">
+      <button type="button" class="btn btn-primary btn-lg" (click)="goToResults()">See my results</button>
+      <button type="button" class="btn btn-outline-secondary btn-lg" (click)="goToDashboard()">Back to dashboard</button>
     </div>
-</section>
+  </div>
+</div>

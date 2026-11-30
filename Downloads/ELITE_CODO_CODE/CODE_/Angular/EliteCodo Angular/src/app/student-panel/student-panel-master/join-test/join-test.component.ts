@@ -46,8 +46,63 @@ export class JoinTestComponent {
     private notification: NzNotificationService
   ) { }
 
+  now = Date.now();
+  private tick?: any;
+  showEnded = false;
+
   ngOnInit(): void {
     this.filterTests();
+    this.tick = setInterval(() => (this.now = Date.now()), 30000);
+  }
+
+  ngOnDestroy(): void {
+    clearInterval(this.tick);
+  }
+
+  setKind(kind: string): void {
+    if (this.selectedTestType === kind) return;
+    this.selectedTestType = kind;
+    this.filterTests();
+  }
+
+  get live(): Test[] {
+    return this.filteredTests.filter((t) => this.getTestStatus(t).status === 'Started');
+  }
+
+  get upcoming(): Test[] {
+    return this.filteredTests
+      .filter((t) => ['Upcoming', 'Not Scheduled'].includes(this.getTestStatus(t).status))
+      .sort((a, b) => (this.getTestDateTime(a)?.getTime() || 0) - (this.getTestDateTime(b)?.getTime() || 0));
+  }
+
+  get ended(): Test[] {
+    return this.filteredTests
+      .filter((t) => this.getTestStatus(t).status === 'Ended')
+      .sort((a, b) => (this.getTestDateTime(b)?.getTime() || 0) - (this.getTestDateTime(a)?.getTime() || 0));
+  }
+
+  typeLabel(t: string): string {
+    if (!t) return 'Test';
+    return t.replace(/^Create\s+/i, '').replace(/\s+Test$/i, '').replace(/-/g, ' ').replace(/^\w/, (c) => c.toUpperCase());
+  }
+
+  startsIn(test: Test): string {
+    const d = this.getTestDateTime(test);
+    if (!d) return '';
+    const mins = Math.round((d.getTime() - this.now) / 60000);
+    if (mins <= 0) return 'Starting';
+    if (mins < 60) return `Starts in ${mins} min`;
+    const h = Math.floor(mins / 60);
+    if (h < 24) return `Starts in ${h} h ${mins % 60} min`;
+    const days = Math.round(h / 24);
+    return `Starts in ${days} ${days === 1 ? 'day' : 'days'}`;
+  }
+
+  endsIn(test: Test): string {
+    const d = this.getEndDateTime(test);
+    if (!d) return '';
+    const mins = Math.max(0, Math.round((d.getTime() - this.now) / 60000));
+    return mins < 60 ? `${mins} min left` : `${Math.floor(mins / 60)} h ${mins % 60} min left`;
   }
 
   filterTests() {

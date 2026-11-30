@@ -1,98 +1,100 @@
-<section>
-    <div class="tests-container">
-        <div class="page-header">
-            <h1 class="page-title">Available Tests</h1>
-
-            <div class="midleDiv" style="font-size: large;">
-                <label class="mx-2">
-                    <input type="radio" name="testType" value="Mock" [(ngModel)]="selectedTestType"
-                        (change)="filterTests()" />
-                    Mock
-                </label>
-                <label class="mx-2">
-                    <input type="radio" name="testType" value="Schedule" [(ngModel)]="selectedTestType"
-                        (change)="filterTests()" />
-                    Schedule
-                </label>
-            </div>
-
-            <div class="search-filter">
-                <input type="text" placeholder="Search tests..." class="search-input" [ngModel]="searchText"
-                    (input)="onSearch($event)">
-                <select class="difficulty-filter" [ngModel]="selectedStandard" (change)="onStandardChange($event)">
-                    <option value="">All Standards</option>
-                    <option *ngFor="let standard of getUniqueStandards()">{{standard}}</option>
-                </select>
-            </div>
-        </div>
-
-        <div class="tests-grid">
-            <div *ngIf="filteredTests.length === 0" class="no-tests">
-                No tests found matching your criteria.
-            </div>
-
-            <div *ngFor="let test of filteredTests" class="test-card">
-                <div class="test-card-content">
-                    <div class="test-header">
-                        <h2>{{ test.testName }}</h2>
-                        <div class="status-badges">
-                            <span class="status-badge text-center" [ngClass]="getTestStatus(test).class">
-                                {{ getTestStatus(test).status }}
-                            </span>
-                        </div>
-                    </div>
-
-                    <div class="test-details">
-                        <div class="detail-grid">
-                            <div class="detail-item">
-                                <i class="icon-marks"></i>
-                                <span>
-                                    <strong>Marks:</strong> {{ test.marks }}
-                                </span>
-                            </div>
-                            <div class="detail-item">
-                                <i class="icon-type"></i>
-                                <span>
-                                    <strong>Type:</strong> {{ test.typeOfTest }}
-                                </span>
-                            </div>
-                            <div class="detail-item">
-                                <i class="icon-clock"></i>
-                                <span>
-                                    <strong>Duration:</strong> {{ getDuration(test) }}
-                                </span>
-                            </div>
-                            <div class="detail-item">
-                                <i class="icon-calendar"></i>
-                                <span>
-                                    <strong>Schedule:</strong> {{ formatDateTime(test) }}
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="subjects-chapters">
-                        <div class="detail-item">
-                            <strong>Subjects:</strong> {{ test.subjectName.join(', ') }}
-                        </div>
-                        <div class="detail-item">
-                            <strong>Chapters:</strong> {{ test.chapterName.join(', ') }}
-                        </div>
-                    </div>
-
-                    <div class="test-footer">
-                        <div class="exam-info">
-                            <span>{{ test.questionCount }} Questions</span>
-                            <!-- <span>{{ test.yearOfAppearance }}</span> -->
-                        </div>
-                        <button class="start-test-btn" (click)="navigateToTest(test)" [disabled]="isTestEnded(test)"
-                            [ngClass]="{'btn-disabled': isTestEnded(test)}">
-                            {{ isTestEnded(test) ? 'Test Ended' : 'Start Test' }}
-                            <i class="icon-arrow-right" *ngIf="!isTestEnded(test)"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
+<div class="ec-page jt">
+  <div class="ec-page-head">
+    <div>
+      <h1>Join a test</h1>
+      <p>Tests your teachers scheduled, and the practice tests you made yourself.</p>
     </div>
-</section>
+  </div>
+
+  <div class="jt-bar">
+    <div class="jt-seg" role="tablist" aria-label="Which tests">
+      <button type="button" role="tab" [class.on]="selectedTestType === 'Schedule'" [attr.aria-selected]="selectedTestType === 'Schedule'" (click)="setKind('Schedule')">From teachers</button>
+      <button type="button" role="tab" [class.on]="selectedTestType === 'Mock'" [attr.aria-selected]="selectedTestType === 'Mock'" (click)="setKind('Mock')">My practice tests</button>
+    </div>
+    <label class="jt-search">
+      <ec-icon name="search" [size]="16"></ec-icon>
+      <input type="search" placeholder="Search by test name" [ngModel]="searchText" (input)="onSearch($event)" aria-label="Search tests" />
+    </label>
+    <select class="form-select jt-std" [ngModel]="selectedStandard" (change)="onStandardChange($event)" aria-label="Class">
+      <option value="">All classes</option>
+      <option *ngFor="let standard of getUniqueStandards()" [value]="standard">Class {{ standard }}</option>
+    </select>
+  </div>
+
+  <ng-template #row let-t let-state="state">
+    <div class="jt-row" [class.is-live]="state === 'live'" [class.is-ended]="state === 'ended'">
+      <div class="jt-date">
+        <span>{{ t.testDate | date: 'MMM' }}</span>
+        <strong>{{ t.testDate | date: 'd' }}</strong>
+      </div>
+      <div class="jt-main">
+        <span class="jt-name">{{ t.testName }}</span>
+        <span class="jt-meta">
+          {{ typeLabel(t.typeOfTest) }}
+          <ng-container *ngIf="t.subjectName?.length"> · {{ t.subjectName.join(', ') }}</ng-container>
+          · {{ t.questionCount }} questions<ng-container *ngIf="t.marks"> · {{ t.marks }} marks</ng-container>
+        </span>
+        <span class="jt-chapters" *ngIf="t.chapterName?.length">{{ t.chapterName.join(', ') }}</span>
+      </div>
+      <div class="jt-when">
+        <span class="ec-num">{{ t.startTime | slice: 0:5 }}–{{ t.endTime | slice: 0:5 }}</span>
+        <small>{{ getDuration(t) }}</small>
+      </div>
+      <div class="jt-act">
+        <ng-container [ngSwitch]="state">
+          <ng-container *ngSwitchCase="'live'">
+            <span class="ec-pill ec-pill--success">{{ endsIn(t) }}</span>
+            <button type="button" class="btn btn-primary" (click)="navigateToTest(t)">Start</button>
+          </ng-container>
+          <ng-container *ngSwitchCase="'upcoming'">
+            <span class="jt-soon">{{ startsIn(t) }}</span>
+            <button type="button" class="btn btn-outline-secondary" (click)="navigateToTest(t)">Open</button>
+          </ng-container>
+          <ng-container *ngSwitchDefault>
+            <span class="ec-pill">Ended</span>
+          </ng-container>
+        </ng-container>
+      </div>
+    </div>
+  </ng-template>
+
+  <section class="jt-group" *ngIf="live.length">
+    <h2><span class="jt-dot"></span>Live now</h2>
+    <div class="ec-card jt-list">
+      <ng-container *ngFor="let t of live">
+        <ng-container *ngTemplateOutlet="row; context: { $implicit: t, state: 'live' }"></ng-container>
+      </ng-container>
+    </div>
+  </section>
+
+  <section class="jt-group" *ngIf="upcoming.length">
+    <h2>Coming up</h2>
+    <div class="ec-card jt-list">
+      <ng-container *ngFor="let t of upcoming">
+        <ng-container *ngTemplateOutlet="row; context: { $implicit: t, state: 'upcoming' }"></ng-container>
+      </ng-container>
+    </div>
+  </section>
+
+  <div class="ec-card" *ngIf="!live.length && !upcoming.length">
+    <div class="ec-empty">
+      <span class="ec-tint ec-tint--neutral"><ec-icon name="calendar"></ec-icon></span>
+      <h3>{{ selectedTestType === 'Schedule' ? 'Nothing scheduled right now' : 'No practice tests waiting' }}</h3>
+      <p *ngIf="selectedTestType === 'Schedule'">When a teacher schedules a test for your class, it shows up here with a countdown.</p>
+      <p *ngIf="selectedTestType === 'Mock'">Make one from the chapters you want to revise. It shows up here until its end time.</p>
+      <a *ngIf="selectedTestType === 'Mock'" class="btn btn-primary mt-3" routerLink="../test">Create a practice test</a>
+    </div>
+  </div>
+
+  <section class="jt-group" *ngIf="ended.length">
+    <button type="button" class="jt-toggle" (click)="showEnded = !showEnded" [attr.aria-expanded]="showEnded">
+      <ec-icon [name]="showEnded ? 'chevron-down' : 'chevron-right'" [size]="16"></ec-icon>
+      Finished <span>{{ ended.length }}</span>
+    </button>
+    <div class="ec-card jt-list" *ngIf="showEnded">
+      <ng-container *ngFor="let t of ended">
+        <ng-container *ngTemplateOutlet="row; context: { $implicit: t, state: 'ended' }"></ng-container>
+      </ng-container>
+    </div>
+  </section>
+</div>

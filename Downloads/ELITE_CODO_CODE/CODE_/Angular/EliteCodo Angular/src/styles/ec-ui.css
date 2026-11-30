@@ -648,3 +648,10 @@ kbd,
 
 .ec-muted { color: var(--ec-text-3); }
 .ec-num { font-variant-numeric: tabular-nums; }
+
+/* Focus mode while a test is running: no sidebar, no top bar */
+.ec-app.is-bare .ec-sidebar,
+.ec-app.is-bare .ec-topbar,
+.ec-app.is-bare .ec-scrim { display: none; }
+.ec-app.is-bare .ec-content { padding: 0; }
+.ec-app.is-bare .ec-watermark { left: 0; top: 0; }

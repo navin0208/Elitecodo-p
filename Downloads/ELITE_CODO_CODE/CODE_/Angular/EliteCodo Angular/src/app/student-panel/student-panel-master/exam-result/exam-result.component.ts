@@ -32,6 +32,32 @@ export interface ExamResult {
   styleUrls: ['./exam-result.component.scss']
 })
 export class ExamResultComponent implements OnInit {
+  // ---------- UI v2 helpers ----------
+  get sorted(): any[] {
+    return [...(this.examResults || [])].sort((a: any, b: any) => new Date(b.date).getTime() - new Date(a.date).getTime());
+  }
+
+  /** Oldest to newest, last 12, for the score strip */
+  get trend(): any[] {
+    return [...this.sorted].slice(0, 12).reverse();
+  }
+
+  get average(): number {
+    const list = this.examResults || [];
+    return list.length ? Math.round(list.reduce((s: number, r: any) => s + (Number(r.percentage) || 0), 0) / list.length) : 0;
+  }
+
+  typeLabel(t: string): string {
+    if (!t) return 'Test';
+    return t.replace(/^Create\s+/i, '').replace(/\s+Test$/i, '').replace(/-/g, ' ');
+  }
+
+  tone(r: any): string {
+    if (/fail/i.test(r?.status || '')) return 'danger';
+    if (/pass/i.test(r?.status || '')) return 'success';
+    return '';
+  }
+
   examResults: ExamResult[] = [];
   loading = true;
   selectedResult: ExamResult | null = null;

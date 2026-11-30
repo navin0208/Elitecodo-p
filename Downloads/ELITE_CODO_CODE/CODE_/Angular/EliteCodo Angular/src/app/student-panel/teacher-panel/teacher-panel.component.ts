@@ -21,6 +21,7 @@ export class TeacherPanelComponent implements OnInit, OnDestroy {
   nav: EcNavSection[] = [];
   context: EcShellContext | null = null;
   showBack = false;
+  bare = false;
   session = {
     name: sessionStorage.getItem('userFullName') || '',
     className: sessionStorage.getItem('className'),
@@ -66,6 +67,7 @@ export class TeacherPanelComponent implements OnInit, OnDestroy {
 
   private build(): void {
     const url = this.router.url.split('?')[0];
+    this.bare = /\/exam-portal$/.test(url);
     const board = this.currentBoard();
     this.showBack = !/\/(student_home|dashboard)$/.test(url);
     const home = { label: 'My exams', icon: 'cap', link: '/student/student_home', keywords: 'boards change exam' };

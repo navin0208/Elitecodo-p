@@ -120,6 +120,7 @@ export class BoardDashboardComponent implements OnInit {
 
   tone(r: ResultRow): string {
     if (/fail/i.test(r.status)) return 'danger';
+    if (/pass/i.test(r.status)) return 'success';
     if (r.percentage >= 75) return 'success';
     if (r.percentage >= 40) return 'warning';
     return 'danger';
