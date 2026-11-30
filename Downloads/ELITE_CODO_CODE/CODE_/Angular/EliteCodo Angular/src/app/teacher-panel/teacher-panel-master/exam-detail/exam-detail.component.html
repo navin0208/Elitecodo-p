@@ -1,4 +1,4 @@
-<section [ngStyle]="{ 'background-color': http.getBackgroundColor() }" class="exam-detail-page">
+<section class="exam-detail-page">
     <div class="detail-container" *ngIf="examDetail" [@fadeInUp]>
         <!-- Header Section -->
         <div class="header-section">
@@ -82,15 +82,15 @@
         <!-- Tab Navigation -->
         <div class="tab-navigation">
             <button [class.active]="selectedTab === 'overview'" (click)="onTabChange('overview')"
-                style="font-size: 25px;color: black;">
+                style="font-size: 25px;color: var(--ec-text);">
                 <i class="fas fa-info-circle"></i> Overview
             </button>
             <button [class.active]="selectedTab === 'students'" (click)="onTabChange('students')"
-                style="font-size: 25px;color: black;">
+                style="font-size: 25px;color: var(--ec-text);">
                 <i class="fas fa-user-graduate"></i> Student Results
             </button>
             <button [class.active]="selectedTab === 'analysis'" (click)="onTabChange('analysis')"
-                style="font-size: 25px;color: black;">
+                style="font-size: 25px;color: var(--ec-text);">
                 <i class="fas fa-chart-pie"></i> Analysis
             </button>
         </div>

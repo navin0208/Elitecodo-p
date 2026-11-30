@@ -1,8 +1,8 @@
-<section [ngStyle]="{ 'background-color': http.getBackgroundColor() }">
+<section>
     <ng-container *ngIf="loading">
         <div class="loading-container">
             <div class="loading-spinner">
-                <i class="fas fa-circle-notch fa-3x fa-spin" style="color: #3b82f6;"></i>
+                <i class="fas fa-circle-notch fa-3x fa-spin" style="color: var(--ec-accent-ink);"></i>
             </div>
             <h3>Loading your exam results...</h3>
         </div>
@@ -10,7 +10,7 @@
 
     <ng-container *ngIf="errorMsg">
         <div class="error-container">
-            <i class="fas fa-exclamation-triangle fa-3x" style="color: #ef4444;"></i>
+            <i class="fas fa-exclamation-triangle fa-3x" style="color: var(--ec-danger);"></i>
             <h3>Oops! Something went wrong</h3>
             <p>{{errorMsg}}</p>
             <button mat-raised-button color="primary" (click)="retryLoading()">Try Again</button>

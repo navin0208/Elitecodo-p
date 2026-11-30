@@ -7,13 +7,13 @@
 }
 
 section {
-    position: absolute;
+    position: relative;
     width: 100%;
 }
 
 .test_background,
 .btn_submit {
-    background-color: #7db1f0;
+    background-color: var(--ec-accent);
     border-radius: 15px;
 }
 
@@ -57,7 +57,7 @@ select.form-select {
 }
 
 .form-control::placeholder {
-    color: #000;
+    color: var(--ec-text);
     opacity: 1;
     font-size: 0.875rem;
 }
@@ -72,13 +72,13 @@ select.form-select {
 }
 
 .exception_msg {
-    color: rgb(0, 0, 0);
+    color: var(--ec-text);
     font-size: 1.2rem;
     /* margin-left: 20%; */
 }
 
 .hr_line {
-    background-color: #fff;
+    background-color: var(--ec-surface);
     height: 2px;
 }
 
@@ -106,8 +106,8 @@ select.form-select {
 .page-item.active .page-link {
     z-index: 3;
     color: #fff;
-    background-color: #8ab9f1;
-    border-color: #8ab9f1;
+    background-color: var(--ec-accent);
+    border-color: var(--ec-accent);
 }
 
 .test-type-card {
@@ -117,7 +117,7 @@ select.form-select {
 
 .test-type-card:hover {
     transform: translateY(-10px);
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1) !important;
+    box-shadow: var(--ec-shadow-2) !important;
 }
 
 .test-icon {
@@ -125,13 +125,13 @@ select.form-select {
 }
 
 .dashboard-title {
-    color: #1890ff;
+    color: var(--ec-accent-ink);
     font-weight: 600;
 }
 
 .section-title {
-    color: #1890ff;
-    border-bottom: 2px solid #1890ff;
+    color: var(--ec-accent-ink);
+    border-bottom: 2px solid var(--ec-accent);
     padding-bottom: 10px;
 }
 

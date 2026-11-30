@@ -21,11 +21,7 @@
 /* Tooltip Text */
 [data-tooltip]::after {
     content: attr(data-tooltip);
-    background: linear-gradient(
-        135deg, 
-        rgba(46, 49, 146, 0.9) 0%, 
-        rgba(76, 121, 241, 0.9) 100%
-    );
+    background: var(--ec-accent);
     color: white;
     padding: 8px 12px;
     border-radius: 8px;
@@ -33,8 +29,7 @@
     white-space: nowrap;
     z-index: 10;
     box-shadow: 
-        0 10px 20px rgba(0, 0, 0, 0.15),
-        0 6px 6px rgba(0, 0, 0, 0.1);
+        var(--ec-shadow-1);
 }
 
 /* Tooltip Arrow */
@@ -53,14 +48,14 @@
 
 /* Top Positioning */
 [data-tooltip]:hover::before {
-    border-top-color: rgba(46, 49, 146, 0.9);
+    border-top-color: var(--ec-accent);
 }
 
 [data-tooltip][data-tooltip-position="top"]::before {
     bottom: 100%;
     left: 50%;
     transform: translateX(-50%);
-    border-top-color: rgba(46, 49, 146, 0.9);
+    border-top-color: var(--ec-accent);
 }
 
 [data-tooltip][data-tooltip-position="top"]::after {
@@ -79,7 +74,7 @@
     top: 100%;
     left: 50%;
     transform: translateX(-50%);
-    border-bottom-color: rgba(46, 49, 146, 0.9);
+    border-bottom-color: var(--ec-accent);
 }
 
 [data-tooltip][data-tooltip-position="bottom"]::after {
@@ -103,21 +98,12 @@
 
 /* Optional: Theme Variants */
 [data-tooltip][data-tooltip-theme="dark"]::after {
-    background: linear-gradient(
-        135deg, 
-        rgba(30, 30, 30, 0.9) 0%, 
-        rgba(50, 50, 50, 0.9) 100%
-    );
+    background: var(--ec-ink);
 }
 
 [data-tooltip][data-tooltip-theme="light"]::after {
-    background: linear-gradient(
-        135deg, 
-        rgba(255, 255, 255, 0.9) 0%, 
-        rgba(240, 240, 240, 0.9) 100%
-    );
-    color: #333;
+    background: var(--ec-surface-2);
+    color: var(--ec-text);
     box-shadow: 
-        0 10px 20px rgba(0, 0, 0, 0.1),
-        0 6px 6px rgba(0, 0, 0, 0.05);
+        var(--ec-shadow-1);
 }

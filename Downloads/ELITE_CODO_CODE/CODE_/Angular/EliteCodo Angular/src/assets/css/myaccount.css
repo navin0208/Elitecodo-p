@@ -32,7 +32,7 @@
     top: 120px;
     right: -10px;
     padding: 10px 20px;
-    background: #fff;
+    background: var(--ec-surface);
     width: 200px;
     box-sizing: 0 5px 25px rgba(0, 0, 0, .1);
     border-radius: 15px;
@@ -45,7 +45,7 @@
     top: 80px;
     visibility: visible;
     opacity: 1;
-    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+    box-shadow: var(--ec-shadow-1);
 }
 
 .action .menu::before {
@@ -55,7 +55,7 @@
     right: 28px;
     width: 20px;
     height: 20px;
-    background: #fff;
+    background: var(--ec-surface);
     transform: rotate(45deg);
 }
 
@@ -66,20 +66,20 @@
     padding: 10px 0;
     font-weight: 500;
     font-size: 18px;
-    color: #555;
+    color: var(--ec-text-2);
     line-height: 1.2em;
 }
 
 .action .menu p span {
     font-size: 14px;
-    color: #cecece;
+    color: var(--ec-text-3);
     font-weight: 400;
 }
 
 .action .menu ul li {
     list-style: none;
-    border-top: 2px solid rgba(0, 0, 0, 0.05);
-    border-bottom: 2px solid rgba(0, 0, 0, 0.05);
+    border-top: 2px solid var(--ec-border);
+    border-bottom: 2px solid var(--ec-border);
     display: flex;
     align-items: center;
     cursor: pointer;
@@ -87,7 +87,7 @@
 }
 
 .action .menu ul li:hover {
-    background-color: #17a2b8;
+    background-color: var(--ec-accent);
 }
 
 .action .menu ul {
@@ -111,7 +111,7 @@
 .action .menu ul li a {
     display: inline-block;
     text-decoration: none;
-    color: #555;
+    color: var(--ec-text-2);
     font-weight: 500;
     transition: .3s;
 }

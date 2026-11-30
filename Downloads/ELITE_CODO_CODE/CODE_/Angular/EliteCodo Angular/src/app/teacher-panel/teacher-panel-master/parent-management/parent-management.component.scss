@@ -3,7 +3,7 @@
 
 // Custom color variables
 $primary-gradient-start: #6a11cb;
-$primary-gradient-end: #2575fc;
+$primary-gradient-end: var(--ec-accent);
 @media screen and (max-width: 500px) {
     section {
         position: absolute;
@@ -19,7 +19,7 @@ $primary-gradient-end: #2575fc;
 }
 
 section {
-    position: absolute;
+    position: relative;
     width: 100%;
 }
 
@@ -50,8 +50,8 @@ section {
 
     // Input group styling
     .input-group-text {
-        background-color: #f8f9fa;
-        border: 1px solid #ced4da;
+        background-color: var(--ec-surface-2);
+        border: 1px solid var(--ec-border);
 
         i {
             color: $primary-gradient-start;
@@ -64,13 +64,13 @@ section {
 
         &:focus {
             border-color: $primary-gradient-start;
-            box-shadow: 0 0 0 0.2rem rgba($primary-gradient-start, 0.25);
+            box-shadow: var(--ec-focus);
         }
     }
 
     // Password visibility toggle
     .btn-outline-secondary {
-        border-color: #ced4da;
+        border-color: var(--ec-border);
 
         i {
             color: $primary-gradient-start;
@@ -84,7 +84,7 @@ section {
         overflow: hidden;
 
         &:hover {
-            box-shadow: 0 7px 14px rgba(50, 50, 93, .1), 0 3px 6px rgba(0, 0, 0, .08);
+            box-shadow: var(--ec-shadow-1);
         }
 
         &::before {
@@ -110,7 +110,7 @@ section {
         width: 100%;
         margin-top: 0.25rem;
         font-size: 80%;
-        color: #dc3545;
+        color: var(--ec-danger);
     }
 
     // Responsive adjustments

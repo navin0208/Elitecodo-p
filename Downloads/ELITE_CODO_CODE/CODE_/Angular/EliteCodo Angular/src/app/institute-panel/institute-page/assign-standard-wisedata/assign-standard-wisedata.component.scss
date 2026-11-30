@@ -1,7 +1,7 @@
 /* styles (assign-standard-wisedata.component.css) */
 .page-container {
-  min-height: 100vh;
-  background: linear-gradient(135deg, #f0f7ff 0%, #e6f0ff 100%);
+  min-height: auto;
+  background: var(--ec-accent-soft);
   padding: 2rem;
 }
 
@@ -11,17 +11,17 @@
 }
 
 .main-card {
-  background: white;
+  background: var(--ec-surface);
   border-radius: 12px;
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--ec-shadow-2);
 }
 
 .card-header {
   display: flex;
   align-items: center;
   padding: 1.5rem;
-  background: linear-gradient(135deg, #8f94fb 0%, #4e54c8 100%);
-  /* background: -webkit-linear-gradient(to left, #8f94fb, #4e54c8); */
+  background: var(--ec-accent);
+  /* background: var(--ec-accent); */
 
   border-radius: 12px 12px 0 0;
   margin: -24px -24px 24px -24px;
@@ -63,14 +63,14 @@
 .section-label {
   display: flex;
   align-items: center;
-  color: #1f1f1f;
+  color: var(--ec-text);
   font-weight: 500;
   margin-bottom: 8px;
 }
 
 .section-icon {
   margin-right: 8px;
-  color: #1890ff;
+  color: var(--ec-accent-ink);
 }
 
 .full-width {
@@ -86,13 +86,13 @@
 }
 
 .standard-card {
-  background: #fafafa;
+  background: var(--ec-surface-2);
   border-radius: 8px;
   transition: all 0.3s ease;
 }
 
 .standard-card:hover {
-  background: #f0f7ff;
+  background: var(--ec-surface-2);
 }
 
 .standard-content {
@@ -108,7 +108,7 @@
 }
 
 .remove-button:hover {
-  background: #fff1f0;
+  background: var(--ec-surface-2);
 }
 
 .checkButton {
@@ -132,13 +132,13 @@
   justify-content: flex-end;
   margin-top: 2rem;
   padding-top: 1rem;
-  border-top: 1px solid #f0f0f0;
+  border-top: 1px solid var(--ec-border);
 }
 
 .submit-button {
   padding: 0 2rem;
   height: 40px;
-  background: #4e54c8;
+  background: var(--ec-accent);
 }
 
 /* Responsive Styles */
@@ -179,8 +179,8 @@
 }
 
 ::ng-deep .ant-select-multiple .ant-select-selection-item {
-  background: #e6f7ff;
-  border-color: #91d5ff;
+  background: var(--ec-accent-soft);
+  border-color: var(--ec-accent);
 }
 
 .submit-button[disabled] {
@@ -210,7 +210,7 @@
 .container {
   .mat-table {
     width: 100%;
-    background: #ffffff;
+    background: var(--ec-surface);
     border-radius: 8px;
     overflow: hidden;
   }
@@ -218,7 +218,7 @@
   .mat-header-cell {
     font-weight: bold;
     text-transform: uppercase;
-    background: #f5f5f5;
+    background: var(--ec-surface-2);
   }
 
   .mat-cell {
@@ -227,7 +227,7 @@
 
   .standard-block {
     margin-bottom: 1rem;
-    border-bottom: 1px solid #e0e0e0;
+    border-bottom: 1px solid var(--ec-border);
     padding-bottom: 0.5rem;
     display: block;
     &:last-child {
@@ -238,7 +238,7 @@
   .standard-header {
     font-size: 14px;
     font-weight: bold;
-    color: #333;
+    color: var(--ec-text);
   }
 
   .subjects-list {
@@ -248,17 +248,17 @@
 
     li {
       font-size: 13px;
-      color: #555;
+      color: var(--ec-text-2);
     }
   }
 
   .active-status {
-    color: green;
+    color: var(--ec-success);
     font-weight: bold;
   }
 
   .inactive-status {
-    color: red;
+    color: var(--ec-danger);
     font-weight: bold;
   }
 }

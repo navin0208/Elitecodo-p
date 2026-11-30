@@ -3,12 +3,12 @@
 /* ======================================== */
 
 .pricing-section {
-  min-height: 100vh;
+  min-height: auto;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 1.5rem 2rem;
-  background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+  background: var(--ec-accent);
   position: relative;
   overflow: hidden;
 }
@@ -20,8 +20,8 @@
   left: -50%;
   width: 200%;
   height: 200%;
-  background: radial-gradient(ellipse at 30% 50%, rgba(139, 92, 246, 0.12) 0%, transparent 50%),
-              radial-gradient(ellipse at 70% 50%, rgba(79, 70, 229, 0.08) 0%, transparent 50%);
+  background: color-mix(in srgb, var(--ec-accent) 12%, transparent),
+              color-mix(in srgb, var(--ec-accent) 8%, transparent);
   animation: floatBackground 20s ease-in-out infinite;
 }
 
@@ -50,13 +50,13 @@
   color: #ffffff;
   margin-bottom: 0.2rem;
   letter-spacing: -0.5px;
-  text-shadow: 0 2px 20px rgba(139, 92, 246, 0.3);
+  text-shadow: none;
 }
 
 .pricing-header h1 span {
-  background: linear-gradient(135deg, #a78bfa, #7c3aed, #6d28d9);
+  background: var(--ec-accent);
   -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  -webkit-text-fill-color: currentColor;
   background-clip: text;
 }
 
@@ -85,7 +85,7 @@
   overflow: hidden;
   transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   cursor: pointer;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--ec-border);
   background: transparent;
 }
 
@@ -95,7 +95,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(255, 255, 255, 0.04);
+  background: color-mix(in srgb, var(--ec-surface) 4%, transparent);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border-radius: 20px;
@@ -112,35 +112,35 @@
   left: -50%;
   width: 200%;
   height: 200%;
-  background: radial-gradient(ellipse at 30% 20%, rgba(255,255,255,0.06) 0%, transparent 60%);
+  background: color-mix(in srgb, var(--ec-surface) 6%, transparent);
   pointer-events: none;
 }
 
 .plan-card:hover {
   transform: translateY(-6px) scale(1.01);
-  border-color: rgba(139, 92, 246, 0.3);
+  border-color: var(--ec-border);
 }
 
 .plan-card:hover .glass-bg {
-  background: rgba(255, 255, 255, 0.07);
+  background: color-mix(in srgb, var(--ec-surface) 7%, transparent);
   box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4),
               0 0 40px rgba(139, 92, 246, 0.08),
               inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
 .plan-card.popular {
-  border-color: rgba(139, 92, 246, 0.2);
+  border-color: var(--ec-border);
 }
 
 .plan-card.popular .glass-bg {
-  background: rgba(139, 92, 246, 0.06);
+  background: color-mix(in srgb, var(--ec-accent) 6%, transparent);
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3),
               0 0 40px rgba(139, 92, 246, 0.05),
               inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 .plan-card.popular:hover .glass-bg {
-  background: rgba(139, 92, 246, 0.1);
+  background: color-mix(in srgb, var(--ec-accent) 10%, transparent);
   box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4),
               0 0 60px rgba(139, 92, 246, 0.1),
               inset 0 1px 0 rgba(255, 255, 255, 0.12);
@@ -156,7 +156,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+  background: var(--ec-accent);
   color: white;
   padding: 0.25rem 1rem;
   border-radius: 16px;
@@ -164,7 +164,7 @@
   font-weight: 700;
   margin: 1rem auto 0;
   letter-spacing: 0.5px;
-  box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+  box-shadow: var(--ec-shadow-2);
 }
 
 /* Plan Icon */
@@ -183,7 +183,7 @@
   justify-content: center;
   font-size: 1.4rem;
   color: white;
-  box-shadow: 0 6px 20px rgba(139, 92, 246, 0.3);
+  box-shadow: var(--ec-shadow-2);
   position: relative;
 }
 
@@ -207,9 +207,9 @@
 .plan-price {
   padding: 0.75rem 1rem;
   margin: 0 1rem;
-  background: rgba(255, 255, 255, 0.04);
+  background: color-mix(in srgb, var(--ec-surface) 4%, transparent);
   border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--ec-border);
 }
 
 .price-row {
@@ -225,7 +225,7 @@
 }
 
 .price-item.annual {
-  border-left: 1px solid rgba(255, 255, 255, 0.06);
+  border-left: 1px solid var(--ec-border);
   padding-left: 0.75rem;
 }
 
@@ -258,7 +258,7 @@
 }
 
 .price-item.annual .amount {
-  color: #a78bfa;
+  color: var(--ec-accent-ink);
 }
 
 .price-period {
@@ -269,7 +269,7 @@
 
 .save-badge {
   display: inline-block;
-  background: linear-gradient(135deg, #48bb78, #38a169);
+  background: var(--ec-success);
   color: white;
   padding: 0.05rem 0.4rem;
   border-radius: 8px;
@@ -282,7 +282,7 @@
 .price-divider {
   width: 1px;
   height: 30px;
-  background: rgba(255, 255, 255, 0.06);
+  background: color-mix(in srgb, var(--ec-surface) 6%, transparent);
   flex-shrink: 0;
 }
 
@@ -290,9 +290,9 @@
 .plan-details {
   padding: 0.5rem 1rem;
   margin: 0.75rem 1rem 0;
-  background: rgba(255, 255, 255, 0.03);
+  background: color-mix(in srgb, var(--ec-surface) 3%, transparent);
   border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--ec-border);
 }
 
 .detail-item {
@@ -305,13 +305,13 @@
 }
 
 .detail-item i {
-  color: #8b5cf6;
+  color: var(--ec-accent-ink);
   font-size: 0.8rem;
   width: 18px;
 }
 
 .detail-item .price-tag {
-  background: rgba(255, 255, 255, 0.05);
+  background: color-mix(in srgb, var(--ec-surface) 5%, transparent);
   padding: 0.05rem 0.4rem;
   border-radius: 6px;
   font-size: 0.6rem;
@@ -329,7 +329,7 @@
 }
 
 .detail-note i {
-  color: #f6ad55;
+  color: var(--ec-warning);
   font-size: 0.7rem;
 }
 
@@ -338,14 +338,14 @@
   justify-content: space-between;
   padding: 0.3rem 0 0;
   margin-top: 0.2rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.04);
+  border-top: 1px solid var(--ec-border);
   font-weight: 600;
   font-size: 0.8rem;
   color: rgba(255, 255, 255, 0.75);
 }
 
 .detail-total .total-amount {
-  color: #a78bfa;
+  color: var(--ec-accent-ink);
   font-size: 0.95rem;
 }
 
@@ -371,7 +371,7 @@
 }
 
 .features li i {
-  color: #48bb78;
+  color: var(--ec-success);
   font-size: 0.7rem;
   flex-shrink: 0;
 }
@@ -392,13 +392,13 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background: linear-gradient(135deg, #8b5cf6, #6d28d9);
-  box-shadow: 0 4px 15px rgba(139, 92, 246, 0.25);
+  background: var(--ec-accent);
+  box-shadow: var(--ec-shadow-2);
 }
 
 .btn-select:hover {
   transform: scale(1.02);
-  box-shadow: 0 6px 25px rgba(139, 92, 246, 0.35);
+  box-shadow: var(--ec-shadow-2);
 }
 
 /* Trial Badge */
@@ -414,7 +414,7 @@
 }
 
 .trial-badge i {
-  color: #f6ad55;
+  color: var(--ec-warning);
 }
 
 /* Responsive */
@@ -442,7 +442,7 @@
 
   .price-item.annual {
     border-left: none;
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    border-top: 1px solid var(--ec-border);
     padding-left: 0;
     padding-top: 0.3rem;
   }

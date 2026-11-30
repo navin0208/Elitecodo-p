@@ -1,11 +1,11 @@
 .notifications-container {
     max-width: 900px;
     margin: auto;
-    background: #f9f9f9;
+    background: var(--ec-surface-2);
     border-radius: 8px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    box-shadow: var(--ec-shadow-1);
     padding: 16px;
-    font-family: Arial, sans-serif;
+    font-family: var(--ec-font);
   
     .header {
       display: flex;
@@ -19,7 +19,7 @@
       }
   
       button {
-        background: #28a745;
+        background: var(--ec-success);
         color: #fff;
         border: none;
         padding: 8px 12px;
@@ -27,7 +27,7 @@
         cursor: pointer;
   
         &:hover {
-          background: #218838;
+          background: var(--ec-success);
         }
       }
     }
@@ -36,26 +36,26 @@
       .notification-card {
         display: flex;
         align-items: flex-start;
-        background: #fff;
-        border: 1px solid #ddd;
+        background: var(--ec-surface);
+        border: 1px solid var(--ec-border);
         border-radius: 8px;
         margin-bottom: 12px;
         padding: 12px;
         transition: transform 0.2s, box-shadow 0.2s;
   
         &.unread {
-          border-color: #28a745;
+          border-color: var(--ec-success);
         }
   
         &:hover {
           transform: translateY(-4px);
-          box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+          box-shadow: var(--ec-shadow-2);
         }
   
         .icon {
           font-size: 1.5rem;
           margin-right: 12px;
-          color: #28a745;
+          color: var(--ec-success);
         }
   
         .content {
@@ -69,14 +69,14 @@
           p {
             margin: 0;
             font-size: 0.9rem;
-            color: #666;
+            color: var(--ec-text-2);
           }
   
           .time {
             display: block;
             margin-top: 4px;
             font-size: 0.8rem;
-            color: #999;
+            color: var(--ec-text-3);
           }
         }
       }
@@ -86,7 +86,7 @@
       display: block;
     //   width: 20%;
       text-align: center;
-      background: #007bff;
+      background: var(--ec-accent);
       color: #fff;
       border: none;
       padding: 10px;
@@ -94,7 +94,7 @@
       cursor: pointer;
   
       &:hover {
-        background: #0056b3;
+        background: var(--ec-accent);
       }
     }
   }
@@ -102,7 +102,7 @@
 
   .notification-card {
     &.new {
-      background-color: #e9f7ef;
+      background-color: var(--ec-success-soft);
       animation: fade-in 0.5s ease-in-out;
   
       @keyframes fade-in {

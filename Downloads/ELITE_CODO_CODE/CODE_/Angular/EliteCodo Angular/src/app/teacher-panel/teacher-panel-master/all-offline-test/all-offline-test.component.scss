@@ -1,5 +1,5 @@
 section {
-    position: absolute;
+    position: relative;
     width: 100%;
 }
 
@@ -17,7 +17,7 @@ section {
 }
 
 .error-message {
-    color: red;
+    color: var(--ec-danger);
     text-align: center;
     padding: 20px;
 }
@@ -34,6 +34,6 @@ section {
     p {
         margin-top: 10px;
         font-size: 18px;
-        color: #666;
+        color: var(--ec-text-2);
     }
 }

@@ -33,7 +33,7 @@
     position: absolute;
     top: 0;
     right: 0;
-    background-color: red;
+    background-color: var(--ec-danger);
     color: white;
     font-size: 12px;
     font-weight: bold;
@@ -51,8 +51,8 @@
     position: absolute;
     right: 0;
     top: 40px;
-    background: white;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    background: var(--ec-surface);
+    box-shadow: var(--ec-shadow-2);
     border-radius: 8px;
     min-width: 250px;
     max-height: 300px;
@@ -69,7 +69,7 @@
 /* Notification Item */
 .notifications li {
     padding: 10px;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid var(--ec-border);
 }
 
 .notifications li:last-child {
@@ -179,7 +179,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(to bottom right, #FFB457, #FF705B);
+    background: var(--ec-warning);
     color: var(--default-foreground);
     width: 40px;
     height: 40px;
@@ -223,7 +223,7 @@
 }
 
 .logout_btn:hover {
-    background-color: #FF705B;
+    background-color: var(--ec-danger);
 }
 
 li>a {

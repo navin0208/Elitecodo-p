@@ -36,7 +36,7 @@
 
 /* Error State */
 .is-invalid .form-control {
-    border-color: red;
+    border-color: var(--ec-danger);
 }
 
 /* Additional Styles */
@@ -55,15 +55,15 @@
 }
 
 .activeStatus {
-    color: #28a745 !important;
-    background-color: #d4edda !important;
+    color: var(--ec-success) !important;
+    background-color: var(--ec-success-soft) !important;
     border-radius: 4px;
     padding: 4px 12px;
 }
 
 .inactiveStatus {
-    color: #dc3545 !important;
-    background-color: #f8d7da !important;
+    color: var(--ec-danger) !important;
+    background-color: var(--ec-danger-soft) !important;
     border-radius: 4px;
     padding: 4px 12px;
 }

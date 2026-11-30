@@ -3,8 +3,8 @@
   max-width: 500px;
   border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-  background-color: white;
+  box-shadow: var(--ec-shadow-2);
+  background-color: var(--ec-surface);
   transform: translateY(0);
   animation: slide-in 0.3s ease-out;
 }
@@ -25,12 +25,12 @@
   display: flex;
   align-items: center;
   padding: 20px 24px;
-  background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+  background: var(--ec-accent);
   color: white;
 }
 
 .icon-wrapper {
-  background-color: rgba(255, 255, 255, 0.2);
+  background-color: color-mix(in srgb, var(--ec-surface) 20%, transparent);
   border-radius: 50%;
   height: 40px;
   width: 40px;
@@ -63,7 +63,7 @@
 
 .close-button:hover {
   opacity: 1;
-  background-color: rgba(255, 255, 255, 0.1);
+  background-color: color-mix(in srgb, var(--ec-surface) 10%, transparent);
 }
 
 .notification-content {
@@ -74,16 +74,16 @@
   display: flex;
   align-items: center;
   font-size: 16px;
-  color: #495057;
+  color: var(--ec-text-2);
   margin-bottom: 24px;
   padding: 12px 16px;
-  background-color: #f8f9fa;
+  background-color: var(--ec-surface-2);
   border-radius: 8px;
-  border-left: 4px solid #2575fc;
+  border-left: 4px solid var(--ec-accent);
 }
 
 .status-icon {
-  color: #2575fc;
+  color: var(--ec-accent-ink);
   margin-right: 12px;
 }
 
@@ -91,7 +91,7 @@
   font-size: 16px;
   font-weight: 500;
   margin-bottom: 20px;
-  color: #343a40;
+  color: var(--ec-text);
 }
 
 .steps-container {
@@ -105,17 +105,17 @@
   align-items: center;
   padding: 16px;
   border-radius: 8px;
-  background-color: #f8f9fa;
+  background-color: var(--ec-surface-2);
   transition: all 0.2s ease;
 }
 
 .step:hover {
-  background-color: #e9ecef;
+  background-color: var(--ec-accent-soft);
   transform: translateX(5px);
 }
 
 .step-icon-wrapper {
-  background-color: #2575fc;
+  background-color: var(--ec-accent);
   color: white;
   height: 36px;
   width: 36px;
@@ -128,11 +128,11 @@
 
 .step-content {
   font-size: 14px;
-  color: #495057;
+  color: var(--ec-text-2);
 }
 
 .step-content strong {
-  color: #212529;
+  color: var(--ec-text);
   font-weight: 600;
 }
 
@@ -140,27 +140,27 @@
   display: flex;
   justify-content: flex-end;
   padding: 16px 24px;
-  background-color: #f8f9fa;
-  border-top: 1px solid #e9ecef;
+  background-color: var(--ec-surface-2);
+  border-top: 1px solid var(--ec-accent-soft-2);
 }
 
 .secondary-button {
   margin-right: 12px;
-  color: #6c757d;
+  color: var(--ec-text-2);
 }
 
 [mat-raised-button].mat-primary {
-  background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+  background: var(--ec-accent);
   border-radius: 8px;
   display: flex;
   align-items: center;
   gap: 8px;
   padding: 0 16px;
-  box-shadow: 0 4px 12px rgba(37, 117, 252, 0.2);
+  box-shadow: var(--ec-shadow-2);
   transition: all 0.2s ease;
 }
 
 [mat-raised-button].mat-primary:hover {
-  box-shadow: 0 6px 16px rgba(37, 117, 252, 0.3);
+  box-shadow: var(--ec-shadow-2);
   transform: translateY(-2px);
 }

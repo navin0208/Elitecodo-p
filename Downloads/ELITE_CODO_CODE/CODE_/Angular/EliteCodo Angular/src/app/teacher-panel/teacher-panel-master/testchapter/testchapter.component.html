@@ -1,5 +1,4 @@
 <section
-  [ngStyle]="{ 'background-color': http.getBackgroundColor() }"
   *ngIf="type !== 'chapter-wise' && type !== 'topic-wise'"
 >
   <div class="container-fluid">
@@ -90,7 +89,6 @@
 
 <!-- chapter wise & topic wise -->
 <section
-  [ngStyle]="{ 'background-color': http.getBackgroundColor() }"
   *ngIf="type === 'chapter-wise' || type === 'topic-wise'"
 >
   <div class="container-fluid">
@@ -138,7 +136,7 @@
                     {{ chapter.lessonCount }} lessons
                   </span>
                 </p>
-                <p style="color: #1f2937">
+                <p style="color: var(--ec-accent-ink)">
                   Question Count: {{ chapter.questionCount }}
                 </p>
               </div>

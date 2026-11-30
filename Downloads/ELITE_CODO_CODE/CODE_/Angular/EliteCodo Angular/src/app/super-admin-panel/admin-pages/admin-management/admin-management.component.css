@@ -32,7 +32,7 @@
 
 /* Error State */
 .is-invalid .form-control {
-    border-color: red;
+    border-color: var(--ec-danger);
 }
 
 /* Additional Styles */
@@ -53,15 +53,15 @@
 }
 
 .activeStatus {
-    color: #28a745 !important;
-    background-color: #d4edda !important;
+    color: var(--ec-success) !important;
+    background-color: var(--ec-success-soft) !important;
     border-radius: 4px;
     padding: 4px 12px;
 }
 
 .inactiveStatus {
-    color: #dc3545 !important;
-    background-color: #f8d7da !important;
+    color: var(--ec-danger) !important;
+    background-color: var(--ec-danger-soft) !important;
     border-radius: 4px;
     padding: 4px 12px;
 }
@@ -74,32 +74,32 @@
     justify-content: space-between;
     align-items: center;
     padding: 16px 24px;
-    border-bottom: 1px solid #e0e0e0;
+    border-bottom: 1px solid var(--ec-border);
 }
 
 .dialog-header h1 {
     font-size: 1.5rem;
     font-weight: 600;
     margin: 0;
-    color: #2c3e50;
+    color: var(--ec-accent-ink);
 }
 
 .close-btn {
     background: none;
     border: none;
-    color: #7f8c8d;
+    color: var(--ec-text-3);
     font-size: 1.25rem;
     cursor: pointer;
     transition: color 0.2s;
 }
 
 .close-btn:hover {
-    color: #e74c3c;
+    color: var(--ec-danger);
 }
 
 .dialog-content {
     padding: 24px;
-    color: #34495e;
+    color: var(--ec-accent-ink);
 }
 
 /* Section Styling */
@@ -112,7 +112,7 @@
 
 .section-header i {
     font-size: 1.25rem;
-    color: #3498db;
+    color: var(--ec-accent-ink);
 }
 
 .section-header h3 {
@@ -122,7 +122,7 @@
 }
 
 .section-description {
-    color: #7f8c8d;
+    color: var(--ec-text-3);
     margin-bottom: 16px;
 }
 
@@ -131,14 +131,14 @@
     display: flex;
     align-items: center;
     margin: 24px 0;
-    color: #95a5a6;
+    color: var(--ec-text-3);
 }
 
 .divider::before,
 .divider::after {
     content: "";
     flex: 1;
-    border-bottom: 1px solid #ecf0f1;
+    border-bottom: 1px solid var(--ec-accent-soft-2);
 }
 
 .divider span {
@@ -160,16 +160,16 @@
 }
 
 .download-btn {
-    background-color: #2ecc71;
+    background-color: var(--ec-success);
     color: white;
 }
 
 .download-btn:hover {
-    background-color: #27ae60;
+    background-color: var(--ec-success);
 }
 
 .submit-btn {
-    background-color: #3498db;
+    background-color: var(--ec-accent);
     color: white;
     margin-top: 16px;
     width: 100%;
@@ -177,11 +177,11 @@
 }
 
 .submit-btn:hover:not(:disabled) {
-    background-color: #2980b9;
+    background-color: var(--ec-accent);
 }
 
 .submit-btn:disabled {
-    background-color: #bdc3c7;
+    background-color: var(--ec-border-strong);
     cursor: not-allowed;
 }
 
@@ -195,7 +195,7 @@
 }
 
 .upload-area {
-    border: 2px dashed #bdc3c7;
+    border: 2px dashed var(--ec-border-strong);
     border-radius: 8px;
     padding: 32px;
     text-align: center;
@@ -204,13 +204,13 @@
 }
 
 .upload-area:hover {
-    border-color: #3498db;
-    background-color: #f8fafc;
+    border-color: var(--ec-accent);
+    background-color: var(--ec-surface-2);
 }
 
 .upload-area i {
     font-size: 2.5rem;
-    color: #3498db;
+    color: var(--ec-accent-ink);
     margin-bottom: 12px;
 }
 
@@ -220,7 +220,7 @@
 }
 
 .upload-area small {
-    color: #7f8c8d;
+    color: var(--ec-text-3);
     font-size: 0.8rem;
 }
 
@@ -229,20 +229,20 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    background-color: #f8f9fa;
+    background-color: var(--ec-surface-2);
     padding: 12px 16px;
     border-radius: 6px;
     margin-top: 16px;
 }
 
 .file-info i {
-    color: #2ecc71;
+    color: var(--ec-success);
 }
 
 .remove-btn {
     background: none;
     border: none;
-    color: #e74c3c;
+    color: var(--ec-danger);
     margin-left: auto;
     cursor: pointer;
 }
@@ -258,19 +258,19 @@
 }
 
 .status-message.success {
-    background-color: #e8f8f5;
-    color: #27ae60;
+    background-color: var(--ec-accent-soft);
+    color: var(--ec-success);
 }
 
 .status-message.error {
-    background-color: #fdedec;
-    color: #e74c3c;
+    background-color: var(--ec-danger-soft);
+    color: var(--ec-danger);
 }
 
 /* Instructions */
 .instructions {
     margin-top: 24px;
-    background-color: #f8f9fa;
+    background-color: var(--ec-surface-2);
     padding: 16px;
     border-radius: 8px;
 }
@@ -282,7 +282,7 @@
 
 .instructions li {
     margin-bottom: 8px;
-    color: #34495e;
+    color: var(--ec-accent-ink);
 }
 
 /* Responsive Adjustments */

@@ -1,7 +1,6 @@
 <section *ngIf="type === 'chapter-wise'">
   <div
     class="main_content"
-    [ngStyle]="{ 'background-color': http.getBackgroundColor() }"
   >
     <!-- Standard Cards with Subjects -->
     <div class="standards-container">
@@ -37,7 +36,6 @@
 <section *ngIf="type !== 'chapter-wise'">
   <div
     class="main_content"
-    [ngStyle]="{ 'background-color': http.getBackgroundColor() }"
   >
     <!-- Standard Cards with Subjects -->
     <div class="standards-container">

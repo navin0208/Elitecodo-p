@@ -1,7 +1,7 @@
     // teacher-management.component.scss
     .w-25 :focus {
         background: azure;
-        color: #52c41a;
+        color: var(--ec-success);
     }
 
     @media screen and (max-width: 500px) {
@@ -22,22 +22,22 @@
     .main-card {
         border-radius: 8px;
         overflow: hidden;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        box-shadow: var(--ec-shadow-2);
         transition: all 0.3s ease;
 
         &:hover {
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+            box-shadow: var(--ec-shadow-2);
         }
     }
 
     .stats-card {
         border-radius: 12px;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.09);
+        box-shadow: var(--ec-shadow-2);
         transition: all 0.3s ease;
 
         &:hover {
             transform: translateY(-3px);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+            box-shadow: var(--ec-shadow-2);
         }
 
         .stats-icon {
@@ -57,13 +57,13 @@
         h2 {
             font-size: 24px;
             font-weight: 600;
-            color: #262626;
+            color: var(--ec-text);
             margin: 0;
         }
 
         p {
             font-size: 14px;
-            color: #8c8c8c;
+            color: var(--ec-text-3);
         }
     }
 
@@ -81,12 +81,12 @@
                 transition: all 0.3s ease;
 
                 &:hover {
-                    color: #1890ff;
+                    color: var(--ec-accent-ink);
                 }
             }
 
             .ant-tabs-tab-active {
-                background: #e6f7ff;
+                background: var(--ec-accent-soft);
                 border-radius: 4px;
             }
         }
@@ -95,11 +95,11 @@
     // Table Styling
     ::ng-deep {
         .ant-table {
-            background: white;
+            background: var(--ec-surface);
             border-radius: 8px;
 
             .ant-table-thead>tr>th {
-                background: #fafafa;
+                background: var(--ec-surface-2);
                 font-weight: 600;
                 padding: 16px;
             }
@@ -109,14 +109,14 @@
             }
 
             .ant-table-tbody>tr:hover>td {
-                background: #fafafa;
+                background: var(--ec-surface-2);
             }
         }
     }
 
     // Avatar and User Info
     nz-avatar {
-        background-color: #1890ff;
+        background-color: var(--ec-accent);
         cursor: pointer;
         transition: all 0.3s ease;
 
@@ -140,7 +140,7 @@
 
         &:hover {
             transform: translateY(-1px);
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+            box-shadow: var(--ec-shadow-1);
         }
     }
 
@@ -153,7 +153,7 @@
 
         .ant-modal-header {
             padding: 20px 24px;
-            border-bottom: 1px solid #f0f0f0;
+            border-bottom: 1px solid var(--ec-border);
         }
 
         .ant-modal-body {
@@ -187,15 +187,15 @@
         font-size: 12px;
 
         &.ant-tag-success {
-            background: #f6ffed;
-            border-color: #b7eb8f;
-            color: #52c41a;
+            background: var(--ec-success-soft);
+            border-color: var(--ec-success);
+            color: var(--ec-success);
         }
 
         &.ant-tag-error {
-            background: #fff2f0;
-            border-color: #ffccc7;
-            color: #ff4d4f;
+            background: var(--ec-surface-2);
+            border-color: var(--ec-border);
+            color: var(--ec-danger);
         }
     }
 
@@ -210,7 +210,7 @@
             transition: all 0.3s ease;
 
             &:hover {
-                background: #f5f5f5;
+                background: var(--ec-surface-2);
             }
         }
     }
@@ -264,14 +264,14 @@
 
     // Error States
     .error-message {
-        color: #ff4d4f;
+        color: var(--ec-danger);
         font-size: 12px;
         margin-top: 4px;
     }
 
     // Success States
     .success-message {
-        color: #52c41a;
+        color: var(--ec-success);
         font-size: 12px;
         margin-top: 4px;
     }
@@ -314,7 +314,7 @@
 
     /* Error State */
     .is-invalid .form-control {
-        border-color: red;
+        border-color: var(--ec-danger);
     }
 
     /* Additional Styles */
@@ -331,9 +331,9 @@
         bottom: 20px;
         right: 20px;
         width: 350px;
-        background: white;
+        background: var(--ec-surface);
         border-radius: 12px;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        box-shadow: var(--ec-shadow-2);
         padding: 16px;
         display: flex;
         flex-direction: column;
@@ -353,12 +353,12 @@
             }
 
             .success-icon {
-                color: #52c41a;
+                color: var(--ec-success);
                 font-size: 28px;
             }
 
             .info-icon {
-                color: #1890ff;
+                color: var(--ec-accent-ink);
                 font-size: 28px;
             }
 
@@ -367,7 +367,7 @@
                 font-weight: 600;
                 flex-grow: 1;
                 margin-left: 12px;
-                color: #333;
+                color: var(--ec-text);
             }
 
             .close-button {
@@ -377,11 +377,11 @@
 
                 mat-icon {
                     font-size: 20px;
-                    color: #8c8c8c;
+                    color: var(--ec-text-3);
                     transition: color 0.2s ease;
 
                     &:hover {
-                        color: #333;
+                        color: var(--ec-text);
                     }
                 }
             }
@@ -393,10 +393,10 @@
                 align-items: center;
                 gap: 8px;
                 font-size: 14px;
-                color: #595959;
+                color: var(--ec-text-2);
 
                 .status-icon {
-                    color: #faad14;
+                    color: var(--ec-warning);
                     font-size: 20px;
                 }
             }
@@ -408,7 +408,7 @@
                     font-size: 16px;
                     font-weight: 600;
                     margin-bottom: 8px;
-                    color: #333;
+                    color: var(--ec-text);
                 }
 
                 .steps-container {
@@ -421,12 +421,12 @@
                         align-items: center;
                         gap: 12px;
                         padding: 8px;
-                        background: #f9f9f9;
+                        background: var(--ec-surface-2);
                         border-radius: 6px;
                         transition: all 0.3s ease;
 
                         &:hover {
-                            background: #e6f7ff;
+                            background: var(--ec-accent-soft);
                         }
 
                         .step-icon-wrapper {
@@ -435,7 +435,7 @@
                             display: flex;
                             align-items: center;
                             justify-content: center;
-                            background: #1890ff;
+                            background: var(--ec-accent);
                             color: white;
                             border-radius: 50%;
                             font-size: 16px;
@@ -443,7 +443,7 @@
 
                         .step-content {
                             font-size: 14px;
-                            color: #333;
+                            color: var(--ec-text);
                         }
                     }
                 }
@@ -458,15 +458,15 @@
 
             .secondary-button {
                 background: none;
-                border: 1px solid #d9d9d9;
-                color: #595959;
+                border: 1px solid var(--ec-border);
+                color: var(--ec-text-2);
                 border-radius: 6px;
                 padding: 6px 12px;
                 cursor: pointer;
                 transition: all 0.3s ease;
 
                 &:hover {
-                    background: #f5f5f5;
+                    background: var(--ec-surface-2);
                 }
             }
 

@@ -1,20 +1,20 @@
 /* // Loading status */
 .delete-btn {
-    background-color: #f44336;
+    background-color: var(--ec-danger);
     color: white;
 }
 
 .delete-btn:hover {
-    background-color: #da190b;
+    background-color: var(--ec-danger);
 }
 
 .edit-btn {
-    background-color: #2196f3;
+    background-color: var(--ec-accent);
     color: white;
 }
 
 .edit-btn:hover {
-    background-color: #1976d2;
+    background-color: var(--ec-accent);
 }
 
 .loading-state {
@@ -29,7 +29,7 @@
 .loading-state .spinner>div {
     width: 12px;
     height: 12px;
-    background-color: #5850ec;
+    background-color: var(--ec-accent);
     border-radius: 100%;
     display: inline-block;
     margin: 0 3px;
@@ -48,26 +48,26 @@
 .error-state {
     text-align: center;
     padding: 4rem 2rem;
-    background: white;
+    background: var(--ec-surface);
     border-radius: 1rem;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    box-shadow: var(--ec-shadow-1);
 }
 
 .empty-state i,
 .error-state i {
-    color: #6b7280;
+    color: var(--ec-text-2);
     margin-bottom: 1rem;
 }
 
 .empty-state h3,
 .error-state h3 {
-    color: #374151;
+    color: var(--ec-accent-ink);
     margin: 0 0 0.5rem;
 }
 
 .empty-state p,
 .error-state p {
-    color: #6b7280;
+    color: var(--ec-text-2);
     margin: 0;
 }
 

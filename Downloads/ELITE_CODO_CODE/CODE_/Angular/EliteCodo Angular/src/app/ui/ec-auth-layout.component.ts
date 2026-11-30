@@ -40,7 +40,11 @@ export class EcAuthLayoutComponent implements OnInit {
     return this.role === 'superadmin' ? EC_SUPER_ADMIN : EC_ROLES.find((r) => r.id === this.role) || EC_ROLES[0];
   }
 
-  ngOnInit(): void {
+  ngOnInit(): void {}
+
+  /** Remember the role once someone actually tries to sign in with it. */
+  @HostListener('submit')
+  onSubmit(): void {
     try {
       localStorage.setItem('ec.lastRole', this.role);
     } catch {

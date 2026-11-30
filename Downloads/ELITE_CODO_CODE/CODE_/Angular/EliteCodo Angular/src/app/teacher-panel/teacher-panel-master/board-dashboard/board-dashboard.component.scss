@@ -1,10 +1,10 @@
 /* dashboard.component.scss */
 .dashboard-container {
     padding: 2rem;
-    min-height: 100vh;
+    min-height: auto;
     position: absolute;
     width: 100%;
-    font-family: 'Poppins', sans-serif;
+    font-family: var(--ec-font);
 }
 
 .dashboard-header {
@@ -14,11 +14,11 @@
     h1 {
         font-weight: 700;
         margin-bottom: 0.5rem;
-        color: #333;
+        color: var(--ec-text);
     }
 
     p {
-        color: #666;
+        color: var(--ec-text-2);
         font-size: 1.1rem;
     }
 }
@@ -32,10 +32,10 @@
 }
 
 .card-item {
-    background-color: white;
+    background-color: var(--ec-surface);
     border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+    box-shadow: var(--ec-shadow-2);
     transition: all 0.3s ease;
     display: flex;
     flex-direction: column;
@@ -43,7 +43,7 @@
 
     &:hover {
         transform: translateY(-8px);
-        box-shadow: 0 12px 20px rgba(0, 0, 0, 0.12);
+        box-shadow: var(--ec-shadow-2);
     }
 
     .card-icon {
@@ -52,7 +52,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        background-color: #f8f9fa;
+        background-color: var(--ec-surface-2);
 
         img {
             height: 160px;
@@ -74,12 +74,12 @@
         h3 {
             font-weight: 600;
             margin-bottom: 0.5rem;
-            color: #333;
+            color: var(--ec-text);
             font-size: 1.25rem;
         }
 
         p {
-            color: #666;
+            color: var(--ec-text-2);
             margin-bottom: 0;
             font-size: 0.95rem;
             line-height: 1.5;
@@ -88,7 +88,7 @@
 }
 
 .card-highlighted {
-    border-left: 4px solid #4a6bfa;
+    border-left: 4px solid var(--ec-accent);
 }
 
 /* Responsive styles */

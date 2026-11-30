@@ -1,8 +1,8 @@
-$primary-color: #0f5e66;
-$secondary-color: #e0e0e0;
-$hover-color: #14676f;
+$primary-color: var(--ec-accent);
+$secondary-color: var(--ec-border);
+$hover-color: var(--ec-accent);
 $btn-color: #d25f5f;
-$text-color: #fff;
+$text-color: var(--ec-surface);
 $shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 $border-radius: 6px;
 
@@ -15,16 +15,16 @@ $border-radius: 6px;
 }
 
 section {
-  position: absolute;
+  position: relative;
   width: 100%;
 }
 
 // Variables
-$primary-color: #0f5e66;
-$secondary-color: #e0e0e0;
-$hover-color: #14676f;
+$primary-color: var(--ec-accent);
+$secondary-color: var(--ec-border);
+$hover-color: var(--ec-accent);
 $btn-color: #d25f5f;
-$text-color: #fff;
+$text-color: var(--ec-surface);
 $shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 
 * {
@@ -34,7 +34,7 @@ $shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
 
 body {
-  font-family: Arial, sans-serif;
+  font-family: var(--ec-font);
   background-color: $secondary-color;
 }
 
@@ -54,10 +54,10 @@ body {
   .left-panel,
   .right-panel {
     width: 22%;
-    background-color: #f8f9fa;
+    background-color: var(--ec-surface-2);
     padding: 15px;
     border-radius: 6px;
-    box-shadow: $shadow;
+    box-shadow: var(--ec-shadow-1);
 
     .checkbox-group {
       margin-bottom: 15px;
@@ -73,7 +73,7 @@ body {
         // width: 100%;
         padding: 5px;
         margin-top: 5px;
-        border: 1px solid #ccc;
+        border: 1px solid var(--ec-border);
         border-radius: 4px;
       }
     }
@@ -81,9 +81,9 @@ body {
 
   .main-content {
     flex: 1;
-    background-color: #fff;
+    background-color: var(--ec-surface);
     border-radius: 8px;
-    // box-shadow: $shadow;
+    // box-shadow: var(--ec-shadow-1);
     padding: 20px;
 
     .upper-section,
@@ -164,11 +164,11 @@ body {
 }
 
 .invalid {
-  border: 1px solid red;
+  border: 1px solid var(--ec-danger);
 }
 
 .error {
-  color: red;
+  color: var(--ec-danger);
   font-size: 12px;
 }
 
@@ -177,11 +177,11 @@ table {
   margin: 20px 0;
   border-collapse: collapse;
   font-size: 16px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--ec-shadow-2);
 
   th {
-    background-color: white;
-    color: black;
+    background-color: var(--ec-surface);
+    color: var(--ec-text);
     font-weight: bold;
     padding: 12px;
     text-align: left;
@@ -199,18 +199,18 @@ table {
 
   tr {
     &:nth-child(even) {
-      background-color: #f9f9f9;
+      background-color: var(--ec-surface-2);
     }
 
     &:hover {
-      background-color: #f1f1f1;
+      background-color: var(--ec-surface-3);
     }
   }
 
   // Apply border to the entire row when selected
   .selected-row {
-    // border: 2px solid #4caf50; // Green border for the selected row
-    background-color: #abc0ad; // Light green background
+    // border: 2px solid var(--ec-success); // Green border for the selected row
+    background-color: var(--ec-success); // Light green background
   }
 }
 
@@ -229,12 +229,12 @@ table {
 
 .center-preview {
   flex: 1;
-  background-color: #fff;
+  background-color: var(--ec-surface);
   border-radius: $border-radius;
-  box-shadow: $shadow;
+  box-shadow: var(--ec-shadow-1);
   padding: 20px;
   .preview-box {
-    border: 1px solid #ccc;
+    border: 1px solid var(--ec-border);
     padding: 15px;
     border-radius: $border-radius;
     .preview-content {
@@ -249,7 +249,7 @@ table {
         h5 {
           margin: 5px 0;
           font-size: 18px;
-          color: #555;
+          color: var(--ec-text-2);
         }
       }
       .middle-section {
@@ -259,7 +259,7 @@ table {
         .info-row {
           font-size: 16px;
           font-weight: bold;
-          color: #333;
+          color: var(--ec-text);
         }
       }
       .upper-section_2 {
@@ -275,19 +275,19 @@ table {
             td {
               width: 50px; // Smaller boxes
               height: 30px; // Smaller boxes
-              border: 1px solid #000;
+              border: 1px solid var(--ec-text-3);
               text-align: center;
             }
           }
         }
         .division-box {
-          border: 1px solid #000;
+          border: 1px solid var(--ec-text-3);
           padding: 10px;
           text-align: center;
           width: 100px;
         }
         .date-time-box {
-          border: 1px solid #000;
+          border: 1px solid var(--ec-text-3);
           padding: 10px;
           text-align: center;
         }
@@ -299,7 +299,7 @@ table {
         margin: 20px 0;
         .signature {
           font-size: 14px;
-          color: #555;
+          color: var(--ec-text-2);
         }
         h5 {
           margin: 0;
@@ -313,18 +313,18 @@ table {
     margin-top: 20px;
     .note-header {
       font-weight: bold;
-      color: #333;
+      color: var(--ec-text);
     }
     .note-content {
       p {
         margin: 5px 0;
-        color: #555;
+        color: var(--ec-text-2);
       }
     }
   }
   .topic-box {
     margin-top: 20px;
-    border: 1px solid #ccc;
+    border: 1px solid var(--ec-border);
     padding: 10px;
     text-align: center;
     border-radius: $border-radius;
@@ -345,7 +345,7 @@ table {
 
 .form-group {
   margin-bottom: 1.5rem;
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-family: var(--ec-font);
 }
 
 .form-group label {
@@ -353,7 +353,7 @@ table {
   margin-bottom: 0.5rem;
   font-size: 0.875rem;
   font-weight: 600;
-  color: #2d3748;
+  color: var(--ec-accent-ink);
 }
 
 .form-control {
@@ -362,10 +362,10 @@ table {
   padding: 0.625rem 1rem;
   font-size: 0.875rem;
   line-height: 1.5;
-  color: #4a5568;
-  background-color: #fff;
+  color: var(--ec-accent-ink);
+  background-color: var(--ec-surface);
   background-clip: padding-box;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--ec-accent-soft-2);
   border-radius: 0.375rem;
   transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
   appearance: none;
@@ -376,11 +376,11 @@ table {
 }
 
 .form-control:focus {
-  color: #4a5568;
-  background-color: #fff;
-  border-color: #4299e1;
+  color: var(--ec-accent-ink);
+  background-color: var(--ec-surface);
+  border-color: var(--ec-accent);
   outline: 0;
-  box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.2);
+  box-shadow: var(--ec-focus);
 }
 
 /* For modern browsers */
@@ -390,27 +390,27 @@ select::-ms-expand {
 
 /* Hover state */
 .form-control:hover {
-  border-color: #cbd5e0;
+  border-color: var(--ec-accent-soft-2);
 }
 
 /* Dark mode support */
 @media (prefers-color-scheme: dark) {
   .form-group label {
-    color: black;
+    color: var(--ec-text);
   }
 
   .form-control {
     color: #e2e8f0;
-    background-color: #2d3748;
-    border-color: #4a5568;
+    background-color: var(--ec-accent);
+    border-color: var(--ec-accent);
     background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23e2e8f0' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
   }
 
   .form-control:focus {
     color: #e2e8f0;
-    background-color: #2d3748;
-    border-color: #63b3ed;
-    box-shadow: 0 0 0 3px rgba(99, 179, 237, 0.3);
+    background-color: var(--ec-accent);
+    border-color: var(--ec-accent);
+    box-shadow: var(--ec-focus);
   }
 
   .inputwater {
@@ -419,27 +419,27 @@ select::-ms-expand {
     padding: 0.375rem 0.75rem;
     font-size: 1rem;
     line-height: 1.5;
-    color: #495057;
-    background-color: #fff;
+    color: var(--ec-text-2);
+    background-color: var(--ec-surface);
     background-clip: padding-box;
-    border: 1px solid #ced4da;
+    border: 1px solid var(--ec-border);
     border-radius: 0.25rem;
     transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
   }
 
   .inputwater:focus {
-    color: #495057;
-    background-color: #fff;
-    border-color: #80bdff;
+    color: var(--ec-text-2);
+    background-color: var(--ec-surface);
+    border-color: var(--ec-accent);
     outline: 0;
-    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    box-shadow: var(--ec-focus);
   }
 
   .watermark-container {
     position: relative;
     width: 100%;
     min-height: 300px;
-    border: 1px dashed #eee; /* can remove */
+    border: 1px dashed var(--ec-border); /* can remove */
     overflow: hidden;
   }
 
@@ -472,7 +472,7 @@ select::-ms-expand {
     width: 100%;
     height: 8px;
     -webkit-appearance: none;
-    background: #ddd;
+    background: var(--ec-border-strong);
     border-radius: 4px;
     outline: none;
     margin-top: 8px;
@@ -482,7 +482,7 @@ select::-ms-expand {
     -webkit-appearance: none;
     width: 18px;
     height: 18px;
-    background: #4285f4;
+    background: var(--ec-accent);
     border-radius: 50%;
     cursor: pointer;
   }
@@ -490,7 +490,7 @@ select::-ms-expand {
   .form-control-range::-moz-range-thumb {
     width: 18px;
     height: 18px;
-    background: #4285f4;
+    background: var(--ec-accent);
     border-radius: 50%;
     cursor: pointer;
   }
@@ -501,9 +501,9 @@ select::-ms-expand {
   display: flex;
   align-items: flex-start;
   padding: 20px;
-  border: 1px solid #ccc;
-  background-color: #f8f9fa;
-  font-family: Arial, sans-serif;
+  border: 1px solid var(--ec-border);
+  background-color: var(--ec-surface-2);
+  font-family: var(--ec-font);
 }
 // Left Column - Logo
 .left-column {
@@ -512,7 +512,7 @@ select::-ms-expand {
   .logo {
     width: 100%;
     height: auto;
-    border: 1px solid #000;
+    border: 1px solid var(--ec-text-3);
   }
 }
 // Center Column - Company Name + Exam Name
@@ -565,17 +565,17 @@ select::-ms-expand {
   }
 }
 .exam-header {
-  background-color: #ffffff;
+  background-color: var(--ec-surface);
   justify-content: center;
-  // border-top: 2px solid #000;
-  border-bottom: 2px solid #000;
+  // border-top: 2px solid var(--ec-text-3);
+  border-bottom: 2px solid var(--ec-text-3);
   padding: 8px 0;
   text-align: center;
   p {
     margin: 0;
     font-size: 14px;
     font-weight: 500;
-    color: #000;
+    color: var(--ec-text);
     letter-spacing: 0.3px;
 
     strong {
@@ -585,8 +585,8 @@ select::-ms-expand {
 }
 
 .box {
-  border: 1.5px solid #000;
-  background-color: #fff;
+  border: 1.5px solid var(--ec-text-3);
+  background-color: var(--ec-surface);
   margin-top: 20px;
   height: 32px; // matches thin exam-style box
   display: flex;
@@ -594,7 +594,7 @@ select::-ms-expand {
   justify-content: center;
   font-size: 14px;
   font-weight: 600;
-  color: #000;
+  color: var(--ec-text);
   letter-spacing: 0.4px;
   width: 100%; // full-width like image
   box-sizing: border-box;

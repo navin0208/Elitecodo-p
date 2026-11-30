@@ -1,5 +1,5 @@
 section {
-  position: absolute;
+  position: relative;
   width: 100%;
 }
 
@@ -16,16 +16,16 @@ section {
   border-collapse: collapse;
 }
 .students-grades th, .students-grades td {
-  border: 1px solid #ddd;
+  border: 1px solid var(--ec-border);
   padding: 8px;
   text-align: left;
 }
 .error-message {
-  color: red;
+  color: var(--ec-danger);
   margin-top: 20px;
 }
 .success-message {
-  color: green;
+  color: var(--ec-success);
   margin-top: 20px;
 }
 .submission-section {

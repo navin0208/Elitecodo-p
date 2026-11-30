@@ -1,4 +1,4 @@
-<section [ngStyle]="{ 'background-color': http.getBackgroundColor() }">
+<section>
   <div class="header">
     <h1>Customize Test</h1>
   </div>
@@ -177,8 +177,8 @@
     </div>
 
     <div style="padding-top: 30px" class="main-content">
-      <div style="border: 1px solid black; padding: 7px">
-        <div style="border: 1px solid black; padding: 6px">
+      <div style="border: 1px solid var(--ec-text-3); padding: 7px">
+        <div style="border: 1px solid var(--ec-text-3); padding: 6px">
           <div class="main-content">
             <!-- Format 4 Preview -->
             <div *ngIf="institute === 'Format 4'" #coverPage class="center-preview">
@@ -294,8 +294,8 @@
 
             <!-- Format 2 Preview -->
             <div *ngIf="institute === 'Format 2'" style="padding-top: 30px" class="main-content">
-              <div style="border: 1px solid black; padding: 7px">
-                <div style="border: 1px solid black; padding: 6px">
+              <div style="border: 1px solid var(--ec-text-3); padding: 7px">
+                <div style="border: 1px solid var(--ec-text-3); padding: 6px">
                   <div class="main-content">
                     <div #coverPage class="center-preview">
                       <div
@@ -326,7 +326,7 @@
                         </div>
                       </div>
 
-                      <div style="border-top: 2px solid #333; padding-top: 10px; margin-bottom: 20px;">
+                      <div style="border-top: 2px solid var(--ec-text-3); padding-top: 10px; margin-bottom: 20px;">
                         <h4 style="margin: 0; text-align: center; font-size: 16px; font-weight: 600;">
                           <span *ngFor="let subject of selectedSubjectsList; let last = last">
                             {{ subject.subjectName }}<span *ngIf="!last"> | </span>
@@ -347,8 +347,8 @@
                   <p>ii. Darken () the appropriate circle (o) with black ball-point pen.</p>
                 </div>
               </div>
-              <div style="border-top: 1px solid black; padding: 5px"></div>
-              <div style="border: 1px solid black; padding: 10px; text-align: center; margin-bottom: 10px;">
+              <div style="border-top: 1px solid var(--ec-text-3); padding: 5px"></div>
+              <div style="border: 1px solid var(--ec-text-3); padding: 10px; text-align: center; margin-bottom: 10px;">
                 <h5>Physical World And Measurement</h5>
               </div>
               <div style="padding: 50px" *ngIf="columnType === 'Single Column'">
@@ -446,8 +446,8 @@
             <p>ii. Darken () the appropriate circle (o) with black ball-point pen.</p>
           </div>
         </div>
-        <div style="border-top: 1px solid black; padding: 5px"></div>
-        <div style="border: 1px solid black; padding: 10px; text-align: center; margin-bottom: 10px;">
+        <div style="border-top: 1px solid var(--ec-text-3); padding: 5px"></div>
+        <div style="border: 1px solid var(--ec-text-3); padding: 10px; text-align: center; margin-bottom: 10px;">
           <h5>Physical World And Measurement</h5>
         </div>
 

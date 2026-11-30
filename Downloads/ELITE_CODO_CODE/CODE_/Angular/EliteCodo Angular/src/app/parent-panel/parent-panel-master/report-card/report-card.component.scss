@@ -1,18 +1,18 @@
 // Variables
-$primary-color: #1890ff;
-$success-color: #52c41a;
-$warning-color: #faad14;
-$error-color: #ff4d4f;
-$text-primary: #262626;
-$text-secondary: #595959;
+$primary-color: var(--ec-accent);
+$success-color: var(--ec-success);
+$warning-color: var(--ec-warning);
+$error-color: var(--ec-danger);
+$text-primary: var(--ec-text);
+$text-secondary: var(--ec-text-2);
 $border-radius: 8px;
 $box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 $transition: all 0.3s ease;
 
 section {
-    position: absolute;
+    position: relative;
     width: 100%;
-    min-height: 100vh;
+    min-height: auto;
     padding: 2rem;
 
     .report-card-container {
@@ -20,12 +20,12 @@ section {
         margin: 0 auto;
 
         .main-card {
-            background: white;
+            background: var(--ec-surface);
             border-radius: $border-radius;
-            box-shadow: $box-shadow;
+            box-shadow: var(--ec-shadow-1);
 
             &:hover {
-                box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+                box-shadow: var(--ec-shadow-2);
                 transform: translateY(-2px);
                 transition: $transition;
             }
@@ -39,7 +39,7 @@ section {
         margin-bottom: 2rem;
 
         ::ng-deep .ant-radio-group {
-            background: #f0f2f5;
+            background: var(--ec-accent-soft);
             padding: 0.5rem;
             border-radius: $border-radius;
 
@@ -48,8 +48,8 @@ section {
                 background: transparent;
 
                 &-checked {
-                    background: white;
-                    box-shadow: $box-shadow;
+                    background: var(--ec-surface);
+                    box-shadow: var(--ec-shadow-1);
                     color: $primary-color;
                     font-weight: 600;
                 }
@@ -61,7 +61,7 @@ section {
     .header {
         text-align: center;
         padding: 2rem 0;
-        background: linear-gradient(120deg, #1890ff11 0%, #52c41a11 100%);
+        background: color-mix(in srgb, var(--ec-success) 7%, transparent);
         border-radius: $border-radius;
         margin-bottom: 2rem;
 
@@ -129,11 +129,11 @@ section {
         margin-bottom: 2rem;
 
         .chart-card {
-            background: white;
+            background: var(--ec-surface);
             border-radius: $border-radius;
 
             ::ng-deep .ant-card-head {
-                border-bottom: 2px solid #f0f2f5;
+                border-bottom: 2px solid var(--ec-accent-soft-2);
                 padding: 0 1.5rem;
             }
 
@@ -154,7 +154,7 @@ section {
                 overflow: hidden;
 
                 th {
-                    background: #fafafa;
+                    background: var(--ec-surface-2);
                     font-weight: 600;
                 }
 
@@ -162,7 +162,7 @@ section {
                     transition: $transition;
 
                     &:hover {
-                        background: #e6f7ff;
+                        background: var(--ec-accent-soft);
                     }
                 }
 
@@ -187,20 +187,20 @@ section {
     // Summary Section
     .summary-section {
         padding: 2rem;
-        background: #fafafa;
+        background: var(--ec-surface-2);
         border-radius: $border-radius;
         margin-top: 2rem;
 
         .statistic-card {
             text-align: center;
             padding: 1.5rem;
-            background: white;
+            background: var(--ec-surface);
             border-radius: $border-radius;
             transition: $transition;
 
             &:hover {
                 transform: translateY(-5px);
-                box-shadow: $box-shadow;
+                box-shadow: var(--ec-shadow-1);
             }
         }
 

@@ -13,7 +13,7 @@
 }
 
 section {
-    position: absolute;
+    position: relative;
     width: 100%;
 }
 
@@ -22,7 +22,7 @@ section {
 
     .content {
         margin-top: 24px;
-        background: #fff;
+        background: var(--ec-surface);
         padding: 24px;
     }
 
@@ -45,7 +45,7 @@ section {
 
         p {
             margin-bottom: 4px;
-            color: rgba(0, 0, 0, 0.65);
+            color: var(--ec-text);
         }
     }
 

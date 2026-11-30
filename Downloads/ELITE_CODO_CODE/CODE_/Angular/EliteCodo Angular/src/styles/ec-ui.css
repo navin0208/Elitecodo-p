@@ -309,11 +309,13 @@ kbd,
 
 .ec-content {
   position: relative;
+  isolation: isolate;
   flex: 1;
   padding: 1.75rem 2rem 3rem;
   min-width: 0;
 }
-.ec-content > *:not(.ec-watermark) { position: relative; z-index: 1; }
+/* Page components render as blocks so older screens can size themselves */
+.ec-content > :not(router-outlet):not(.ec-watermark) { display: block; }
 .ec-watermark {
   position: fixed;
   inset: var(--ec-topbar-h) 0 0 var(--ec-sidebar-w);
@@ -322,7 +324,7 @@ kbd,
   justify-content: center;
   pointer-events: none;
   opacity: 0.045;
-  z-index: 0;
+  z-index: -1;
 }
 .ec-watermark img { max-width: 420px; max-height: 420px; filter: grayscale(1); }
 

@@ -2,14 +2,14 @@
 section {
     position: relative;
     width: 100%;
-    background-color: #f5f7fa;
+    background-color: var(--ec-surface-2);
     padding: 20px;
     border-radius: 8px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    box-shadow: var(--ec-shadow-2);
 
     @media screen and (max-width: 500px) {
         transform: translateY(20px);
-        background-color: #4e54c8;
+        background-color: var(--ec-accent);
         padding: 15px;
         border-radius: 0;
     }
@@ -20,16 +20,16 @@ section {
     max-width: 1200px;
     margin: 0 auto;
     padding: 20px;
-    background-color: #ffffff;
+    background-color: var(--ec-surface);
     border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    box-shadow: var(--ec-shadow-2);
 }
 
 /* Header Styling */
 h2 {
     font-size: 1.8rem;
     font-weight: 600;
-    color: #333333;
+    color: var(--ec-text);
     margin-bottom: 20px;
     text-align: center;
 }
@@ -49,17 +49,17 @@ h2 {
 /* Table Styling */
 nz-table {
     width: 100%;
-    border: 1px solid #e6e9f0;
+    border: 1px solid var(--ec-accent-soft-2);
     border-radius: 10px;
     // overflow: hidden;
 
     thead {
-        background-color: #f0f2f5;
+        background-color: var(--ec-accent-soft);
 
         th {
             font-size: 14px;
             font-weight: 600;
-            color: #555555;
+            color: var(--ec-text-2);
             text-align: center;
             padding: 10px;
         }
@@ -70,26 +70,26 @@ nz-table {
             transition: background-color 0.3s;
 
             &:hover {
-                background-color: #f9f9f9;
+                background-color: var(--ec-surface-2);
             }
 
             td {
                 font-size: 14px;
                 text-align: center;
                 padding: 10px;
-                color: #666666;
+                color: var(--ec-text-2);
 
                 button {
                     font-size: 12px;
                     font-weight: 500;
-                    color: #1d72b8;
+                    color: var(--ec-accent-ink);
                     text-decoration: underline;
                     background: none;
                     border: none;
                     cursor: pointer;
 
                     &:hover {
-                        color: #1056a5;
+                        color: var(--ec-accent-ink);
                     }
                 }
             }
@@ -100,7 +100,7 @@ nz-table {
 /* Modal Styling */
 .nz-modal {
     .ant-modal-header {
-        background-color: #4e54c8;
+        background-color: var(--ec-accent);
         color: #ffffff;
         font-size: 1.2rem;
         font-weight: 600;
@@ -109,22 +109,22 @@ nz-table {
 
     .ant-modal-body {
         font-size: 14px;
-        color: #555555;
+        color: var(--ec-text-2);
 
         p {
             margin-bottom: 10px;
 
             strong {
                 font-weight: 600;
-                color: #333333;
+                color: var(--ec-text);
             }
 
             a {
-                color: #4e54c8;
+                color: var(--ec-accent-ink);
                 text-decoration: underline;
 
                 &:hover {
-                    color: #3a41a3;
+                    color: var(--ec-accent-ink);
                 }
             }
         }
@@ -171,19 +171,19 @@ a {
         transition: color 0.3s, transform 0.2s;
 
         &.view-icon {
-            color: #4caf50;
+            color: var(--ec-success);
 
             &:hover {
-                color: #388e3c;
+                color: var(--ec-success);
                 transform: scale(1.2);
             }
         }
 
         &.delete-icon {
-            color: #f44336;
+            color: var(--ec-danger);
 
             &:hover {
-                color: #d32f2f;
+                color: var(--ec-danger);
                 transform: scale(1.2);
             }
         }

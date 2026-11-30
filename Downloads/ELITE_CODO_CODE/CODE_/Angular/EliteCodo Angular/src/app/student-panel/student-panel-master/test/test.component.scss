@@ -7,7 +7,7 @@
 }
 
 section {
-    position: absolute;
+    position: relative;
     width: 100%;
 }
 
@@ -21,29 +21,29 @@ nz-select {
 
 // Variables
 $primary-color: #1890ff;
-$secondary-color: #002140;
-$success-color: #52c41a;
-$warning-color: #faad14;
-$error-color: #f5222d;
-$text-color: #262626;
+$secondary-color: var(--ec-accent);
+$success-color: var(--ec-success);
+$warning-color: var(--ec-warning);
+$error-color: var(--ec-danger);
+$text-color: var(--ec-text);
 $border-radius: 4px;
 $box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
 // Color Variables
-$light-text: #8d99ae;
-$border-color: #e9ecef;
-$background-light: #f8f9fa;
+$light-text: var(--ec-accent);
+$border-color: var(--ec-accent-soft);
+$background-light: var(--ec-surface-2);
 $card-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
 $transition: all 0.3s ease;
 
 
 // Base Styles
 .test-creation-wrapper {
-    font-family: 'Inter', sans-serif;
+    font-family: var(--ec-font);
     color: $text-color;
     padding: 2rem;
-    min-height: 100vh;
+    min-height: auto;
 }
 
 .test-creation-container {
@@ -74,11 +74,11 @@ $transition: all 0.3s ease;
     transition: $transition;
 
     &.card {
-        background: white;
+        background: var(--ec-surface);
         border-radius: 12px;
         padding: 1.5rem;
-        box-shadow: $card-shadow;
-        border: 1px solid rgba(0, 0, 0, 0.05);
+        box-shadow: var(--ec-shadow-1);
+        border: 1px solid var(--ec-border);
     }
 }
 
@@ -94,7 +94,7 @@ $transition: all 0.3s ease;
 
     .divider {
         height: 2px;
-        background: linear-gradient(90deg, $primary-color, rgba($primary-color, 0.2));
+        background: none;
         border-radius: 2px;
     }
 }
@@ -120,7 +120,7 @@ $transition: all 0.3s ease;
     border-radius: 8px;
     font-size: 0.9375rem;
     transition: $transition;
-    background-color: white;
+    background-color: var(--ec-surface);
 
     &:hover {
         border-color: rgba($primary-color, 0.5);
@@ -128,7 +128,7 @@ $transition: all 0.3s ease;
 
     &:focus {
         border-color: $primary-color;
-        box-shadow: 0 0 0 3px rgba($primary-color, 0.1);
+        box-shadow: var(--ec-focus);
         outline: none;
     }
 }
@@ -138,9 +138,9 @@ $transition: all 0.3s ease;
     max-width: 1200px;
     margin: 2rem auto;
     padding: 2rem;
-    background: #ffffff;
+    background: var(--ec-surface);
     border-radius: $border-radius;
-    box-shadow: $box-shadow;
+    box-shadow: var(--ec-shadow-1);
 
     form {
         display: flex;
@@ -170,7 +170,7 @@ $transition: all 0.3s ease;
     nz-date-picker {
         width: 100%;
         padding: 0.5rem;
-        border: 1px solid #d9d9d9;
+        border: 1px solid var(--ec-border);
         border-radius: $border-radius;
         transition: all 0.3s;
 
@@ -181,7 +181,7 @@ $transition: all 0.3s ease;
         &:focus {
             outline: none;
             border-color: $primary-color;
-            box-shadow: 0 0 0 2px rgba($primary-color, 0.2);
+            box-shadow: var(--ec-focus);
         }
     }
 
@@ -193,11 +193,11 @@ $transition: all 0.3s ease;
 
 // Chapter group styles
 .chapter-group {
-    background: #fafafa;
+    background: var(--ec-surface-2);
     padding: 1rem;
     border-radius: $border-radius;
     margin-bottom: 1rem;
-    border: 1px solid #f0f0f0;
+    border: 1px solid var(--ec-border);
 
     p {
         font-weight: 500;
@@ -227,15 +227,15 @@ $transition: all 0.3s ease;
     }
 
     .group-subject {
-        background: #ffffff;
+        background: var(--ec-surface);
         padding: 1.5rem;
         border-radius: 8px;
-        border: 1px solid #f0f0f0;
-        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+        border: 1px solid var(--ec-border);
+        box-shadow: var(--ec-shadow-1);
         transition: all 0.3s ease;
 
         &:hover {
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            box-shadow: var(--ec-shadow-2);
         }
 
         .subject-title {
@@ -258,8 +258,8 @@ $transition: all 0.3s ease;
             position: relative;
             padding: 1rem;
             border-radius: 6px;
-            background: #fafafa;
-            border: 1px solid #f0f0f0;
+            background: var(--ec-surface-2);
+            border: 1px solid var(--ec-border);
             transition: all 0.3s ease;
 
             &::before {
@@ -274,14 +274,14 @@ $transition: all 0.3s ease;
             }
 
             &:hover {
-                background: #f5f5f5;
-                border-color: #e0e0e0;
+                background: var(--ec-surface-2);
+                border-color: var(--ec-border);
             }
 
             .chapter-content {
                 .chapter-name {
                     font-weight: 500;
-                    color: #2c3e50;
+                    color: var(--ec-accent-ink);
                     margin-bottom: 0.75rem;
                 }
 
@@ -292,7 +292,7 @@ $transition: all 0.3s ease;
 
                     label {
                         min-width: 70px;
-                        color: #666;
+                        color: var(--ec-text-2);
                     }
 
                     input {
@@ -300,7 +300,7 @@ $transition: all 0.3s ease;
 
                         &:focus {
                             border-color: $primary-color;
-                            box-shadow: 0 0 0 2px rgba($primary-color, 0.1);
+                            box-shadow: var(--ec-focus);
                         }
                     }
                 }
@@ -355,8 +355,8 @@ $transition: all 0.3s ease;
             }
 
             &:disabled {
-                background: #d9d9d9;
-                border-color: #d9d9d9;
+                background: var(--ec-border-strong);
+                border-color: var(--ec-border);
             }
         }
     }
@@ -414,16 +414,16 @@ $transition: all 0.3s ease;
     }
 
     &::-webkit-scrollbar-track {
-        background: #f1f1f1;
+        background: var(--ec-surface-3);
         border-radius: 4px;
     }
 
     &::-webkit-scrollbar-thumb {
-        background: #888;
+        background: var(--ec-text-3);
         border-radius: 4px;
 
         &:hover {
-            background: #555;
+            background: var(--ec-ink);
         }
     }
 }
@@ -435,7 +435,7 @@ $transition: all 0.3s ease;
 
     &:hover {
         transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        box-shadow: var(--ec-shadow-2);
     }
 }
 
@@ -461,15 +461,15 @@ $transition: all 0.3s ease;
         }
 
         .topic-group {
-            background: #fafafa;
+            background: var(--ec-surface-2);
             padding: 1.25rem;
             border-radius: 8px;
-            border: 1px solid #f0f0f0;
+            border: 1px solid var(--ec-border);
             transition: all 0.3s ease;
 
             &:hover {
-                border-color: #d9d9d9;
-                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+                border-color: var(--ec-border);
+                box-shadow: var(--ec-shadow-2);
             }
 
             .topic-info {
@@ -479,7 +479,7 @@ $transition: all 0.3s ease;
                     .topic-name {
                         display: block;
                         font-weight: 500;
-                        color: #2c3e50;
+                        color: var(--ec-accent-ink);
                         font-size: 1rem;
                     }
                 }
@@ -492,7 +492,7 @@ $transition: all 0.3s ease;
 
                     label {
                         min-width: 70px;
-                        color: #666;
+                        color: var(--ec-text-2);
                     }
 
                     input {
@@ -500,13 +500,13 @@ $transition: all 0.3s ease;
 
                         &:focus {
                             border-color: $primary-color;
-                            box-shadow: 0 0 0 2px rgba($primary-color, 0.1);
+                            box-shadow: var(--ec-focus);
                         }
                     }
 
                     .error-message {
                         width: 100%;
-                        color: #ff4d4f;
+                        color: var(--ec-danger);
                         font-size: 0.85rem;
                         margin-top: 0.5rem;
                         padding-left: calc(70px + 1rem);
@@ -551,11 +551,11 @@ $transition: all 0.3s ease;
         margin-top: 2rem;
 
         .chapter-weightage-group {
-            background: #fafafa;
+            background: var(--ec-surface-2);
             padding: 1rem;
             border-radius: $border-radius;
             margin-bottom: 1rem;
-            border: 1px solid #f0f0f0;
+            border: 1px solid var(--ec-border);
 
             .chapter-info {
                 display: flex;
@@ -597,10 +597,10 @@ $transition: all 0.3s ease;
         }
 
         .chapter-group {
-            background: #fafafa;
+            background: var(--ec-surface-2);
             padding: 1rem;
             border-radius: $border-radius;
-            border: 1px solid #f0f0f0;
+            border: 1px solid var(--ec-border);
             height: fit-content;
 
             .chapter-header {
@@ -626,7 +626,7 @@ $transition: all 0.3s ease;
             }
 
             .error-message {
-                color: #ff4d4f;
+                color: var(--ec-danger);
                 font-size: 0.85rem;
                 margin-top: 0.5rem;
             }
@@ -668,15 +668,15 @@ $transition: all 0.3s ease;
         }
 
         .chapter-group {
-            background: #fafafa;
+            background: var(--ec-surface-2);
             padding: 1.25rem;
             border-radius: 8px;
-            border: 1px solid #f0f0f0;
+            border: 1px solid var(--ec-border);
             transition: all 0.3s ease;
 
             &:hover {
-                border-color: #d9d9d9;
-                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+                border-color: var(--ec-border);
+                box-shadow: var(--ec-shadow-2);
             }
 
             .chapter-info {
@@ -685,7 +685,7 @@ $transition: all 0.3s ease;
 
                     .chapter-name {
                         font-weight: 500;
-                        color: #2c3e50;
+                        color: var(--ec-accent-ink);
                         font-size: 1rem;
                     }
                 }
@@ -697,7 +697,7 @@ $transition: all 0.3s ease;
 
                     label {
                         min-width: 70px;
-                        color: #666;
+                        color: var(--ec-text-2);
                     }
 
                     input {
@@ -707,7 +707,7 @@ $transition: all 0.3s ease;
             }
 
             .error-message {
-                color: #ff4d4f;
+                color: var(--ec-danger);
                 font-size: 0.85rem;
                 margin-top: 0.5rem;
                 padding-left: calc(70px + 1rem); // Aligns with input
@@ -735,7 +735,7 @@ $transition: all 0.3s ease;
         }
 
         .ant-table-thead>tr>th {
-            background: #f5f5f5;
+            background: var(--ec-surface-2);
             font-weight: 600;
         }
 
@@ -757,7 +757,7 @@ $transition: all 0.3s ease;
 }
 
 .subject-cell {
-    background-color: #fafafa;
+    background-color: var(--ec-surface-2);
     vertical-align: middle;
 }
 
@@ -766,7 +766,7 @@ $transition: all 0.3s ease;
 }
 
 :host ::ng-deep .ant-table-thead>tr>th {
-    background-color: #f0f2f5;
+    background-color: var(--ec-accent-soft);
     font-weight: bold;
 }
 
@@ -775,7 +775,7 @@ $transition: all 0.3s ease;
 }
 
 .text-red-500 {
-    color: #ef4444;
+    color: var(--ec-danger);
 }
 
 .text-sm {
@@ -820,15 +820,15 @@ $transition: all 0.3s ease;
         }
 
         .chapter-group {
-            background: #fafafa;
+            background: var(--ec-surface-2);
             padding: 1.25rem;
             border-radius: 8px;
-            border: 1px solid #f0f0f0;
+            border: 1px solid var(--ec-border);
             transition: all 0.3s ease;
 
             &:hover {
-                border-color: #d9d9d9;
-                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+                border-color: var(--ec-border);
+                box-shadow: var(--ec-shadow-2);
             }
 
             .chapter-info {
@@ -838,7 +838,7 @@ $transition: all 0.3s ease;
                     .chapter-name {
                         display: block;
                         font-weight: 500;
-                        color: #2c3e50;
+                        color: var(--ec-accent-ink);
                         font-size: 1rem;
                         margin-bottom: 1rem;
                     }
@@ -852,7 +852,7 @@ $transition: all 0.3s ease;
 
                     label {
                         min-width: 70px;
-                        color: #666;
+                        color: var(--ec-text-2);
                     }
 
                     input {
@@ -861,7 +861,7 @@ $transition: all 0.3s ease;
 
                     .error-message {
                         width: 100%;
-                        color: #ff4d4f;
+                        color: var(--ec-danger);
                         font-size: 0.85rem;
                         margin-top: 0.5rem;
                         padding-left: calc(70px + 1rem);

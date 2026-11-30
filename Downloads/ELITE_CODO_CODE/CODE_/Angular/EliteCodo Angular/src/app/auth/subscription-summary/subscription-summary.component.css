@@ -2,9 +2,9 @@
   max-width: 600px;
   margin: 0 auto;
   padding: 2rem;
-  background: #ffffff;
+  background: var(--ec-surface);
   border-radius: 16px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--ec-shadow-2);
 }
 
 .summary-header {
@@ -13,14 +13,14 @@
 }
 
 .summary-header h2 {
-  color: #1a202c;
+  color: var(--ec-accent-ink);
   font-size: 1.8rem;
   font-weight: 700;
   margin-bottom: 0.5rem;
 }
 
 .summary-header .subtitle {
-  color: #718096;
+  color: var(--ec-accent-ink);
   font-size: 1rem;
 }
 
@@ -29,21 +29,21 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: #edf2f7;
+  background: var(--ec-accent-soft);
   padding: 0.5rem 1rem;
   border-radius: 20px;
   margin-bottom: 1.5rem;
   font-weight: 600;
-  color: #2d3748;
+  color: var(--ec-accent-ink);
 }
 
 .plan-badge i {
-  color: #4f46e5;
+  color: var(--ec-accent-ink);
 }
 
 /* User Details */
 .user-details {
-  background: #f7fafc;
+  background: var(--ec-surface-2);
   padding: 1.25rem;
   border-radius: 12px;
   margin-bottom: 1.5rem;
@@ -51,7 +51,7 @@
 
 .user-details h4 {
   margin: 0 0 1rem 0;
-  color: #2d3748;
+  color: var(--ec-accent-ink);
   font-size: 1rem;
 }
 
@@ -59,7 +59,7 @@
   display: flex;
   justify-content: space-between;
   padding: 0.5rem 0;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--ec-accent-soft-2);
 }
 
 .detail-row:last-child {
@@ -67,11 +67,11 @@
 }
 
 .detail-row span:first-child {
-  color: #718096;
+  color: var(--ec-accent-ink);
 }
 
 .detail-row span:last-child {
-  color: #2d3748;
+  color: var(--ec-accent-ink);
   font-weight: 500;
 }
 
@@ -81,13 +81,13 @@
 }
 
 .subscription-details h4 {
-  color: #2d3748;
+  color: var(--ec-accent-ink);
   font-size: 1rem;
   margin-bottom: 1rem;
 }
 
 .detail-section {
-  background: #f7fafc;
+  background: var(--ec-surface-2);
   padding: 1rem;
   border-radius: 12px;
   margin-bottom: 1rem;
@@ -99,7 +99,7 @@
 
 .section-label {
   font-weight: 600;
-  color: #2d3748;
+  color: var(--ec-accent-ink);
   margin-bottom: 0.75rem;
 }
 
@@ -107,20 +107,20 @@
   display: flex;
   justify-content: space-between;
   padding: 0.25rem 0;
-  color: #4a5568;
+  color: var(--ec-accent-ink);
 }
 
 .detail-item.total {
   font-weight: 600;
-  color: #2d3748;
-  border-top: 1px solid #e2e8f0;
+  color: var(--ec-accent-ink);
+  border-top: 1px solid var(--ec-accent-soft-2);
   margin-top: 0.25rem;
   padding-top: 0.5rem;
 }
 
 /* Price Breakdown */
 .price-breakdown {
-  background: #f7fafc;
+  background: var(--ec-surface-2);
   padding: 1.25rem;
   border-radius: 12px;
   margin-bottom: 1.5rem;
@@ -128,7 +128,7 @@
 
 .price-breakdown h4 {
   margin: 0 0 1rem 0;
-  color: #2d3748;
+  color: var(--ec-accent-ink);
   font-size: 1rem;
 }
 
@@ -136,19 +136,19 @@
   display: flex;
   justify-content: space-between;
   padding: 0.5rem 0;
-  color: #4a5568;
+  color: var(--ec-accent-ink);
 }
 
 .price-row.total {
-  border-top: 2px solid #e2e8f0;
+  border-top: 2px solid var(--ec-accent-soft-2);
   margin-top: 0.5rem;
   padding-top: 0.75rem;
   font-weight: 700;
-  color: #2d3748;
+  color: var(--ec-accent-ink);
 }
 
 .price-row.total .total-price {
-  color: #4f46e5;
+  color: var(--ec-accent-ink);
   font-size: 1.2rem;
 }
 
@@ -163,9 +163,9 @@
   flex: 1;
   padding: 0.75rem;
   background: transparent;
-  border: 2px solid #e2e8f0;
+  border: 2px solid var(--ec-accent-soft-2);
   border-radius: 8px;
-  color: #4a5568;
+  color: var(--ec-accent-ink);
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -176,13 +176,13 @@
 }
 
 .btn-back:hover {
-  background: #f7fafc;
+  background: var(--ec-surface-2);
 }
 
 .btn-confirm {
   flex: 2;
   padding: 0.75rem;
-  background: #4f46e5;
+  background: var(--ec-accent);
   border: none;
   border-radius: 8px;
   color: white;
@@ -196,9 +196,9 @@
 }
 
 .btn-confirm:hover {
-  background: #4338ca;
+  background: var(--ec-accent);
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+  box-shadow: var(--ec-shadow-2);
 }
 
 /* Responsive */
@@ -216,8 +216,8 @@
 
 /* Duration badge */
 .duration-badge-summary {
-  background: #faf5ff;
-  color: #8b5cf6;
+  background: var(--ec-surface-2);
+  color: var(--ec-accent-ink);
   padding: 0.15rem 0.75rem;
   border-radius: 12px;
   font-size: 0.7rem;
@@ -227,18 +227,18 @@
 
 /* Duration section */
 .duration-section {
-  border: 1px solid #f3e8ff;
-  background: #faf5ff;
+  border: 1px solid var(--ec-accent-soft-2);
+  background: var(--ec-surface-2);
 }
 
 .highlight-text {
   font-weight: 700;
-  color: #8b5cf6;
+  color: var(--ec-accent-ink);
 }
 
 /* Highlight row in price breakdown */
 .price-row.highlight-row {
-  background: #faf5ff;
+  background: var(--ec-surface-2);
   padding: 0.5rem 0.75rem;
   border-radius: 6px;
   margin: 0.25rem 0;
@@ -246,7 +246,7 @@
 }
 
 .price-highlight {
-  color: #8b5cf6;
+  color: var(--ec-accent-ink);
   font-weight: 700;
 }
 
@@ -257,14 +257,14 @@
   gap: 0.5rem;
   padding: 0.75rem;
   margin-top: 0.75rem;
-  background: #f0fff4;
+  background: var(--ec-surface-2);
   border-radius: 8px;
-  border-left: 4px solid #48bb78;
+  border-left: 4px solid var(--ec-success);
   font-size: 0.85rem;
-  color: #2d3748;
+  color: var(--ec-accent-ink);
 }
 
 .validity-note i {
-  color: #48bb78;
+  color: var(--ec-success);
   font-size: 1rem;
 }

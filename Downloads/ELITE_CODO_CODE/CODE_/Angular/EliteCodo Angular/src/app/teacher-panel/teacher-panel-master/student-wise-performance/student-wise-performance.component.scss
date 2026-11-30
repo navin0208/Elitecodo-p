@@ -2,28 +2,28 @@
 // @import '../../styles/variables';
 // Add this at the top of your file
 $card-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-$primary-color: #1890ff; // Adjust color as needed
-$success-color: #52c41a; // Adjust color as needed
+$primary-color: var(--ec-accent); // Adjust color as needed
+$success-color: var(--ec-success); // Adjust color as needed
 
 section{
-  position: absolute;
+  position: relative;
   width: 100%;
 }
 
 .student-profile-container {
   padding: 24px;
-  min-height: 100vh;
+  min-height: auto;
 
   .back-nav {
     margin-bottom: 16px;
   }
 
   .profile-header {
-    background: white;
+    background: var(--ec-surface);
     border-radius: 8px;
     margin-bottom: 24px;
     padding: 24px;
-    box-shadow: $card-shadow;
+    box-shadow: var(--ec-shadow-1);
 
     .header-content {
       display: flex;
@@ -63,7 +63,7 @@ section{
     margin-bottom: 24px;
 
     .ant-card {
-      box-shadow: $card-shadow;
+      box-shadow: var(--ec-shadow-1);
       border-radius: 8px;
       transition: transform 0.3s;
 
@@ -76,7 +76,7 @@ section{
   .main-content {
     .chart-card {
       margin-bottom: 24px;
-      box-shadow: $card-shadow;
+      box-shadow: var(--ec-shadow-1);
       border-radius: 8px;
 
       .performance-chart {
@@ -86,14 +86,14 @@ section{
 
     .subjects-card {
       margin-bottom: 24px;
-      box-shadow: $card-shadow;
+      box-shadow: var(--ec-shadow-1);
       border-radius: 8px;
 
       .subject-row {
         display: flex;
         align-items: center;
         padding: 16px 0;
-        border-bottom: 1px solid #f0f0f0;
+        border-bottom: 1px solid var(--ec-border);
 
         &:last-child {
           border-bottom: none;
@@ -151,14 +151,14 @@ section{
     .notes-card,
     .actions-card {
       margin-bottom: 24px;
-      box-shadow: $card-shadow;
+      box-shadow: var(--ec-shadow-1);
       border-radius: 8px;
     }
 
     .notes-card {
       .note-item {
         padding: 12px 0;
-        border-bottom: 1px solid #f0f0f0;
+        border-bottom: 1px solid var(--ec-border);
 
         &:last-child {
           border-bottom: none;
@@ -182,7 +182,7 @@ section{
 
         .note-content {
           margin: 0;
-          color: rgba(0, 0, 0, 0.65);
+          color: var(--ec-text);
         }
       }
     }

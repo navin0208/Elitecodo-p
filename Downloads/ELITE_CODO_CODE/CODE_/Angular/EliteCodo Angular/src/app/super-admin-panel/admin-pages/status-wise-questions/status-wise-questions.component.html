@@ -11,7 +11,7 @@
 <ng-container *ngIf="!loading && !errorMsg">
 
     <mat-card class="m-2 p-3">
-        <h3 class="text-center form-heaading" style="color: #17a2b8;">View {{questionStatus}} Questions*</h3>
+        <h3 class="text-center form-heaading" style="color: var(--ec-accent-ink);">View {{questionStatus}} Questions*</h3>
     </mat-card>
 
     <div class="question-card" *ngFor="let question of paginatedQuestions">

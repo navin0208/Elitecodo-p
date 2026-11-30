@@ -2,9 +2,9 @@
   max-width: 800px;
   margin: 0 auto;
   padding: 2rem;
-  background: #ffffff;
+  background: var(--ec-surface);
   border-radius: 16px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--ec-shadow-2);
 }
 
 .customizer-header {
@@ -13,14 +13,14 @@
 }
 
 .customizer-header h2 {
-  color: #1a202c;
+  color: var(--ec-accent-ink);
   font-size: 1.8rem;
   font-weight: 700;
   margin-bottom: 0.5rem;
 }
 
 .customizer-header .subtitle {
-  color: #718096;
+  color: var(--ec-accent-ink);
   font-size: 1rem;
 }
 
@@ -37,13 +37,13 @@
   align-items: center;
   padding: 1rem;
   border-radius: 12px;
-  border: 2px solid #e2e8f0;
+  border: 2px solid var(--ec-accent-soft-2);
   transition: all 0.3s ease;
 }
 
 .slot-card.default {
-  background: #f7fafc;
-  border-color: #e2e8f0;
+  background: var(--ec-surface-2);
+  border-color: var(--ec-accent-soft-2);
 }
 
 .slot-icon {
@@ -52,10 +52,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #edf2f7;
+  background: var(--ec-accent-soft);
   border-radius: 50%;
   margin-right: 1rem;
-  color: #4a5568;
+  color: var(--ec-accent-ink);
   font-size: 1.2rem;
 }
 
@@ -64,7 +64,7 @@
 }
 
 .slot-info h4 {
-  color: #4a5568;
+  color: var(--ec-accent-ink);
   font-size: 0.9rem;
   font-weight: 600;
   margin: 0 0 0.25rem 0;
@@ -73,12 +73,12 @@
 .slot-info .count {
   font-size: 1.5rem;
   font-weight: 700;
-  color: #2d3748;
+  color: var(--ec-accent-ink);
 }
 
 .slot-info .included {
   font-size: 0.75rem;
-  color: #48bb78;
+  color: var(--ec-success);
   margin: 0;
 }
 
@@ -88,14 +88,14 @@
 }
 
 .extra-slots h3 {
-  color: #2d3748;
+  color: var(--ec-accent-ink);
   font-size: 1.2rem;
   font-weight: 600;
   margin-bottom: 1.5rem;
 }
 
 .slot-config {
-  background: #f7fafc;
+  background: var(--ec-surface-2);
   border-radius: 12px;
   padding: 1.25rem;
   margin-bottom: 1rem;
@@ -117,11 +117,11 @@
   align-items: center;
   gap: 0.5rem;
   font-weight: 600;
-  color: #2d3748;
+  color: var(--ec-accent-ink);
 }
 
 .config-label i {
-  color: #4a5568;
+  color: var(--ec-accent-ink);
 }
 
 .config-price {
@@ -133,12 +133,12 @@
 .config-price .price {
   font-size: 1.1rem;
   font-weight: 700;
-  color: #2d3748;
+  color: var(--ec-accent-ink);
 }
 
 .config-price .per-unit {
   font-size: 0.8rem;
-  color: #718096;
+  color: var(--ec-accent-ink);
 }
 
 .config-control {
@@ -153,8 +153,8 @@
   height: 36px;
   border: none;
   border-radius: 50%;
-  background: #edf2f7;
-  color: #4a5568;
+  background: var(--ec-accent-soft);
+  color: var(--ec-accent-ink);
   cursor: pointer;
   transition: all 0.2s ease;
   display: flex;
@@ -163,7 +163,7 @@
 }
 
 .config-control button:hover:not(:disabled) {
-  background: #e2e8f0;
+  background: var(--ec-accent-soft);
 }
 
 .config-control button:disabled {
@@ -175,17 +175,17 @@
   width: 60px;
   height: 36px;
   text-align: center;
-  border: 2px solid #e2e8f0;
+  border: 2px solid var(--ec-accent-soft-2);
   border-radius: 8px;
   font-size: 1rem;
   font-weight: 600;
-  color: #2d3748;
-  background: white;
+  color: var(--ec-accent-ink);
+  background: var(--ec-surface);
 }
 
 .config-control .slot-input:focus {
   outline: none;
-  border-color: #4f46e5;
+  border-color: var(--ec-accent);
 }
 
 .config-extra-info {
@@ -196,17 +196,17 @@
 }
 
 .config-extra-info .total-slots {
-  color: #4a5568;
+  color: var(--ec-accent-ink);
 }
 
 .config-extra-info .extra-cost {
-  color: #48bb78;
+  color: var(--ec-success);
   font-weight: 600;
 }
 
 /* Price Summary */
 .price-summary {
-  background: #f7fafc;
+  background: var(--ec-surface-2);
   border-radius: 12px;
   padding: 1.25rem;
   margin-bottom: 2rem;
@@ -222,25 +222,25 @@
 
 .summary-header h3 {
   margin: 0;
-  color: #2d3748;
+  color: var(--ec-accent-ink);
   font-size: 1.1rem;
 }
 
 .summary-header i {
-  color: #718096;
+  color: var(--ec-accent-ink);
 }
 
 .summary-details {
   margin-top: 1rem;
   padding-top: 1rem;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid var(--ec-accent-soft-2);
 }
 
 .summary-row {
   display: flex;
   justify-content: space-between;
   padding: 0.5rem 0;
-  color: #4a5568;
+  color: var(--ec-accent-ink);
 }
 
 .summary-total {
@@ -248,13 +248,13 @@
   justify-content: space-between;
   padding: 0.75rem 0;
   margin-top: 0.5rem;
-  border-top: 2px solid #e2e8f0;
+  border-top: 2px solid var(--ec-accent-soft-2);
   font-weight: 700;
-  color: #2d3748;
+  color: var(--ec-accent-ink);
 }
 
 .summary-total .total-price {
-  color: #4f46e5;
+  color: var(--ec-accent-ink);
   font-size: 1.2rem;
 }
 
@@ -269,9 +269,9 @@
 .btn-back {
   padding: 0.75rem 1.5rem;
   background: transparent;
-  border: 2px solid #e2e8f0;
+  border: 2px solid var(--ec-accent-soft-2);
   border-radius: 8px;
-  color: #4a5568;
+  color: var(--ec-accent-ink);
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -281,13 +281,13 @@
 }
 
 .btn-back:hover {
-  background: #f7fafc;
-  border-color: #cbd5e0;
+  background: var(--ec-surface-2);
+  border-color: var(--ec-accent-soft-2);
 }
 
 .btn-proceed {
   padding: 0.75rem 2rem;
-  background: #4f46e5;
+  background: var(--ec-accent);
   border: none;
   border-radius: 8px;
   color: white;
@@ -300,9 +300,9 @@
 }
 
 .btn-proceed:hover:not(:disabled) {
-  background: #4338ca;
+  background: var(--ec-accent);
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+  box-shadow: var(--ec-shadow-2);
 }
 
 .btn-proceed:disabled {
@@ -336,16 +336,16 @@
 }
 
 .institute-slot {
-  background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
-  border: 2px solid #e2e8f0;
+  background: var(--ec-accent-soft);
+  border: 2px solid var(--ec-accent-soft-2);
   border-radius: 12px;
   padding: 1.5rem;
   transition: all 0.3s ease;
 }
 
 .institute-slot:hover {
-  border-color: #8b5cf6;
-  box-shadow: 0 4px 12px rgba(139, 92, 246, 0.1);
+  border-color: var(--ec-accent);
+  box-shadow: var(--ec-shadow-2);
 }
 
 .institute-slot .config-header {
@@ -361,12 +361,12 @@
   gap: 0.75rem;
   font-size: 1.1rem;
   font-weight: 600;
-  color: #2d3748;
+  color: var(--ec-accent-ink);
 }
 
 .institute-slot .config-label i {
   font-size: 1.3rem;
-  color: #8b5cf6;
+  color: var(--ec-accent-ink);
 }
 
 .institute-slot .config-price {
@@ -378,12 +378,12 @@
 .institute-slot .config-price .price {
   font-size: 1.3rem;
   font-weight: 700;
-  color: #8b5cf6;
+  color: var(--ec-accent-ink);
 }
 
 .institute-slot .config-price .per-unit {
   font-size: 0.85rem;
-  color: #718096;
+  color: var(--ec-accent-ink);
 }
 
 .institute-slot .config-control {
@@ -398,19 +398,19 @@
   height: 44px;
   border: none;
   border-radius: 50%;
-  background: white;
-  color: #4a5568;
+  background: var(--ec-surface);
+  color: var(--ec-accent-ink);
   cursor: pointer;
   transition: all 0.2s ease;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 1.2rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  box-shadow: var(--ec-shadow-2);
 }
 
 .institute-slot .config-control button:hover:not(:disabled) {
-  background: #8b5cf6;
+  background: var(--ec-accent);
   color: white;
   transform: scale(1.05);
 }
@@ -425,35 +425,35 @@
   width: 80px;
   height: 44px;
   text-align: center;
-  border: 2px solid #e2e8f0;
+  border: 2px solid var(--ec-accent-soft-2);
   border-radius: 8px;
   font-size: 1.2rem;
   font-weight: 700;
-  color: #2d3748;
-  background: white;
+  color: var(--ec-accent-ink);
+  background: var(--ec-surface);
   transition: all 0.2s ease;
 }
 
 .institute-slot .config-control .slot-input:focus {
   outline: none;
-  border-color: #8b5cf6;
-  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+  border-color: var(--ec-accent);
+  box-shadow: var(--ec-focus);
 }
 
 .institute-slot .config-extra-info {
   display: flex;
   justify-content: space-between;
   padding-top: 0.75rem;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid var(--ec-accent-soft-2);
   font-size: 0.95rem;
 }
 
 .institute-slot .config-extra-info .total-slots {
-  color: #4a5568;
+  color: var(--ec-accent-ink);
 }
 
 .institute-slot .config-extra-info .extra-cost {
-  color: #8b5cf6;
+  color: var(--ec-accent-ink);
   font-weight: 700;
   font-size: 1.1rem;
 }
@@ -462,9 +462,9 @@
 .price-summary .summary-note {
   margin-top: 0.75rem;
   padding: 0.5rem;
-  background: #fef3c7;
+  background: var(--ec-warning-soft);
   border-radius: 6px;
-  color: #92400e;
+  color: var(--ec-warning);
   font-size: 0.85rem;
   text-align: center;
 }
@@ -497,8 +497,8 @@
 /* ======================================== */
 
 .duration-slot {
-  background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
-  border: 2px solid #e2e8f0;
+  background: var(--ec-accent-soft);
+  border: 2px solid var(--ec-accent-soft-2);
   border-radius: 12px;
   padding: 1.5rem;
   margin-top: 0.5rem;
@@ -515,9 +515,9 @@
   flex: 1;
   min-width: 70px;
   padding: 0.75rem 1rem;
-  border: 2px solid #e2e8f0;
+  border: 2px solid var(--ec-accent-soft-2);
   border-radius: 10px;
-  background: white;
+  background: var(--ec-surface);
   cursor: pointer;
   transition: all 0.3s ease;
   display: flex;
@@ -528,42 +528,42 @@
 }
 
 .duration-btn:hover {
-  border-color: #8b5cf6;
+  border-color: var(--ec-accent);
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(139, 92, 246, 0.15);
+  box-shadow: var(--ec-shadow-2);
 }
 
 .duration-btn.active {
-  border-color: #8b5cf6;
-  background: #faf5ff;
-  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+  border-color: var(--ec-accent);
+  background: var(--ec-surface-2);
+  box-shadow: var(--ec-focus);
 }
 
 .duration-value {
   font-size: 1.3rem;
   font-weight: 700;
-  color: #2d3748;
+  color: var(--ec-accent-ink);
 }
 
 .duration-btn.active .duration-value {
-  color: #8b5cf6;
+  color: var(--ec-accent-ink);
 }
 
 .duration-label {
   font-size: 0.7rem;
-  color: #718096;
+  color: var(--ec-accent-ink);
   font-weight: 500;
 }
 
 .duration-btn.active .duration-label {
-  color: #8b5cf6;
+  color: var(--ec-accent-ink);
 }
 
 .duration-badge {
   font-size: 0.55rem;
   font-weight: 700;
   color: white;
-  background: #48bb78;
+  background: var(--ec-success);
   padding: 0.1rem 0.5rem;
   border-radius: 10px;
   position: absolute;
@@ -573,7 +573,7 @@
 
 /* Highlight row in price summary */
 .summary-row.highlight {
-  background: #faf5ff;
+  background: var(--ec-surface-2);
   padding: 0.5rem 0.75rem;
   border-radius: 6px;
   margin: 0.25rem 0;
@@ -581,7 +581,7 @@
 }
 
 .price-highlight {
-  color: #8b5cf6;
+  color: var(--ec-accent-ink);
   font-weight: 700;
 }
 
@@ -606,8 +606,8 @@
 /* ======================================== */
 
 .duration-slot {
-  background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
-  border: 2px solid #e2e8f0;
+  background: var(--ec-accent-soft);
+  border: 2px solid var(--ec-accent-soft-2);
   border-radius: 12px;
   padding: 1.5rem;
   margin-top: 0.5rem;
@@ -626,21 +626,21 @@
   gap: 0.75rem;
   font-size: 1rem;
   font-weight: 600;
-  color: #2d3748;
+  color: var(--ec-accent-ink);
 }
 
 .duration-slot .config-label i {
   font-size: 1.2rem;
-  color: #8b5cf6;
+  color: var(--ec-accent-ink);
 }
 
 .duration-select {
   padding: 0.6rem 2rem 0.6rem 1rem;
-  border: 2px solid #e2e8f0;
+  border: 2px solid var(--ec-accent-soft-2);
   border-radius: 8px;
   font-size: 1rem;
   font-weight: 600;
-  color: #2d3748;
+  color: var(--ec-accent-ink);
   background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%234a5568' d='M6 8L1 3h10z'/%3E%3C/svg%3E") no-repeat right 0.75rem center;
   background-size: 12px;
   cursor: pointer;
@@ -653,12 +653,12 @@
 }
 
 .duration-select:hover {
-  border-color: #b794f4;
+  border-color: var(--ec-accent);
 }
 
 .duration-select:focus {
-  border-color: #8b5cf6;
-  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+  border-color: var(--ec-accent);
+  box-shadow: var(--ec-focus);
 }
 
 .duration-select option {
@@ -670,22 +670,22 @@
   display: flex;
   justify-content: space-between;
   padding-top: 0.75rem;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid var(--ec-accent-soft-2);
   font-size: 0.95rem;
 }
 
 .duration-info .duration-note {
-  color: #4a5568;
+  color: var(--ec-accent-ink);
 }
 
 .duration-info .duration-price {
-  color: #8b5cf6;
+  color: var(--ec-accent-ink);
   font-weight: 700;
 }
 
 /* Highlight row in price summary */
 .summary-row.highlight {
-  background: #faf5ff;
+  background: var(--ec-surface-2);
   padding: 0.5rem 0.75rem;
   border-radius: 6px;
   margin: 0.25rem 0;
@@ -693,7 +693,7 @@
 }
 
 .price-highlight {
-  color: #8b5cf6;
+  color: var(--ec-accent-ink);
   font-weight: 700;
 }
 
@@ -728,16 +728,16 @@
 }
 
 .teacher-slot {
-  background: linear-gradient(135deg, #f0f7ff 0%, #e8f0fe 100%);
-  border: 2px solid #e2e8f0;
+  background: var(--ec-accent-soft);
+  border: 2px solid var(--ec-accent-soft-2);
   border-radius: 12px;
   padding: 1.5rem;
   transition: all 0.3s ease;
 }
 
 .teacher-slot:hover {
-  border-color: #0ea5e9;
-  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.1);
+  border-color: var(--ec-accent);
+  box-shadow: var(--ec-shadow-2);
 }
 
 .teacher-slot .config-header {
@@ -753,23 +753,23 @@
   gap: 0.75rem;
   font-size: 1.1rem;
   font-weight: 600;
-  color: #2d3748;
+  color: var(--ec-accent-ink);
 }
 
 .teacher-slot .config-label i {
   font-size: 1.3rem;
-  color: #0ea5e9;
+  color: var(--ec-accent-ink);
 }
 
 .teacher-slot .config-price .price {
   font-size: 1.3rem;
   font-weight: 700;
-  color: #0ea5e9;
+  color: var(--ec-accent-ink);
 }
 
 .teacher-slot .config-price .per-unit {
   font-size: 0.85rem;
-  color: #718096;
+  color: var(--ec-accent-ink);
 }
 
 .teacher-slot .config-control {
@@ -784,19 +784,19 @@
   height: 44px;
   border: none;
   border-radius: 50%;
-  background: white;
-  color: #4a5568;
+  background: var(--ec-surface);
+  color: var(--ec-accent-ink);
   cursor: pointer;
   transition: all 0.2s ease;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 1.2rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  box-shadow: var(--ec-shadow-2);
 }
 
 .teacher-slot .config-control button:hover:not(:disabled) {
-  background: #0ea5e9;
+  background: var(--ec-accent);
   color: white;
   transform: scale(1.05);
 }
@@ -811,25 +811,25 @@
   width: 80px;
   height: 44px;
   text-align: center;
-  border: 2px solid #e2e8f0;
+  border: 2px solid var(--ec-accent-soft-2);
   border-radius: 8px;
   font-size: 1.2rem;
   font-weight: 700;
-  color: #2d3748;
-  background: white;
+  color: var(--ec-accent-ink);
+  background: var(--ec-surface);
   transition: all 0.2s ease;
 }
 
 .teacher-slot .config-control .slot-input:focus {
   outline: none;
-  border-color: #0ea5e9;
-  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2);
+  border-color: var(--ec-accent);
+  box-shadow: var(--ec-focus);
 }
 
 .teacher-slot .config-extra-info {
   display: flex;
   justify-content: space-between;
   padding-top: 0.75rem;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid var(--ec-accent-soft-2);
   font-size: 0.95rem;
 }

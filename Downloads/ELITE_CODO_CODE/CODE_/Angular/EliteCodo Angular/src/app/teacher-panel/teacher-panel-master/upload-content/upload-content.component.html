@@ -1,4 +1,4 @@
-<section [ngStyle]="{ 'background-color': http.getBackgroundColor() }">
+<section>
   <div class="content-upload-container">
     <div class="upload-navigation">
       <div class="nav-header">
@@ -65,7 +65,7 @@
 
       <label
         class="d-block my-5 text-center"
-        style="color: rgb(161, 154, 154)"
+        style="color: var(--ec-text-3)"
         *ngIf="
           selectedContentType === 'notes' || selectedContentType === 'summary'
         "

@@ -5,12 +5,12 @@
 
 .chat-layout {
     width: 100%;
-    background: white;
+    background: var(--ec-surface);
 }
 
 .user-sidebar {
-    background: #f0f2f5;
-    border-right: 1px solid #e0e0e0;
+    background: var(--ec-accent-soft);
+    border-right: 1px solid var(--ec-border);
 }
 
 .chat-window {
@@ -38,13 +38,13 @@
 }
 
 .message-content {
-    background: #f1f0f0;
+    background: var(--ec-surface-3);
     padding: 10px;
     border-radius: 10px;
     max-width: 70%;
 }
 
 .sent .message-content {
-    background: #dcf8c6;
+    background: var(--ec-success);
     align-self: flex-end;
 }

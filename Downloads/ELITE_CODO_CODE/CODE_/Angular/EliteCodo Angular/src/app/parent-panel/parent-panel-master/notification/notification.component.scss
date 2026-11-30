@@ -2,10 +2,10 @@
 
 // Variables
 $primary-color: #1890ff;
-$primary-dark: #0050b3;
+$primary-dark: var(--ec-accent);
 $primary-light: #e6f7ff;
-$success-color: #52c41a;
-$success-light: #f6ffed;
+$success-color: var(--ec-success);
+$success-light: var(--ec-success-soft);
 $border-radius-large: 16px;
 $border-radius-medium: 12px;
 $border-radius-small: 8px;
@@ -16,11 +16,11 @@ $transition-standard: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
 // Main dashboard container
 .notification-dashboard {
-    min-height: 100vh;
+    min-height: auto;
     position: absolute;
     width: 100%;
     padding: 2rem;
-    font-family: 'Poppins', sans-serif;
+    font-family: var(--ec-font);
 
     @media (max-width: 768px) {
         padding: 1rem;
@@ -36,10 +36,10 @@ $transition-standard: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 .notification-banner {
     margin-bottom: 3rem;
     padding: 0;
-    background: linear-gradient(135deg, #1890ff 0%, #0050b3 100%);
+    background: var(--ec-accent);
     color: white;
     border-radius: $border-radius-large;
-    box-shadow: $box-shadow-heavy;
+    box-shadow: var(--ec-shadow-1);
     overflow: hidden;
     position: relative;
 
@@ -56,7 +56,7 @@ $transition-standard: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             position: absolute;
             width: 8px;
             height: 8px;
-            background: rgba(255, 255, 255, 0.2);
+            background: color-mix(in srgb, var(--ec-surface) 20%, transparent);
             border-radius: 50%;
             animation: float 15s infinite linear;
 
@@ -118,7 +118,7 @@ $transition-standard: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
     .banner-icon {
         font-size: 2.5rem;
-        background: rgba(255, 255, 255, 0.15);
+        background: color-mix(in srgb, var(--ec-surface) 15%, transparent);
         height: 100px;
         width: 100px;
         border-radius: 50%;
@@ -135,7 +135,7 @@ $transition-standard: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             right: -8px;
             bottom: -8px;
             border-radius: 50%;
-            border: 2px solid rgba(255, 255, 255, 0.3);
+            border: 2px solid var(--ec-border);
             animation: pulse 3s infinite;
         }
     }
@@ -163,15 +163,15 @@ $transition-standard: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
     @keyframes pulse-shadow {
         0% {
-            box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.5);
+            box-shadow: var(--ec-focus);
         }
 
         70% {
-            box-shadow: 0 0 0 15px rgba(255, 255, 255, 0);
+            box-shadow: var(--ec-focus);
         }
 
         100% {
-            box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+            box-shadow: var(--ec-focus);
         }
     }
 
@@ -230,7 +230,7 @@ $transition-standard: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
         .stat-item {
             text-align: center;
-            background: rgba(255, 255, 255, 0.1);
+            background: color-mix(in srgb, var(--ec-surface) 10%, transparent);
             padding: 1rem 1.5rem;
             border-radius: $border-radius-small;
             min-width: 100px;
@@ -253,15 +253,15 @@ $transition-standard: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 // Floating Controls with Glassmorphism
 .floating-controls {
     margin-bottom: 2rem;
-    background: rgba(255, 255, 255, 0.8);
+    background: var(--ec-surface);
     backdrop-filter: blur(10px);
     border-radius: $border-radius-medium;
-    box-shadow: $box-shadow-medium;
+    box-shadow: var(--ec-shadow-1);
     padding: 1rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border: 1px solid rgba(255, 255, 255, 0.8);
+    border: 1px solid var(--ec-border);
     position: relative;
 
     @media (max-width: 992px) {
@@ -282,7 +282,7 @@ $transition-standard: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 // Filter Tabs with Active Indicator
 .filter-tabs {
     display: flex;
-    background: rgba(255, 255, 255, 0.5);
+    background: color-mix(in srgb, var(--ec-surface) 50%, transparent);
     border-radius: $border-radius-small;
     padding: 0.5rem;
     position: relative;
@@ -300,9 +300,9 @@ $transition-standard: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             top: 0;
             height: 100%;
             width: 33.33%;
-            background: white;
+            background: var(--ec-surface);
             border-radius: $border-radius-small;
-            box-shadow: $box-shadow-light;
+            box-shadow: var(--ec-shadow-1);
             transition: $transition-standard;
         }
     }
@@ -312,7 +312,7 @@ $transition-standard: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         z-index: 1;
         padding: 0.75rem 1.25rem;
         font-weight: 500;
-        color: rgba(0, 0, 0, 0.6);
+        color: var(--ec-text);
         display: flex;
         align-items: center;
         cursor: pointer;
@@ -362,7 +362,7 @@ $transition-standard: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     .search-container {
         position: relative;
         border-radius: $border-radius-small;
-        background: rgba(255, 255, 255, 0.5);
+        background: color-mix(in srgb, var(--ec-surface) 50%, transparent);
         transition: $transition-standard;
         border: 1px solid transparent;
         overflow: hidden;
@@ -371,8 +371,8 @@ $transition-standard: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
         &.focus {
             border-color: $primary-color;
-            background: white;
-            box-shadow: 0 0 0 3px rgba(24, 144, 255, 0.1);
+            background: var(--ec-surface);
+            box-shadow: var(--ec-focus);
         }
 
         .search-icon {
@@ -409,7 +409,7 @@ $transition-standard: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
             &:hover {
                 background: rgba(0, 0, 0, 0.05);
-                color: rgba(0, 0, 0, 0.6);
+                color: var(--ec-text);
             }
         }
     }
@@ -426,7 +426,7 @@ $transition-standard: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         gap: 0.5rem;
 
         button {
-            background: rgba(255, 255, 255, 0.5);
+            background: color-mix(in srgb, var(--ec-surface) 50%, transparent);
             border: none;
             color: rgba(0, 0, 0, 0.4);
             width: 36px;
@@ -439,22 +439,22 @@ $transition-standard: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             transition: $transition-standard;
 
             &:hover {
-                background: white;
-                color: rgba(0, 0, 0, 0.6);
+                background: var(--ec-surface);
+                color: var(--ec-text);
             }
 
             &.active {
-                background: white;
+                background: var(--ec-surface);
                 color: $primary-color;
-                box-shadow: $box-shadow-light;
+                box-shadow: var(--ec-shadow-1);
             }
         }
     }
 
     .sort-button {
-        background: rgba(255, 255, 255, 0.5);
+        background: color-mix(in srgb, var(--ec-surface) 50%, transparent);
         border: none;
-        color: rgba(0, 0, 0, 0.65);
+        color: var(--ec-text);
         padding: 0.5rem 1rem;
         border-radius: $border-radius-small;
         display: flex;
@@ -464,16 +464,16 @@ $transition-standard: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         transition: $transition-standard;
 
         &:hover {
-            background: white;
+            background: var(--ec-surface);
         }
     }
 }
 
 // Notifications Content Container
 .notifications-content {
-    background: white;
+    background: var(--ec-surface);
     border-radius: $border-radius-large;
-    box-shadow: $box-shadow-medium;
+    box-shadow: var(--ec-shadow-1);
     padding: 2rem;
     min-height: 300px;
 
@@ -498,7 +498,7 @@ $transition-standard: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
     .empty-icon-container {
-        background: #f7f9fc;
+        background: var(--ec-surface-2);
         width: 120px;
         height: 120px;
         border-radius: 50%;
@@ -511,7 +511,7 @@ $transition-standard: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
         i {
             font-size: 3.5rem;
-            color: #bfbfbf;
+            color: var(--ec-text-3);
         }
     }
 
@@ -559,7 +559,7 @@ $transition-standard: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     h3 {
         font-size: 1.5rem;
         margin-bottom: 0.5rem;
-        color: rgba(0, 0, 0, 0.85);
+        color: var(--ec-text);
     }
 
     p {
@@ -615,22 +615,22 @@ $transition-standard: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .notification-card {
-    background: white;
+    background: var(--ec-surface);
     border-radius: $border-radius-medium;
-    box-shadow: $box-shadow-light;
+    box-shadow: var(--ec-shadow-1);
     overflow: hidden;
-    border: 1px solid #f0f0f0;
+    border: 1px solid var(--ec-border);
     transition: $transition-standard;
     position: relative;
     overflow: auto;
 
     &:hover {
-        box-shadow: $box-shadow-medium;
+        box-shadow: var(--ec-shadow-1);
         transform: translateY(-3px);
     }
 
     &.unread {
-        box-shadow: 0 0 0 1px rgba($primary-color, 0.2), $box-shadow-light;
+        box-shadow: var(--ec-focus);
     }
 
     .unread-indicator {
@@ -648,7 +648,7 @@ $transition-standard: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         padding: 1.5rem;
         display: flex;
         align-items: center;
-        border-bottom: 1px solid #f0f0f0;
+        border-bottom: 1px solid var(--ec-border);
         position: relative;
 
         .notification-icon {
@@ -731,7 +731,7 @@ $transition-standard: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
                 &:hover {
                     background: rgba(0, 0, 0, 0.05);
-                    color: rgba(0, 0, 0, 0.65);
+                    color: var(--ec-text);
                 }
             }
         }
@@ -744,11 +744,11 @@ $transition-standard: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             font-size: 1.1rem;
             font-weight: 600;
             margin-bottom: 0.75rem;
-            color: rgba(0, 0, 0, 0.85);
+            color: var(--ec-text);
         }
 
         .notification-content {
-            color: rgba(0, 0, 0, 0.65);
+            color: var(--ec-text);
             margin-bottom: 1rem;
             line-height: 1.5;
         }
@@ -756,13 +756,13 @@ $transition-standard: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         .attachment-preview {
             display: flex;
             align-items: center;
-            background: #f9f9f9;
+            background: var(--ec-surface-2);
             padding: 0.75rem;
             border-radius: $border-radius-small;
             margin-bottom: 1rem;
 
             .file-icon {
-                color: #f56a00;
+                color: var(--ec-warning);
                 font-size: 1.5rem;
                 margin-right: 0.75rem;
             }
@@ -788,7 +788,7 @@ $transition-standard: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
                 display: flex;
                 align-items: center;
                 font-size: 0.9rem;
-                color: rgba(0, 0, 0, 0.65);
+                color: var(--ec-text);
                 margin-bottom: 0.75rem;
 
                 i {
@@ -812,7 +812,7 @@ $transition-standard: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
                     .student-avatar {
                         display: flex;
                         align-items: center;
-                        background: #f5f5f5;
+                        background: var(--ec-surface-2);
                         padding: 0.25rem 0.5rem;
                         border-radius: 12px;
 
@@ -832,7 +832,7 @@ $transition-standard: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
     .notification-footer {
         padding: 1rem 1.5rem;
-        border-top: 1px solid #f0f0f0;
+        border-top: 1px solid var(--ec-border);
         display: flex;
         gap: 0.5rem;
 
@@ -867,22 +867,22 @@ $transition-standard: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
     .notification-list-item {
         display: flex;
-        background: white;
+        background: var(--ec-surface);
         border-radius: $border-radius-medium;
-        box-shadow: $box-shadow-light;
+        box-shadow: var(--ec-shadow-1);
         overflow: hidden;
-        border: 1px solid #f0f0f0;
+        border: 1px solid var(--ec-border);
         padding: 1rem;
         transition: $transition-standard;
         animation: fadeInUp 0.5s ease forwards;
         position: relative;
 
         &:hover {
-            box-shadow: $box-shadow-medium;
+            box-shadow: var(--ec-shadow-1);
         }
 
         &.unread {
-            box-shadow: 0 0 0 1px rgba($primary-color, 0.2), $box-shadow-light;
+            box-shadow: var(--ec-focus);
             background-color: rgba($primary-light, 0.3);
         }
 
@@ -937,7 +937,7 @@ $transition-standard: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
                     font-size: 1.1rem;
                     font-weight: 600;
                     margin-bottom: 0.5rem;
-                    color: rgba(0, 0, 0, 0.85);
+                    color: var(--ec-text);
                 }
 
                 .notification-meta-inline {
@@ -979,7 +979,7 @@ $transition-standard: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             }
 
             .notification-content {
-                color: rgba(0, 0, 0, 0.65);
+                color: var(--ec-text);
                 margin-bottom: 0.75rem;
                 line-height: 1.5;
             }
@@ -993,7 +993,7 @@ $transition-standard: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
                 .student-chip {
                     display: flex;
                     align-items: center;
-                    background: #f5f5f5;
+                    background: var(--ec-surface-2);
                     padding: 0.25rem 0.5rem;
                     border-radius: 12px;
                     font-size: 0.8rem;
@@ -1007,7 +1007,7 @@ $transition-standard: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             .list-item-attachment {
                 display: flex;
                 align-items: center;
-                color: rgba(0, 0, 0, 0.65);
+                color: var(--ec-text);
                 font-size: 0.9rem;
 
                 i {

@@ -13,7 +13,7 @@
 }
 
 section {
-    position: absolute;
+    position: relative;
     width: 100%;
 }
 
@@ -21,9 +21,9 @@ section {
 $primary-color: #1890ff;
 $secondary-color: #722ed1;
 $success-color: #52c41a;
-$warning-color: #faad14;
-$error-color: #f5222d;
-$text-color: #262626;
+$warning-color: var(--ec-warning);
+$error-color: var(--ec-danger);
+$text-color: var(--ec-text);
 $border-radius: 12px;
 $card-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
 $transition: all 0.3s ease;
@@ -33,8 +33,8 @@ $transition: all 0.3s ease;
     grid-template-columns: 1fr 350px;
     gap: 24px;
     padding: 24px;
-    min-height: 100vh;
-    // background: linear-gradient(135deg, #f0f2f5 0%, #e6e9f0 100%);
+    min-height: auto;
+    // background: var(--ec-accent-soft);
 
     @media (max-width: 1024px) {
         grid-template-columns: 1fr;
@@ -44,15 +44,15 @@ $transition: all 0.3s ease;
 // Question Section
 .question-section {
     .question-container {
-        background: white;
+        background: var(--ec-surface);
         border-radius: $border-radius;
-        box-shadow: $card-shadow;
+        box-shadow: var(--ec-shadow-1);
         padding: 32px;
         transition: $transition;
 
         &:hover {
             transform: translateY(-2px);
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+            box-shadow: var(--ec-shadow-2);
         }
     }
 
@@ -62,26 +62,26 @@ $transition: all 0.3s ease;
         align-items: center;
         margin-bottom: 32px;
         padding-bottom: 20px;
-        border-bottom: 2px solid #f0f0f0;
+        border-bottom: 2px solid var(--ec-border);
 
         h1 {
             font-size: 28px;
             font-weight: 600;
             margin: 0;
-            background: linear-gradient(120deg, $primary-color, $secondary-color);
+            background: none;
             -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            -webkit-text-fill-color: currentColor;
         }
     }
 
     .marks-badge {
-        background: linear-gradient(120deg, $primary-color, $secondary-color);
+        background: none;
         color: white;
         padding: 6px 16px;
         border-radius: 20px;
         font-weight: 600;
         font-size: 16px;
-        box-shadow: 0 4px 12px rgba(24, 144, 255, 0.15);
+        box-shadow: var(--ec-shadow-2);
     }
 }
 
@@ -112,17 +112,17 @@ $transition: all 0.3s ease;
         padding: 8px 16px;
         border-radius: 20px;
         transition: $transition;
-        color: #8c8c8c;
+        color: var(--ec-text-3);
 
         &:hover {
-            background: rgba(#faad14, 0.1);
+            background: color-mix(in srgb, var(--ec-warning) 10%, transparent);
         }
 
         &.active {
-            color: #faad14;
+            color: var(--ec-warning);
 
             .star-label {
-                color: #faad14;
+                color: var(--ec-warning);
             }
         }
 
@@ -133,7 +133,7 @@ $transition: all 0.3s ease;
         .star-label {
             font-size: 14px;
             font-weight: 500;
-            color: #8c8c8c;
+            color: var(--ec-text-3);
             transition: $transition;
         }
     }
@@ -144,7 +144,7 @@ $transition: all 0.3s ease;
         margin-bottom: 32px;
         color: $text-color;
         padding: 20px;
-        background: #fafafa;
+        background: var(--ec-surface-2);
         border-radius: $border-radius;
         border-left: 4px solid $primary-color;
         max-height: 150px;
@@ -160,7 +160,7 @@ $transition: all 0.3s ease;
 
     .option-wrapper {
         position: relative;
-        border: 2px solid #f0f0f0;
+        border: 2px solid var(--ec-border);
         border-radius: $border-radius;
         transition: $transition;
         overflow: hidden;
@@ -174,7 +174,7 @@ $transition: all 0.3s ease;
         &.selected {
             border-color: $primary-color;
             background: rgba($primary-color, 0.05);
-            box-shadow: 0 4px 12px rgba($primary-color, 0.1);
+            box-shadow: var(--ec-shadow-2);
 
             .option-marker {
                 background: $primary-color;
@@ -196,17 +196,17 @@ $transition: all 0.3s ease;
         display: flex;
         align-items: center;
         justify-content: center;
-        background: #f5f5f5;
+        background: var(--ec-surface-2);
         border-radius: 50%;
         font-weight: 600;
-        color: #595959;
+        color: var(--ec-text-2);
         transition: $transition;
     }
 
     .multi-select-checkbox {
         width: 20px;
         height: 20px;
-        border: 2px solid #d9d9d9;
+        border: 2px solid var(--ec-border);
         border-radius: 4px;
     }
 
@@ -223,7 +223,7 @@ $transition: all 0.3s ease;
     justify-content: space-between;
     margin-top: 32px;
     padding-top: 24px;
-    border-top: 2px solid #f0f0f0;
+    border-top: 2px solid var(--ec-border);
 
     .nav-button {
         min-width: 120px;
@@ -236,13 +236,13 @@ $transition: all 0.3s ease;
         transition: $transition;
 
         &[nz-button][nzType="primary"] {
-            background: linear-gradient(120deg, $primary-color, $secondary-color);
+            background: none;
             border: none;
-            box-shadow: 0 4px 12px rgba($primary-color, 0.2);
+            box-shadow: var(--ec-shadow-2);
 
             &:hover {
                 transform: translateY(-2px);
-                box-shadow: 0 6px 16px rgba($primary-color, 0.3);
+                box-shadow: var(--ec-shadow-2);
             }
         }
     }
@@ -250,15 +250,15 @@ $transition: all 0.3s ease;
 
 // Timer Card
 .timer-card {
-    background: white;
+    background: var(--ec-surface);
     border-radius: $border-radius;
     padding: 24px;
-    box-shadow: $card-shadow;
+    box-shadow: var(--ec-shadow-1);
     margin-bottom: 24px;
     transition: $transition;
 
     &.warning {
-        background: linear-gradient(135deg, #fff2e8 0%, #fff7e6 100%);
+        background: var(--ec-warning-soft);
 
         .timer-display {
             color: $warning-color;
@@ -294,10 +294,10 @@ $transition: all 0.3s ease;
 
 // Progress Card
 .progress-card {
-    background: white;
+    background: var(--ec-surface);
     border-radius: $border-radius;
     padding: 24px;
-    box-shadow: $card-shadow;
+    box-shadow: var(--ec-shadow-1);
 
     .progress-header {
         margin-bottom: 24px;
@@ -339,13 +339,13 @@ $transition: all 0.3s ease;
             }
 
             &.answered {
-                background-color: rgba(82, 196, 26, 0.1);
-                color: #52c41a;
+                background-color: color-mix(in srgb, var(--ec-success) 10%, transparent);
+                color: var(--ec-success);
             }
 
             &.remaining {
-                background-color: rgba(250, 173, 20, 0.1);
-                color: #faad14;
+                background-color: color-mix(in srgb, var(--ec-warning) 10%, transparent);
+                color: var(--ec-warning);
             }
 
             .stat-value {
@@ -378,7 +378,7 @@ $transition: all 0.3s ease;
             display: flex;
             align-items: center;
             justify-content: center;
-            background: #f5f5f5;
+            background: var(--ec-surface-2);
             border-radius: 8px;
             font-weight: 500;
             font-size: 14px;
@@ -422,53 +422,53 @@ $transition: all 0.3s ease;
         cursor: pointer;
         font-weight: 500;
         transition: all 0.3s;
-        border: 1px solid #d9d9d9;
+        border: 1px solid var(--ec-border);
 
         // Default unanswered state
         &.unanswered {
-            background-color: #ffffff;
-            color: #595959;
+            background-color: var(--ec-surface);
+            color: var(--ec-text-2);
 
             &:hover {
-                border-color: #40a9ff;
-                color: #40a9ff;
+                border-color: var(--ec-accent);
+                color: var(--ec-accent-ink);
             }
         }
 
         // Answered state
         &.answered {
-            background-color: #52c41a;
+            background-color: var(--ec-success);
             color: white;
-            border-color: #52c41a;
+            border-color: var(--ec-success);
 
             &:hover {
-                background-color: #73d13d;
-                border-color: #73d13d;
+                background-color: var(--ec-success);
+                border-color: var(--ec-success);
             }
         }
 
         // Current question
         &.current {
-            border-color: #1890ff;
-            background-color: #e6f7ff;
-            color: #1890ff;
+            border-color: var(--ec-accent);
+            background-color: var(--ec-accent-soft);
+            color: var(--ec-accent-ink);
         }
 
         &.visited-unanswered {
-            background-color: #f8d7da;
+            background-color: var(--ec-danger-soft);
             /* Light red for visited but unanswered */
-            border-color: #ff0000;
+            border-color: var(--ec-danger);
             /* Red border for emphasis */
         }
 
         // Important but not answered
         &.important {
-            border-color: #faad14;
-            color: #faad14;
-            background-color: #fff7e6;
+            border-color: var(--ec-warning);
+            color: var(--ec-warning);
+            background-color: var(--ec-warning-soft);
 
             &:hover {
-                background-color: #fff1b8;
+                background-color: var(--ec-warning);
             }
         }
     }
@@ -480,9 +480,9 @@ $transition: all 0.3s ease;
     }
 
     .question-section .question-container {
-        background: white;
+        background: var(--ec-surface);
         border-radius: 12px;
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        box-shadow: var(--ec-shadow-2);
         padding: 20px;
     }
 
@@ -502,24 +502,24 @@ $transition: all 0.3s ease;
 
 .question-container {
     &.unanswered {
-        border-left: 4px solid #ff4d4f; // Red border for unanswered
-        background-color: #fff1f0; // Light red background
+        border-left: 4px solid var(--ec-danger); // Red border for unanswered
+        background-color: var(--ec-surface-2); // Light red background
 
         .question-header {
             .question-number {
-                color: #ff4d4f;
-                background: rgba(255, 77, 79, 0.1);
+                color: var(--ec-danger);
+                background: color-mix(in srgb, var(--ec-danger) 10%, transparent);
             }
         }
     }
 
     &.answered {
-        border-left: 4px solid #52c41a; // Green border for answered
+        border-left: 4px solid var(--ec-success); // Green border for answered
 
         .question-header {
             .question-number {
-                color: #52c41a;
-                background: rgba(82, 196, 26, 0.1);
+                color: var(--ec-success);
+                background: color-mix(in srgb, var(--ec-success) 10%, transparent);
             }
         }
     }
@@ -531,20 +531,20 @@ $transition: all 0.3s ease;
 .warning-message {
     margin-top: 16px;
     padding: 12px 16px;
-    background-color: #fff1f0;
-    border: 1px solid #ffccc7;
+    background-color: var(--ec-surface-2);
+    border: 1px solid var(--ec-border);
     border-radius: 8px;
     display: flex;
     align-items: center;
     gap: 8px;
 
     .warning-icon {
-        color: #ff4d4f;
+        color: var(--ec-danger);
         font-size: 18px;
     }
 
     .warning-text {
-        color: #ff4d4f;
+        color: var(--ec-danger);
         font-size: 14px;
     }
 }
@@ -555,7 +555,7 @@ $transition: all 0.3s ease;
     gap: 12px;
     margin-bottom: 16px;
     padding: 8px;
-    background: #f5f5f5;
+    background: var(--ec-surface-2);
     border-radius: 8px;
 }
 
@@ -568,15 +568,15 @@ $transition: all 0.3s ease;
 
 .question-box {
     &.current {
-        background-color: #1890ff;
-        border-color: #1890ff;
+        background-color: var(--ec-accent);
+        border-color: var(--ec-accent);
         color: white;
     }
 
     &.visited-unanswered {
-        background-color: #fff1f0;
-        border-color: #ff4d4f;
-        color: #ff4d4f;
+        background-color: var(--ec-surface-2);
+        border-color: var(--ec-danger);
+        color: var(--ec-danger);
     }
 }
 
@@ -584,26 +584,26 @@ $transition: all 0.3s ease;
     width: 20px;
     height: 20px;
     border-radius: 4px;
-    border: 1px solid #d9d9d9;
+    border: 1px solid var(--ec-border);
 
     &.answered {
-        background-color: #52c41a;
-        border-color: #52c41a;
+        background-color: var(--ec-success);
+        border-color: var(--ec-success);
     }
 
     &.current {
-        background-color: #e6f7ff;
-        border-color: #1890ff;
+        background-color: var(--ec-accent-soft);
+        border-color: var(--ec-accent);
     }
 
     &.important {
-        background-color: #fff7e6;
-        border-color: #faad14;
+        background-color: var(--ec-warning-soft);
+        border-color: var(--ec-warning);
     }
 
     &.visited-unanswered {
-        background-color: #fff1f0;
-        border-color: #ff4d4f;
+        background-color: var(--ec-surface-2);
+        border-color: var(--ec-danger);
     }
 }
 

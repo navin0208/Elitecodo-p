@@ -8,8 +8,8 @@ section {
 .main_content {
   margin: 0;
   padding: 20px;
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-  min-height: 100vh;
+  font-family: var(--ec-font);
+  min-height: auto;
 }
 
 .standards-container {
@@ -21,17 +21,17 @@ section {
 }
 
 .standard-card {
-  background: rgba(255, 255, 255, 0.9);
+  background: var(--ec-surface);
   border-radius: 15px;
   padding: 20px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--ec-shadow-2);
 }
 
 .standard-title {
-  color: #333;
+  color: var(--ec-text);
   margin-bottom: 20px;
   padding-bottom: 10px;
-  border-bottom: 2px solid #eee;
+  border-bottom: 2px solid var(--ec-border);
   font-size: 24px;
 }
 
@@ -55,7 +55,7 @@ section {
   border-radius: 10px;
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  box-shadow: var(--ec-shadow-2);
 }
 
 .subject-button input[type="checkbox"] {
@@ -78,28 +78,28 @@ section {
 
 /* Subject-specific colors */
 .physics {
-  background: linear-gradient(135deg, #4a6bff 0%, #2541b2 100%);
+  background: var(--ec-accent);
   color: white;
 }
 
 .mathematics {
-  background: linear-gradient(135deg, #ff6b6b 0%, #c73e3e 100%);
+  background: var(--ec-danger);
   color: white;
 }
 
 .chemistry {
-  background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+  background: var(--ec-success);
   color: white;
 }
 
 .biology {
-  background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);
+  background: var(--ec-accent);
   color: white;
 }
 
 .subject-button:hover {
   transform: translateY(-5px);
-  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--ec-shadow-2);
 }
 
 /* Responsive Design */
@@ -149,29 +149,29 @@ section {
 
 /* Subject-specific colors */
 .physics {
-  background-color: #ff6b6b;
+  background-color: var(--ec-danger);
   color: white;
 }
 
 .mathematics {
-  background-color: #48dbfb;
+  background-color: var(--ec-accent);
   color: white;
 }
 
 .chemistry {
-  background-color: #1dd1a1;
+  background-color: var(--ec-success);
   color: white;
 }
 
 .biology {
-  background-color: #f368e0;
+  background-color: var(--ec-accent);
   color: white;
 }
 
 .btn-assessment {
   position: relative;
   padding: 12px 24px;
-  background: linear-gradient(135deg, #6e8efb, #a777e3);
+  background: var(--ec-accent);
   color: white;
   border: none;
   border-radius: 50px;
@@ -179,7 +179,7 @@ section {
   font-size: 1.1rem;
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--ec-shadow-2);
   overflow: hidden;
   display: inline-flex;
   align-items: center;
@@ -188,8 +188,8 @@ section {
 
 .btn-assessment:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
-  background: linear-gradient(135deg, #5d7df4, #9a6adc);
+  box-shadow: var(--ec-shadow-2);
+  background: var(--ec-accent);
 }
 
 .btn-assessment:active {
@@ -197,8 +197,8 @@ section {
 }
 
 .badge-count {
-  background-color: white;
-  color: #6e8efb;
+  background-color: var(--ec-surface);
+  color: var(--ec-accent-ink);
   border-radius: 50%;
   width: 24px;
   height: 24px;

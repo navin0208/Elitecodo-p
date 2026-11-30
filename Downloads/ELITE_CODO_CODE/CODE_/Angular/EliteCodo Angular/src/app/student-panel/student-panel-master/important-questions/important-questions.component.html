@@ -1,4 +1,4 @@
-<section [ngStyle]="{ 'background-color': http.getBackgroundColor() }">
+<section>
     <nz-card [nzTitle]="'Important Questions'" [nzExtra]="extraTemplate">
         <ng-template #extraTemplate>
             <nz-tag [nzColor]="'blue'" *ngIf="isTestWise && fetchImportantQuestions?.testId">

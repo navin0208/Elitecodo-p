@@ -7,7 +7,7 @@
 }
 
 section {
-    position: absolute;
+    position: relative;
     width: 100%;
 }
 
@@ -31,7 +31,7 @@ section {
             transform: translateX(-50%);
             width: 60px;
             height: 3px;
-            background: linear-gradient(90deg, #1890ff, #52c41a);
+            background: var(--ec-success);
             border-radius: 2px;
         }
 
@@ -39,21 +39,21 @@ section {
             font-size: 32px;
             margin-bottom: 12px;
 
-            color: #262626;
+            color: var(--ec-text);
 
             font-weight: 600;
         }
 
         p {
             font-size: 16px;
-            color: #8c8c8c;
+            color: var(--ec-text-3);
         }
     }
 
     .feedback-content {
-        background: #fff;
+        background: var(--ec-surface);
         border-radius: 16px;
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        box-shadow: var(--ec-shadow-2);
         overflow: hidden;
 
         form {
@@ -64,8 +64,8 @@ section {
         .type-selection {
             margin: -24px -24px 32px -24px;
             padding: 24px;
-            background: linear-gradient(135deg, #f0f5ff 0%, #e6fffb 100%);
-            border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+            background: var(--ec-accent-soft);
+            border-bottom: 1px solid var(--ec-border);
 
             nz-radio-group {
                 display: flex;
@@ -82,13 +82,13 @@ section {
                     align-items: center;
                     justify-content: center;
                     transition: all 0.3s ease;
-                    border: 1px solid #d9d9d9;
-                    background: white;
-                    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+                    border: 1px solid var(--ec-border);
+                    background: var(--ec-surface);
+                    box-shadow: var(--ec-shadow-2);
 
                     &:hover {
                         transform: translateY(-2px);
-                        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+                        box-shadow: var(--ec-shadow-2);
                     }
 
                     i {
@@ -97,10 +97,10 @@ section {
                     }
 
                     &.ant-radio-button-wrapper-checked {
-                        background: #1890ff;
-                        border-color: #1890ff;
+                        background: var(--ec-accent);
+                        border-color: var(--ec-accent);
                         color: white;
-                        box-shadow: 0 4px 12px rgba(24, 144, 255, 0.2);
+                        box-shadow: var(--ec-shadow-2);
                     }
                 }
             }
@@ -112,7 +112,7 @@ section {
 
                 nz-form-label {
                     font-weight: 500;
-                    color: #262626;
+                    color: var(--ec-text);
                     margin-bottom: 8px;
                 }
 
@@ -125,8 +125,8 @@ section {
 
                         &:hover,
                         &:focus {
-                            border-color: #40a9ff;
-                            box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.1);
+                            border-color: var(--ec-accent);
+                            box-shadow: var(--ec-focus);
                         }
                     }
                 }
@@ -137,13 +137,13 @@ section {
                 width: 120px;
                 height: 120px;
                 border-radius: 12px;
-                border: 2px dashed #d9d9d9;
-                background: #fafafa;
+                border: 2px dashed var(--ec-border);
+                background: var(--ec-surface-2);
                 transition: all 0.3s ease;
 
                 &:hover {
-                    border-color: #40a9ff;
-                    background: #f0f5ff;
+                    border-color: var(--ec-accent);
+                    background: var(--ec-surface-2);
                 }
 
                 .ant-upload {
@@ -151,12 +151,12 @@ section {
 
                     i {
                         font-size: 24px;
-                        color: #1890ff;
+                        color: var(--ec-accent-ink);
                     }
 
                     .ant-upload-text {
                         margin-top: 8px;
-                        color: #8c8c8c;
+                        color: var(--ec-text-3);
                     }
                 }
             }
@@ -180,7 +180,7 @@ section {
                     padding: 0 16px;
                     line-height: 1;
                     overflow: visible;
-                    border: 1px solid #d9d9d9;
+                    border: 1px solid var(--ec-border);
 
                     i {
                         margin-right: 4px;
@@ -192,35 +192,35 @@ section {
                     }
 
                     &:hover {
-                        color: #40a9ff;
-                        border-color: #40a9ff;
+                        color: var(--ec-accent-ink);
+                        border-color: var(--ec-accent);
                     }
 
                     // Specific priority button styles
                     &[nzValue="high"] {
                         &.ant-radio-button-wrapper-checked {
-                            background: #ff4d4f;
-                            border-color: #ff4d4f;
+                            background: var(--ec-danger);
+                            border-color: var(--ec-danger);
                             color: white;
-                            box-shadow: 0 4px 12px rgba(255, 77, 79, 0.2);
+                            box-shadow: var(--ec-shadow-2);
                         }
                     }
 
                     &[nzValue="medium"] {
                         &.ant-radio-button-wrapper-checked {
-                            background: #faad14;
-                            border-color: #faad14;
+                            background: var(--ec-warning);
+                            border-color: var(--ec-warning);
                             color: white;
-                            box-shadow: 0 4px 12px rgba(250, 173, 20, 0.2);
+                            box-shadow: var(--ec-shadow-2);
                         }
                     }
 
                     &[nzValue="low"] {
                         &.ant-radio-button-wrapper-checked {
-                            background: #52c41a;
-                            border-color: #52c41a;
+                            background: var(--ec-success);
+                            border-color: var(--ec-success);
                             color: white;
-                            box-shadow: 0 4px 12px rgba(82, 196, 26, 0.2);
+                            box-shadow: var(--ec-shadow-2);
                         }
                     }
 
@@ -232,7 +232,7 @@ section {
                     // Fix for focus state
                     &:focus-within {
                         outline: none;
-                        box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.2);
+                        box-shadow: var(--ec-focus);
                     }
                 }
             }
@@ -243,7 +243,7 @@ section {
             margin-top: 40px;
             text-align: right;
             padding-top: 24px;
-            border-top: 1px solid #f0f0f0;
+            border-top: 1px solid var(--ec-border);
 
             .submit-button {
                 min-width: 180px;
@@ -251,14 +251,14 @@ section {
                 border-radius: 8px;
                 font-size: 16px;
                 font-weight: 500;
-                background: linear-gradient(135deg, #1890ff, #52c41a);
+                background: var(--ec-success);
                 border: none;
-                box-shadow: 0 4px 12px rgba(24, 144, 255, 0.2);
+                box-shadow: var(--ec-shadow-2);
                 transition: all 0.3s ease;
 
                 &:hover {
                     transform: translateY(-2px);
-                    box-shadow: 0 6px 16px rgba(24, 144, 255, 0.3);
+                    box-shadow: var(--ec-shadow-2);
                 }
 
                 &:active {
@@ -271,7 +271,7 @@ section {
                 }
 
                 &:disabled {
-                    background: #d9d9d9;
+                    background: var(--ec-border-strong);
                     box-shadow: none;
                 }
             }
@@ -331,7 +331,7 @@ section {
     padding: 0;
     overflow: hidden;
     border-radius: 12px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    box-shadow: var(--ec-shadow-2);
 
     .ant-modal-close {
         color: #ffffff;
@@ -360,21 +360,21 @@ section {
 
 
 .upload-card {
-    border: 1px solid #ddd;
+    border: 1px solid var(--ec-border);
     border-radius: 8px;
     max-width: 400px;
     margin: 20px auto;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    box-shadow: var(--ec-shadow-1);
     transition: box-shadow 0.3s ease;
 
     &:hover {
-        box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+        box-shadow: var(--ec-shadow-2);
     }
 
     .upload-header {
         padding: 10px 15px;
-        background: #f5f5f5;
-        border-bottom: 1px solid #ddd;
+        background: var(--ec-surface-2);
+        border-bottom: 1px solid var(--ec-border);
         font-weight: bold;
         text-align: center;
     }
@@ -385,7 +385,7 @@ section {
         justify-content: center;
         padding: 20px;
         cursor: pointer;
-        background: #fafafa;
+        background: var(--ec-surface-2);
         position: relative;
         text-align: center;
 
@@ -394,12 +394,12 @@ section {
 
             .upload-icon {
                 font-size: 36px;
-                color: #888;
+                color: var(--ec-text-3);
             }
 
             .upload-text {
                 font-size: 14px;
-                color: #666;
+                color: var(--ec-text-2);
                 margin-top: 10px;
             }
         }
@@ -411,7 +411,7 @@ section {
             .preview-image {
                 max-width: 100px;
                 max-height: 100px;
-                border: 1px solid #ddd;
+                border: 1px solid var(--ec-border);
                 border-radius: 4px;
             }
 
@@ -419,11 +419,11 @@ section {
                 display: flex;
                 align-items: center;
                 margin-left: 10px;
-                color: #555;
+                color: var(--ec-text-2);
 
                 .file-icon {
                     font-size: 20px;
-                    color: #888;
+                    color: var(--ec-text-3);
                     margin-right: 5px;
                 }
 
@@ -446,13 +446,13 @@ section {
             padding: 8px 16px;
             border-radius: 20px;
             font-size: 14px;
-            background: #007bff;
+            background: var(--ec-accent);
             color: #fff;
             border: none;
             transition: background 0.3s ease;
 
             &:hover {
-                background: #0056b3;
+                background: var(--ec-accent);
             }
         }
     }
@@ -466,12 +466,12 @@ section {
 
     .loading-icon {
         font-size: 36px;
-        color: #007bff;
+        color: var(--ec-accent-ink);
     }
 
     .loading-text {
         margin-top: 10px;
         font-size: 14px;
-        color: #555;
+        color: var(--ec-text-2);
     }
 }

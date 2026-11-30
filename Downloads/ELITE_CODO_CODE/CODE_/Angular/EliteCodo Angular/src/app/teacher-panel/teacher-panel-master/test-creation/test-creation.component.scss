@@ -1,13 +1,13 @@
 // Variables
 $primary-color: #4a6fa5;
 $primary-light: rgba($primary-color, 0.1);
-$secondary-color: #f8f9fa;
-$accent-color: #ff9f43;
+$secondary-color: var(--ec-surface-2);
+$accent-color: var(--ec-warning);
 $danger-color: #ea5455;
 $success-color: #28c76f;
-$text-color: #2c3e50;
-$text-light: #6c757d;
-$shadow: rgba(149, 157, 165, 0.15) 0px 8px 24px;
+$text-color: var(--ec-accent);
+$text-light: var(--ec-text-2);
+$shadow: color-mix(in srgb, var(--ec-surface) 15%, transparent) 0px 8px 24px;
 $border-radius: 10px;
 $transition: all 0.3s ease;
 
@@ -20,9 +20,9 @@ $transition: all 0.3s ease;
 section {
   position: relative;
   width: 100%;
-  min-height: 100vh;
+  min-height: auto;
   padding: 16px;
-  background-color: #f7f9fc;
+  background-color: var(--ec-surface-2);
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -37,10 +37,10 @@ section {
   flex-wrap: wrap;
   gap: 8px;
   padding: 10px 14px;
-  background: linear-gradient(135deg, $primary-color, darken($primary-color, 15%));
+  background: none;
   border-radius: $border-radius;
   color: white;
-  box-shadow: $shadow;
+  box-shadow: var(--ec-shadow-1);
   flex-shrink: 0;
 
   .dropdown {
@@ -68,14 +68,14 @@ section {
       padding: 4px 8px;
       border: none;
       border-radius: 4px;
-      background: rgba(255, 255, 255, 0.95);
+      background: var(--ec-surface);
       font-size: 12px;
       color: $text-color;
       cursor: pointer;
 
       &:focus {
         outline: none;
-        box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.3);
+        box-shadow: var(--ec-focus);
       }
     }
   }
@@ -85,10 +85,10 @@ section {
 // EDIT CONFIG
 // ============================================
 .edit-config-section {
-  background: white;
+  background: var(--ec-surface);
   border-radius: $border-radius;
   padding: 12px 16px;
-  box-shadow: $shadow;
+  box-shadow: var(--ec-shadow-1);
   flex-shrink: 0;
 }
 
@@ -108,7 +108,7 @@ section {
 
 .btn-toggle-config {
   padding: 4px 12px;
-  background: #f0f0f0;
+  background: var(--ec-surface-3);
   border: none;
   border-radius: 4px;
   cursor: pointer;
@@ -116,14 +116,14 @@ section {
   transition: $transition;
 
   &:hover {
-    background: #e0e0e0;
+    background: var(--ec-border-strong);
   }
 }
 
 .edit-config-body {
   margin-top: 10px;
   padding-top: 10px;
-  border-top: 1px solid #f0f0f0;
+  border-top: 1px solid var(--ec-border);
 }
 
 .config-group {
@@ -132,7 +132,7 @@ section {
   h6 {
     margin: 0 0 6px 0;
     font-size: 13px;
-    color: #333;
+    color: var(--ec-text);
     font-weight: 600;
   }
 }
@@ -148,9 +148,9 @@ section {
   align-items: center;
   gap: 4px;
   padding: 3px 10px;
-  background: #f7f9fc;
+  background: var(--ec-surface-2);
   border-radius: 4px;
-  border: 1px solid #e8ecf1;
+  border: 1px solid var(--ec-accent-soft-2);
 
   input[type="checkbox"] {
     cursor: pointer;
@@ -179,9 +179,9 @@ section {
   align-items: center;
   gap: 4px;
   padding: 3px 10px;
-  background: #f7f9fc;
+  background: var(--ec-surface-2);
   border-radius: 4px;
-  border: 1px solid #e8ecf1;
+  border: 1px solid var(--ec-accent-soft-2);
 
   input[type="checkbox"] {
     cursor: pointer;
@@ -197,8 +197,8 @@ section {
 
   .subject-tag {
     font-size: 9px;
-    color: #666;
-    background: #f0f0f0;
+    color: var(--ec-text-2);
+    background: var(--ec-surface-3);
     padding: 1px 6px;
     border-radius: 8px;
     margin-left: 4px;
@@ -212,7 +212,7 @@ section {
 
 .btn-apply-config {
   padding: 6px 16px;
-  background: #1890ff;
+  background: var(--ec-accent);
   color: white;
   border: none;
   border-radius: 4px;
@@ -221,7 +221,7 @@ section {
   transition: $transition;
 
   &:hover {
-    background: #096dd9;
+    background: var(--ec-accent);
   }
 }
 
@@ -237,9 +237,9 @@ section {
 }
 
 .panel {
-  background: white;
+  background: var(--ec-surface);
   border-radius: $border-radius;
-  box-shadow: $shadow;
+  box-shadow: var(--ec-shadow-1);
   padding: 12px 14px;
   display: flex;
   flex-direction: column;
@@ -277,7 +277,7 @@ section {
   .selected-subjects-info {
     font-size: 12px;
     padding: 4px 8px;
-    background: #f0f7ff;
+    background: var(--ec-surface-2);
     border-radius: 4px;
     margin: 6px 0 8px 0;
     flex-shrink: 0;
@@ -309,11 +309,11 @@ section {
       flex-shrink: 0;
 
       &.selected-q {
-        background: #e0e7ff;
+        background: var(--ec-accent-soft);
         color: $primary-color;
 
         &:hover {
-          background: #c7d2fe;
+          background: var(--ec-accent-soft);
           transform: translateY(-1px);
         }
       }
@@ -372,7 +372,7 @@ section {
     }
 
     .answer-section {
-      border-top: 1px solid #f0f0f0;
+      border-top: 1px solid var(--ec-border);
       padding-top: 8px;
       margin-top: 4px;
 
@@ -467,11 +467,11 @@ section {
         flex-shrink: 0;
 
         &.avail-q {
-          background: #e0e7ff;
+          background: var(--ec-accent-soft);
           color: $primary-color;
 
           &:hover {
-            background: #c7d2fe;
+            background: var(--ec-accent-soft);
             transform: translateY(-1px);
           }
 
@@ -489,20 +489,20 @@ section {
     gap: 6px;
     justify-content: center;
     padding: 6px 0 2px 0;
-    border-top: 1px solid #f0f0f0;
+    border-top: 1px solid var(--ec-border);
     margin-top: 4px;
     flex-shrink: 0;
 
     button {
       padding: 2px 10px;
-      border: 1px solid #ccc;
-      background: #f0f0f0;
+      border: 1px solid var(--ec-border);
+      background: var(--ec-surface-3);
       cursor: pointer;
       border-radius: 4px;
       font-size: 12px;
 
       &:hover:not(:disabled) {
-        background: #ddd;
+        background: var(--ec-border-strong);
       }
 
       &:disabled {
@@ -523,9 +523,9 @@ section {
 // BOTTOM BAR
 // ============================================
 .bottom-bar {
-  background: white;
+  background: var(--ec-surface);
   border-radius: $border-radius;
-  box-shadow: $shadow;
+  box-shadow: var(--ec-shadow-1);
   padding: 10px 16px;
   flex-shrink: 0;
   display: flex;
@@ -542,7 +542,7 @@ section {
 
   + .bottom-row {
     padding-top: 8px;
-    border-top: 1px solid #e8ecf1;
+    border-top: 1px solid var(--ec-accent-soft-2);
   }
 }
 
@@ -573,7 +573,7 @@ section {
 
   &:hover {
     transform: translateY(-1px);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    box-shadow: var(--ec-shadow-2);
   }
 
   &.btn-add {
@@ -586,29 +586,29 @@ section {
   }
 
   &.btn-home {
-    background: #e8ecf1;
+    background: var(--ec-accent-soft);
     color: $text-color;
 
     &:hover {
-      background: #d5d9e0;
+      background: var(--ec-accent-soft-2);
     }
   }
 
   &.btn-shuffle {
-    background: #6c5ce7;
+    background: var(--ec-accent);
     color: white;
 
     &:hover {
-      background: darken(#6c5ce7, 8%);
+      background: var(--ec-accent-hover);
     }
   }
 
   &.btn-random {
-    background: #ff9f43;
+    background: var(--ec-warning);
     color: white;
 
     &:hover {
-      background: darken(#ff9f43, 8%);
+      background: color-mix(in srgb, var(--ec-warning) 85%, #000);
     }
   }
 
@@ -631,13 +631,13 @@ section {
   }
 
   &.btn-next {
-    background: #4a6cf7;
+    background: var(--ec-accent);
     color: white;
     padding: 5px 16px;
 
     &:hover {
-      background: darken(#4a6cf7, 8%);
-      box-shadow: 0 2px 12px rgba(74, 108, 247, 0.3);
+      background: var(--ec-accent-hover);
+      box-shadow: var(--ec-shadow-2);
     }
   }
 }
@@ -666,14 +666,14 @@ section {
     width: 60px;
     height: 30px;
     padding: 0 6px;
-    border: 1px solid #d0d5dd;
+    border: 1px solid var(--ec-accent-soft-2);
     border-radius: 4px;
     font-size: 12px;
 
     &:focus {
       outline: none;
       border-color: $primary-color;
-      box-shadow: 0 0 0 2px $primary-light;
+      box-shadow: var(--ec-focus);
     }
   }
 
@@ -689,7 +689,7 @@ section {
   align-items: center;
   gap: 8px;
   padding: 2px 10px;
-  background: #f8f9fc;
+  background: var(--ec-surface-2);
   border-radius: 4px;
 
   .stat {
@@ -699,7 +699,7 @@ section {
 
     .stat-label {
       font-size: 11px;
-      color: #6c757d;
+      color: var(--ec-text-2);
     }
 
     .stat-value {
@@ -712,7 +712,7 @@ section {
       }
 
       &.below {
-        color: #ff9f43;
+        color: var(--ec-warning);
       }
     }
   }
@@ -720,7 +720,7 @@ section {
   .stat-divider {
     width: 1px;
     height: 16px;
-    background: #d0d5dd;
+    background: var(--ec-accent-soft-2);
   }
 
   .status-badge {
@@ -735,8 +735,8 @@ section {
     }
 
     .warning {
-      color: #ff9f43;
-      background: rgba(#ff9f43, 0.1);
+      color: var(--ec-warning);
+      background: color-mix(in srgb, var(--ec-warning) 10%, transparent);
     }
   }
 }
@@ -750,9 +750,9 @@ section {
   .nav-btn {
     width: 28px;
     height: 28px;
-    border: 1px solid #d0d5dd;
+    border: 1px solid var(--ec-accent-soft-2);
     border-radius: 4px;
-    background: white;
+    background: var(--ec-surface);
     cursor: pointer;
     font-size: 12px;
     transition: $transition;
@@ -770,11 +770,11 @@ section {
     width: 30px;
     height: 28px;
     text-align: center;
-    border: 1px solid #d0d5dd;
+    border: 1px solid var(--ec-accent-soft-2);
     border-radius: 4px;
     font-size: 12px;
     font-weight: 600;
-    background: #f8f9fc;
+    background: var(--ec-surface-2);
     line-height: 28px;
   }
 }
@@ -802,30 +802,30 @@ section {
       width: 44px;
       height: 28px;
       padding: 0 4px;
-      border: 1px solid #d0d5dd;
+      border: 1px solid var(--ec-accent-soft-2);
       border-radius: 4px;
       font-size: 12px;
       text-align: center;
 
       &::placeholder {
         font-size: 10px;
-        color: #9aa0a8;
+        color: var(--ec-text-3);
       }
 
       &:focus {
         outline: none;
         border-color: $primary-color;
-        box-shadow: 0 0 0 2px $primary-light;
+        box-shadow: var(--ec-focus);
       }
 
       &.error {
         border-color: $danger-color;
-        box-shadow: 0 0 0 2px rgba($danger-color, 0.1);
+        box-shadow: var(--ec-focus);
       }
     }
 
     .range-sep {
-      color: #6c757d;
+      color: var(--ec-text-2);
       font-size: 11px;
     }
   }

@@ -1,19 +1,19 @@
 .signup-container {
-  min-height: 100vh;
+  min-height: auto;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 2rem;
-  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  background: var(--ec-accent-soft);
 }
 
 .signup-card {
   width: 100%;
   max-width: 900px;
-  background: white;
+  background: var(--ec-surface);
   border-radius: 20px;
   padding: 2.5rem;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+  box-shadow: var(--ec-shadow-2);
 }
 
 /* Header */
@@ -23,14 +23,14 @@
 }
 
 .signup-header h1 {
-  color: #1a202c;
+  color: var(--ec-accent-ink);
   font-size: 2rem;
   font-weight: 700;
   margin-bottom: 0.5rem;
 }
 
 .signup-header .subtitle {
-  color: #718096;
+  color: var(--ec-accent-ink);
   font-size: 1rem;
 }
 
@@ -54,8 +54,8 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: #e2e8f0;
-  color: #a0aec0;
+  background: var(--ec-accent-soft);
+  color: var(--ec-accent-ink);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -65,31 +65,31 @@
 }
 
 .step.active .step-number {
-  background: #4f46e5;
+  background: var(--ec-accent);
   color: white;
 }
 
 .step-label {
   font-size: 0.7rem;
-  color: #a0aec0;
+  color: var(--ec-accent-ink);
   font-weight: 500;
   transition: all 0.3s ease;
 }
 
 .step.active .step-label {
-  color: #4f46e5;
+  color: var(--ec-accent-ink);
 }
 
 .step-line {
   width: 60px;
   height: 2px;
-  background: #e2e8f0;
+  background: var(--ec-accent-soft);
   margin: 0 0.5rem;
   transition: all 0.3s ease;
 }
 
 .step-line.active {
-  background: #4f46e5;
+  background: var(--ec-accent);
 }
 
 /* Step Title */
@@ -99,7 +99,7 @@
 }
 
 .step-title h2 {
-  color: #2d3748;
+  color: var(--ec-accent-ink);
   font-size: 1.5rem;
   font-weight: 600;
 }
@@ -113,7 +113,7 @@
 }
 
 .plan-card {
-  border: 2px solid #e2e8f0;
+  border: 2px solid var(--ec-accent-soft-2);
   border-radius: 16px;
   overflow: hidden;
   cursor: pointer;
@@ -122,12 +122,12 @@
 
 .plan-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--ec-shadow-2);
 }
 
 .plan-card.selected {
-  border-color: #4f46e5;
-  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+  border-color: var(--ec-accent);
+  box-shadow: var(--ec-focus);
 }
 
 .plan-header {
@@ -170,7 +170,7 @@
 
 .features li {
   padding: 0.5rem 0;
-  color: #4a5568;
+  color: var(--ec-accent-ink);
   font-size: 0.9rem;
   display: flex;
   align-items: center;
@@ -178,7 +178,7 @@
 }
 
 .features li i {
-  color: #48bb78;
+  color: var(--ec-success);
 }
 
 .plan-defaults {
@@ -189,11 +189,11 @@
 }
 
 .plan-defaults span {
-  background: #f7fafc;
+  background: var(--ec-surface-2);
   padding: 0.25rem 0.75rem;
   border-radius: 12px;
   font-size: 0.8rem;
-  color: #4a5568;
+  color: var(--ec-accent-ink);
 }
 
 .btn-select {
@@ -218,7 +218,7 @@
 
 .form-group label {
   display: block;
-  color: #2d3748;
+  color: var(--ec-accent-ink);
   font-weight: 600;
   margin-bottom: 0.5rem;
   font-size: 0.9rem;
@@ -230,7 +230,7 @@
 .form-group input[type="password"] {
   width: 100%;
   padding: 0.75rem 1rem;
-  border: 2px solid #e2e8f0;
+  border: 2px solid var(--ec-accent-soft-2);
   border-radius: 8px;
   font-size: 1rem;
   transition: all 0.3s ease;
@@ -238,12 +238,12 @@
 
 .form-group input:focus {
   outline: none;
-  border-color: #4f46e5;
-  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+  border-color: var(--ec-accent);
+  box-shadow: var(--ec-focus);
 }
 
 .form-group input.error {
-  border-color: #fc8181;
+  border-color: var(--ec-danger);
 }
 
 .password-hint {
@@ -251,7 +251,7 @@
 }
 
 .password-hint small {
-  color: #718096;
+  color: var(--ec-accent-ink);
   font-size: 0.8rem;
 }
 
@@ -271,13 +271,13 @@
   transform: translateY(-50%);
   background: none;
   border: none;
-  color: #a0aec0;
+  color: var(--ec-accent-ink);
   cursor: pointer;
   font-size: 1rem;
 }
 
 .password-input button:hover {
-  color: #4a5568;
+  color: var(--ec-accent-ink);
 }
 
 .form-group.checkbox {
@@ -295,13 +295,13 @@
 
 .form-group.checkbox label {
   font-weight: 400;
-  color: #4a5568;
+  color: var(--ec-accent-ink);
   font-size: 0.9rem;
   margin-bottom: 0;
 }
 
 .form-group.checkbox label a {
-  color: #4f46e5;
+  color: var(--ec-accent-ink);
   text-decoration: none;
 }
 
@@ -310,7 +310,7 @@
 }
 
 .error-message {
-  color: #fc8181;
+  color: var(--ec-danger);
   font-size: 0.8rem;
   margin-top: 0.25rem;
 }
@@ -330,9 +330,9 @@
   flex: 1;
   padding: 0.75rem;
   background: transparent;
-  border: 2px solid #e2e8f0;
+  border: 2px solid var(--ec-accent-soft-2);
   border-radius: 8px;
-  color: #4a5568;
+  color: var(--ec-accent-ink);
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -343,13 +343,13 @@
 }
 
 .btn-back:hover {
-  background: #f7fafc;
+  background: var(--ec-surface-2);
 }
 
 .btn-submit {
   flex: 2;
   padding: 0.75rem;
-  background: #4f46e5;
+  background: var(--ec-accent);
   border: none;
   border-radius: 8px;
   color: white;
@@ -363,9 +363,9 @@
 }
 
 .btn-submit:hover:not(:disabled) {
-  background: #4338ca;
+  background: var(--ec-accent);
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+  box-shadow: var(--ec-shadow-2);
 }
 
 .btn-submit:disabled {
@@ -382,8 +382,8 @@
 .spinner {
   width: 60px;
   height: 60px;
-  border: 4px solid #e2e8f0;
-  border-top-color: #4f46e5;
+  border: 4px solid var(--ec-accent-soft-2);
+  border-top-color: var(--ec-accent);
   border-radius: 50%;
   animation: spin 1s linear infinite;
   margin: 0 auto 1.5rem;
@@ -394,19 +394,19 @@
 }
 
 .payment-processing h3 {
-  color: #2d3748;
+  color: var(--ec-accent-ink);
   font-size: 1.2rem;
   margin-bottom: 0.5rem;
 }
 
 .payment-processing p {
-  color: #718096;
+  color: var(--ec-accent-ink);
 }
 
 .payment-details {
   margin-top: 1.5rem;
   padding: 1rem;
-  background: #f7fafc;
+  background: var(--ec-surface-2);
   border-radius: 8px;
   display: inline-block;
 }
@@ -418,11 +418,11 @@
 }
 
 .payment-amount span {
-  color: #4a5568;
+  color: var(--ec-accent-ink);
 }
 
 .payment-amount strong {
-  color: #4f46e5;
+  color: var(--ec-accent-ink);
   font-size: 1.2rem;
 }
 
@@ -431,15 +431,15 @@
   text-align: center;
   margin-top: 2rem;
   padding-top: 1.5rem;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid var(--ec-accent-soft-2);
 }
 
 .signup-footer p {
-  color: #718096;
+  color: var(--ec-accent-ink);
 }
 
 .signup-footer a {
-  color: #4f46e5;
+  color: var(--ec-accent-ink);
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
@@ -500,34 +500,34 @@
 
 .success-icon {
   font-size: 4.5rem;
-  color: #48bb78;
+  color: var(--ec-success);
   margin-bottom: 1.5rem;
   animation: bounceIn 0.8s ease;
 }
 
 .success-icon i {
-  background: #f0fff4;
+  background: var(--ec-surface-2);
   border-radius: 50%;
   padding: 0.5rem;
-  box-shadow: 0 10px 40px rgba(72, 187, 120, 0.3);
+  box-shadow: var(--ec-shadow-2);
 }
 
 .payment-success-container h2 {
-  color: #2d3748;
+  color: var(--ec-accent-ink);
   font-size: 1.8rem;
   font-weight: 700;
   margin-bottom: 0.75rem;
 }
 
 .success-message {
-  color: #4a5568;
+  color: var(--ec-accent-ink);
   font-size: 1.1rem;
   margin-bottom: 1rem;
   padding: 0 1rem;
 }
 
 .redirect-message {
-  color: #718096;
+  color: var(--ec-accent-ink);
   font-size: 0.95rem;
   margin-bottom: 1.5rem;
 }
@@ -536,7 +536,7 @@
   width: 100%;
   max-width: 300px;
   height: 4px;
-  background: #e2e8f0;
+  background: var(--ec-accent-soft);
   border-radius: 2px;
   margin: 0 auto 1.5rem;
   overflow: hidden;
@@ -544,7 +544,7 @@
 
 .success-bar {
   height: 100%;
-  background: linear-gradient(90deg, #48bb78, #38a169);
+  background: var(--ec-success);
   border-radius: 2px;
   animation: progressBar 3s linear forwards;
   width: 0%;
@@ -552,7 +552,7 @@
 
 .btn-login {
   padding: 0.75rem 2rem;
-  background: #4f46e5;
+  background: var(--ec-accent);
   border: none;
   border-radius: 8px;
   color: white;
@@ -566,9 +566,9 @@
 }
 
 .btn-login:hover {
-  background: #4338ca;
+  background: var(--ec-accent);
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(79, 70, 229, 0.3);
+  box-shadow: var(--ec-shadow-2);
 }
 
 /* Animations */
@@ -622,34 +622,34 @@
 
 .failed-icon {
   font-size: 4.5rem;
-  color: #fc8181;
+  color: var(--ec-danger);
   margin-bottom: 1.5rem;
   animation: shake 0.8s ease;
 }
 
 .failed-icon i {
-  background: #fff5f5;
+  background: var(--ec-surface-2);
   border-radius: 50%;
   padding: 0.5rem;
-  box-shadow: 0 10px 40px rgba(252, 129, 129, 0.3);
+  box-shadow: var(--ec-shadow-2);
 }
 
 .payment-failed-container h2 {
-  color: #e53e3e;
+  color: var(--ec-danger);
   font-size: 1.8rem;
   font-weight: 700;
   margin-bottom: 0.75rem;
 }
 
 .error-message {
-  color: #4a5568;
+  color: var(--ec-accent-ink);
   font-size: 1.1rem;
   margin-bottom: 1rem;
   padding: 0 1rem;
 }
 
 .retry-message {
-  color: #718096;
+  color: var(--ec-accent-ink);
   font-size: 0.95rem;
   margin-bottom: 1.5rem;
 }
@@ -658,7 +658,7 @@
   width: 100%;
   max-width: 300px;
   height: 4px;
-  background: #e2e8f0;
+  background: var(--ec-accent-soft);
   border-radius: 2px;
   margin: 0 auto 1.5rem;
   overflow: hidden;
@@ -666,7 +666,7 @@
 
 .failed-bar {
   height: 100%;
-  background: linear-gradient(90deg, #fc8181, #e53e3e);
+  background: var(--ec-danger);
   border-radius: 2px;
   animation: progressBar 3s linear forwards;
   width: 0%;
@@ -674,7 +674,7 @@
 
 .btn-retry {
   padding: 0.75rem 2rem;
-  background: #e53e3e;
+  background: var(--ec-danger);
   border: none;
   border-radius: 8px;
   color: white;
@@ -688,16 +688,16 @@
 }
 
 .btn-retry:hover {
-  background: #c53030;
+  background: var(--ec-danger);
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(229, 62, 62, 0.3);
+  box-shadow: var(--ec-shadow-2);
 }
 
 /* Countdown Number */
 .countdown-number {
   font-size: 2rem;
   font-weight: 700;
-  color: #4f46e5;
+  color: var(--ec-accent-ink);
 }
 
 /* Shake Animation for Failed */

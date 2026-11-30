@@ -1,5 +1,5 @@
 <mat-card class="m-2 p-3">
-    <h3 class="text-center form-heaading" style="color: #17a2b8;">Admin Management*</h3>
+    <h3 class="text-center form-heaading" style="color: var(--ec-accent-ink);">Admin Management*</h3>
 </mat-card>
 
 
@@ -151,30 +151,30 @@
                     <ng-container matColumnDef="edit">
                         <th mat-header-cell *matHeaderCellDef mat-sort-header> Action </th>
                         <td mat-cell *matCellDef="let element">
-                            <button style="background: #1976d2;color: white;" type="button" class="btn mx-1"
+                            <button style="background: var(--ec-accent);color: white;" type="button" class="btn mx-1"
                                 title="Edit Admin" (click)="edit(element.id,myDialog)">
                                 <i class="fa fa-pencil-square"></i>
                             </button>
-                            <button style="background: #fccd02;color: white;" type="button" class="btn mx-1"
+                            <button style="background: var(--ec-warning);color: white;" type="button" class="btn mx-1"
                                 title="Change Password" (click)="ChangePassword(element.id,changePassword)">
                                 <i class="fa fa-unlock-alt" aria-hidden="true"></i>
                             </button>
                             
                             <!-- ACTIVATE Button - Shows for ALL In-Active statuses -->
                             <button *ngIf="isStatusInActive(element.status)" 
-                                style="background: #28a745;color: white;" type="button" class="btn mx-1" 
+                                style="background: var(--ec-success);color: white;" type="button" class="btn mx-1" 
                                 title="Activate Admin" (click)="updateStatus(element.id, true)">
                                 <i class="fa fa-check-circle" aria-hidden="true"></i> Activate
                             </button>
 
                             <!-- DEACTIVATE Button - Shows ONLY for Active status -->
                             <button *ngIf="isStatusActive(element.status)" 
-                                style="background: #dc3545;color: white;" type="button" class="btn mx-1" 
+                                style="background: var(--ec-danger);color: white;" type="button" class="btn mx-1" 
                                 title="Deactivate Admin" (click)="updateStatus(element.id, false)">
                                 <i class="fa fa-times-circle" aria-hidden="true"></i> Deactivate
                             </button>
                             
-                            <button style="background: #ce0707;color: white;" type="button" class="btn mx-1"
+                            <button style="background: var(--ec-danger);color: white;" type="button" class="btn mx-1"
                                 title="Delete Admin" (click)="deleteAdmin(element.id)">
                                 <i class="fa fa-trash" aria-hidden="true"></i>
                             </button>
@@ -331,7 +331,7 @@
 
                     <!-- Password -->
 
-                    <label class="d-block" style="color: rgb(161, 154, 154); " *ngIf="passwordStatus">Password should be
+                    <label class="d-block" style="color: var(--ec-text-3); " *ngIf="passwordStatus">Password should be
                         atleast 8 characters
                         with atleast one number and one special character.</label>
 
@@ -463,7 +463,7 @@
     <mat-dialog-content style="max-height: 100vh; overflow: auto;">
         <div class="container-fluid">
             <form [formGroup]="newPassswordForm">
-                <label class="d-block" style="color: rgb(161, 154, 154);">
+                <label class="d-block" style="color: var(--ec-text-3);">
                     Password should be atleast 8 characters with atleast one number and one special character.
                 </label>
 

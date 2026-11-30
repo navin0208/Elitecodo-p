@@ -1,11 +1,11 @@
 section {
-    position: absolute;
+    position: relative;
     width: 100%;
 }
 
 .dashboard-container {
     padding: 2rem;
-    min-height: 100vh;
+    min-height: auto;
 }
 
 .dashboard-header {
@@ -16,14 +16,14 @@ section {
 .gradient-text {
     font-size: 2.5rem;
     font-weight: 700;
-    background: linear-gradient(45deg, #000, #1e98b4);
+    background: var(--ec-accent);
     -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    -webkit-text-fill-color: currentColor;
     margin-bottom: 0.5rem;
 }
 
 .subtitle {
-    color: #6c757d;
+    color: var(--ec-text-2);
     font-size: 1.1rem;
 }
 
@@ -35,10 +35,10 @@ section {
 }
 
 .stat-card {
-    background: white;
+    background: var(--ec-surface);
     padding: 1.5rem;
     border-radius: 15px;
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+    box-shadow: var(--ec-shadow-2);
     display: flex;
     align-items: center;
     transition: transform 0.3s ease;
@@ -48,7 +48,7 @@ section {
     }
 
     .stat-icon {
-        background: linear-gradient(45deg, #2193b0, #6dd5ed);
+        background: var(--ec-accent);
         width: 60px;
         height: 60px;
         border-radius: 12px;
@@ -68,12 +68,12 @@ section {
             font-size: 1.8rem;
             font-weight: 700;
             margin: 0;
-            color: #2193b0;
+            color: var(--ec-accent-ink);
         }
 
         p {
             margin: 0;
-            color: #6c757d;
+            color: var(--ec-text-2);
         }
     }
 }
@@ -85,16 +85,16 @@ section {
 }
 
 .option-card {
-    background: white;
+    background: var(--ec-surface);
     border-radius: 15px;
     overflow: hidden;
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+    box-shadow: var(--ec-shadow-2);
     transition: all 0.3s ease;
     cursor: pointer;
 
     &:hover {
         transform: translateY(-5px);
-        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        box-shadow: var(--ec-shadow-2);
 
         .icon-wrapper {
             transform: scale(1.1);
@@ -126,18 +126,18 @@ section {
         font-size: 1.3rem;
         font-weight: 600;
         margin-bottom: 0.5rem;
-        color: #2c3e50;
+        color: var(--ec-accent-ink);
     }
 
     p {
-        color: #6c757d;
+        color: var(--ec-text-2);
         margin-bottom: 1.5rem;
     }
 
     .card-footer {
         padding: 1rem 1.5rem;
-        background: #f8f9fa;
-        border-top: 1px solid #eee;
+        background: var(--ec-surface-2);
+        border-top: 1px solid var(--ec-border);
 
         button {
             width: 100%;
@@ -157,25 +157,25 @@ section {
 }
 
 .color-1 {
-    background: linear-gradient(45deg, #FF6B6B, #FF8E8E);
+    background: var(--ec-danger);
 }
 
 .color-2 {
-    background: linear-gradient(45deg, #4ECDC4, #45B7AF);
+    background: var(--ec-accent);
 }
 
 .color-3 {
-    background: linear-gradient(45deg, #45B7AF, #2193b0);
+    background: var(--ec-accent);
 }
 
 .color-4 {
-    background: linear-gradient(45deg, #6DD5ED, #2193b0);
+    background: var(--ec-accent);
 }
 
 .color-5 {
-    background: linear-gradient(45deg, #A8E6CF, #4ECDC4);
+    background: var(--ec-accent);
 }
 
 .color-6 {
-    background: linear-gradient(45deg, #FFE66D, #FFD93D);
+    background: var(--ec-warning);
 }

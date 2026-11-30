@@ -1,6 +1,6 @@
 .dashboard-container {
     padding: 24px;
-    min-height: 100vh;
+    min-height: auto;
 }
 
 .header-title {
@@ -15,7 +15,7 @@
 
 .stats-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    box-shadow: var(--ec-shadow-2);
 }
 
 .card-header-custom {
@@ -49,23 +49,23 @@
 }
 
 .primary-card {
-    background: linear-gradient(135deg, #e6f7ff 0%, #f0f5ff 100%);
+    background: var(--ec-accent-soft);
 }
 
 .success-card {
-    background: linear-gradient(135deg, #f6ffed 0%, #e6fffb 100%);
+    background: var(--ec-success-soft);
 }
 
 .warning-card {
-    background: linear-gradient(135deg, #fff7e6 0%, #fff1f0 100%);
+    background: var(--ec-warning-soft);
 }
 
 .info-card {
-    background: linear-gradient(135deg, #e6fffb 0%, #f0f5ff 100%);
+    background: var(--ec-accent-soft);
 }
 
 .danger-card {
-    background: linear-gradient(135deg, #fff1f0 0%, #fff0f6 100%);
+    background: var(--ec-surface-2);
 }
 
 .icon-Card {

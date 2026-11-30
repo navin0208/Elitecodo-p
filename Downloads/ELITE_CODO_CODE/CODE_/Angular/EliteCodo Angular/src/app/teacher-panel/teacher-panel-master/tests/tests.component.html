@@ -1,4 +1,4 @@
-<section class="test-dashboard" [ngStyle]="{ 'background-color': http.getBackgroundColor() }">
+<section class="test-dashboard">
   <!-- Header with Statistics -->
   <div class="container-fluid py-4">
     <div class="row mb-4">
@@ -18,9 +18,9 @@
             <div class="rounded-circle d-flex align-items-center justify-content-center me-3" style="
                 width: 50px;
                 height: 50px;
-                background-color: rgba(24, 144, 255, 0.1);
+                background-color: color-mix(in srgb, var(--ec-accent) 10%, transparent);
               ">
-              <i nz-icon nzType="file-done" nzTheme="outline" style="color: #1890ff; font-size: 24px"></i>
+              <i nz-icon nzType="file-done" nzTheme="outline" style="color: var(--ec-accent-ink); font-size: 24px"></i>
             </div>
             <div>
               <h6 class="mb-1 text-muted">Total Tests</h6>
@@ -35,9 +35,9 @@
             <div class="rounded-circle d-flex align-items-center justify-content-center me-3" style="
                 width: 50px;
                 height: 50px;
-                background-color: rgba(82, 196, 26, 0.1);
+                background-color: color-mix(in srgb, var(--ec-success) 10%, transparent);
               ">
-              <i nz-icon nzType="check-circle" nzTheme="outline" style="color: #52c41a; font-size: 24px"></i>
+              <i nz-icon nzType="check-circle" nzTheme="outline" style="color: var(--ec-success); font-size: 24px"></i>
             </div>
             <div>
               <h6 class="mb-1 text-muted">Completed</h6>
@@ -54,9 +54,9 @@
             <div class="rounded-circle d-flex align-items-center justify-content-center me-3" style="
                 width: 50px;
                 height: 50px;
-                background-color: rgba(250, 173, 20, 0.1);
+                background-color: color-mix(in srgb, var(--ec-warning) 10%, transparent);
               ">
-              <i nz-icon nzType="clock-circle" nzTheme="outline" style="color: #faad14; font-size: 24px"></i>
+              <i nz-icon nzType="clock-circle" nzTheme="outline" style="color: var(--ec-warning); font-size: 24px"></i>
             </div>
             <div>
               <h6 class="mb-1 text-muted">Upcoming</h6>
@@ -73,9 +73,9 @@
             <div class="rounded-circle d-flex align-items-center justify-content-center me-3" style="
                 width: 50px;
                 height: 50px;
-                background-color: rgba(245, 34, 45, 0.1);
+                background-color: color-mix(in srgb, var(--ec-danger) 10%, transparent);
               ">
-              <i nz-icon nzType="user" nzTheme="outline" style="color: #f5222d; font-size: 24px"></i>
+              <i nz-icon nzType="user" nzTheme="outline" style="color: var(--ec-danger); font-size: 24px"></i>
             </div>
             <div>
               <h6 class="mb-1 text-muted">Students</h6>
@@ -171,7 +171,7 @@
           </div>
           <div class="col-md-2">
             <button class="btn btn-primary w-100 h-100" (click)="searchTests()"
-              style="background-color: #1890ff; border-color: #1890ff">
+              style="background-color: var(--ec-accent); border-color: var(--ec-accent)">
               <i nz-icon nzType="search" nzTheme="outline" class="me-2"></i>
               Search
             </button>
@@ -202,9 +202,9 @@
                   <div class="rounded-circle d-flex align-items-center justify-content-center me-3" style="
                       width: 40px;
                       height: 40px;
-                      background-color: #52c41a20;
+                      background-color: color-mix(in srgb, var(--ec-success) 13%, transparent);
                     ">
-                    <i nz-icon nzType="read" nzTheme="outline" style="color: #52c41a"></i>
+                    <i nz-icon nzType="read" nzTheme="outline" style="color: var(--ec-success)"></i>
                   </div>
                   <h5 class="card-title mb-0 text-truncate" title="{{ item.testName }}">
                     {{ item.testName }}
@@ -309,9 +309,9 @@
                   <div class="rounded-circle d-flex align-items-center justify-content-center me-3" style="
                       width: 40px;
                       height: 40px;
-                      background-color: #f5222d20;
+                      background-color: color-mix(in srgb, var(--ec-danger) 13%, transparent);
                     ">
-                    <i nz-icon nzType="file-text" nzTheme="outline" style="color: #f5222d"></i>
+                    <i nz-icon nzType="file-text" nzTheme="outline" style="color: var(--ec-danger)"></i>
                   </div>
                   <h5 class="card-title mb-0 text-truncate" title="{{ item.testName }}">
                     {{ item.testName }}

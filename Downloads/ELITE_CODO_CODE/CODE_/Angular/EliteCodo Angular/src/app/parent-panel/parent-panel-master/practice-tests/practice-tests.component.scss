@@ -1,19 +1,19 @@
 section {
-    position: absolute;
+    position: relative;
     width: 100%;
 }
 /* practice-test-report.component.scss */
 .practice-test-container {
-    min-height: 100vh;
-    // background: #f8f9fa;
+    min-height: auto;
+    // background: var(--ec-surface-2);
     
     .hero-section {
-      background: linear-gradient(135deg, #1890ff 0%, #096dd9 100%);
+      background: var(--ec-accent);
       padding: 40px;
       color: white;
       border-radius: 0 0 20px 20px;
       margin-bottom: 30px;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      box-shadow: var(--ec-shadow-2);
   
       .hero-title {
         font-size: 32px;
@@ -29,7 +29,7 @@ section {
       }
   
       .filter-container {
-        background: rgba(255, 255, 255, 0.1);
+        background: color-mix(in srgb, var(--ec-surface) 10%, transparent);
         padding: 16px;
         border-radius: 12px;
         backdrop-filter: blur(10px);
@@ -46,7 +46,7 @@ section {
         
         &:hover {
           transform: translateY(-5px);
-          box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+          box-shadow: var(--ec-shadow-2);
         }
   
         .metric-content {
@@ -60,7 +60,7 @@ section {
             border-radius: 12px;
             
             i {
-              color: #1890ff;
+              color: var(--ec-accent-ink);
             }
           }
   
@@ -70,13 +70,13 @@ section {
             h3 {
               font-size: 16px;
               margin-bottom: 12px;
-              color: #8c8c8c;
+              color: var(--ec-text-3);
             }
   
             .big-number {
               font-size: 36px;
               font-weight: 600;
-              color: #262626;
+              color: var(--ec-text);
               margin-bottom: 8px;
             }
   
@@ -85,15 +85,15 @@ section {
               margin: 0;
   
               &.positive {
-                color: #52c41a;
+                color: var(--ec-success);
               }
   
               &.negative {
-                color: #f5222d;
+                color: var(--ec-danger);
               }
   
               &.neutral {
-                color: #faad14;
+                color: var(--ec-warning);
               }
   
               i {
@@ -113,7 +113,7 @@ section {
   
         ::ng-deep .ant-card-head {
           padding: 16px 24px;
-          border-bottom: 1px solid #f0f0f0;
+          border-bottom: 1px solid var(--ec-border);
   
           .ant-card-head-title {
             font-size: 16px;
@@ -133,7 +133,7 @@ section {
   
           .test-name {
             font-weight: 500;
-            color: #262626;
+            color: var(--ec-text);
           }
   
           .performance-cell {
@@ -141,7 +141,7 @@ section {
   
             small {
               display: block;
-              color: #8c8c8c;
+              color: var(--ec-text-3);
               margin-top: 4px;
             }
           }
@@ -166,14 +166,14 @@ section {
         min-width: 160px;
         
         .ant-select-selector {
-          background: rgba(255, 255, 255, 0.2) !important;
+          background: color-mix(in srgb, var(--ec-surface) 20%, transparent) !important;
           border: none !important;
           color: white !important;
         }
       }
   
       .ant-picker {
-        background: rgba(255, 255, 255, 0.2);
+        background: color-mix(in srgb, var(--ec-surface) 20%, transparent);
         border: none;
         color: white;
   

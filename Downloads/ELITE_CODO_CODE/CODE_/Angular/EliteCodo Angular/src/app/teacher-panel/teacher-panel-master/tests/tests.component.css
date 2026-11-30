@@ -1,13 +1,13 @@
 .test-dashboard {
-  min-height: 100vh;
-  font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  min-height: auto;
+  font-family: var(--ec-font);
   padding: 20px 0;
   position: absolute;
   
 }
 
 .dashboard-title {
-  color: #1890ff;
+  color: var(--ec-accent-ink);
   font-weight: 700;
   font-size: 2rem;
 }
@@ -21,12 +21,12 @@
 .test-type-card {
   cursor: pointer;
   overflow: hidden;
-  border: 1px solid rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--ec-border);
 }
 
 .test-type-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1) !important;
+  box-shadow: var(--ec-shadow-2) !important;
 }
 
 .test-type-card .card-body {
@@ -56,17 +56,17 @@
 }
 
 .page-item.active .page-link {
-  background-color: #1890ff;
-  border-color: #1890ff;
+  background-color: var(--ec-accent);
+  border-color: var(--ec-accent);
 }
 
 .page-link {
-  color: #1890ff;
+  color: var(--ec-accent-ink);
   cursor: pointer;
 }
 
 .page-link:hover {
-  color: #096dd9;
+  color: var(--ec-accent-ink);
 }
 
 .form-floating>.form-control,
@@ -83,39 +83,39 @@
 }
 
 button.btn-primary {
-  background-color: #1890ff;
-  border-color: #1890ff;
+  background-color: var(--ec-accent);
+  border-color: var(--ec-accent);
 }
 
 button.btn-primary:hover {
-  background-color: #096dd9;
-  border-color: #096dd9;
+  background-color: var(--ec-accent);
+  border-color: var(--ec-accent);
 }
 
 button.btn-outline-primary {
-  color: #1890ff;
-  border-color: #1890ff;
+  color: var(--ec-accent-ink);
+  border-color: var(--ec-accent);
 }
 
 button.btn-outline-primary:hover {
-  background-color: #1890ff;
-  border-color: #1890ff;
+  background-color: var(--ec-accent);
+  border-color: var(--ec-accent);
 }
 
 button.btn-outline-secondary {
-  color: #6c757d;
-  border-color: #6c757d;
+  color: var(--ec-text-2);
+  border-color: var(--ec-text-3);
 }
 
 button.btn-outline-secondary:hover {
-  background-color: #6c757d;
-  border-color: #6c757d;
+  background-color: var(--ec-text-3);
+  border-color: var(--ec-text-3);
   color: white;
 }
 
 .card-header {
   padding: 1rem 1.25rem;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  border-bottom: 1px solid var(--ec-border);
 }
 
 /* Empty state styling */
@@ -129,7 +129,7 @@ button.btn-outline-secondary:hover {
 
 /* Test card hover effect */
 .card:hover {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--ec-shadow-2);
 }
 
 /* Responsive adjustments */
@@ -176,10 +176,10 @@ button.btn-outline-secondary:hover {
 }
 
 .page-item.disabled .page-link {
-  color: #6c757d;
+  color: var(--ec-text-2);
   pointer-events: none;
-  background-color: #fff;
-  border-color: #dee2e6;
+  background-color: var(--ec-surface);
+  border-color: var(--ec-border);
 }
 
 .page-link {
@@ -203,38 +203,38 @@ button.btn-outline-secondary:hover {
 
 /* Card shadow effect */
 .shadow-sm {
-  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+  box-shadow: var(--ec-shadow-1);
 }
 
 /* Reschedule button styling */
 .btn-outline-warning {
-  color: #faad14;
-  border-color: #faad14;
+  color: var(--ec-warning);
+  border-color: var(--ec-warning);
 }
 
 .btn-outline-warning:hover {
-  background-color: #faad14;
-  border-color: #faad14;
+  background-color: var(--ec-warning);
+  border-color: var(--ec-warning);
   color: white;
 }
 
 .btn-outline-warning:focus {
-  box-shadow: 0 0 0 0.25rem rgba(250, 173, 20, 0.25);
+  box-shadow: var(--ec-focus);
 }
 
 /* Modal styling */
 .modal-header {
-  background-color: #f8f9fa;
-  border-bottom: 1px solid #dee2e6;
+  background-color: var(--ec-surface-2);
+  border-bottom: 1px solid var(--ec-border);
 }
 
 .modal-title {
-  color: #1890ff;
+  color: var(--ec-accent-ink);
   font-weight: 600;
 }
 
 .modal-footer {
-  border-top: 1px solid #dee2e6;
+  border-top: 1px solid var(--ec-border);
   padding: 1rem;
 }
 
@@ -245,7 +245,7 @@ button.btn-outline-secondary:hover {
 }
 
 .form-control-plaintext {
-  background-color: #f8f9fa;
+  background-color: var(--ec-surface-2);
   padding: 0.375rem 0.75rem;
   border-radius: 0.25rem;
   margin-bottom: 0;
@@ -253,9 +253,9 @@ button.btn-outline-secondary:hover {
 
 /* Alert styling */
 .alert-warning {
-  background-color: #fff3cd;
-  border-color: #ffe69c;
-  color: #856404;
+  background-color: var(--ec-warning-soft);
+  border-color: var(--ec-warning);
+  color: var(--ec-warning);
   font-size: 0.9rem;
   padding: 0.5rem;
   margin-top: 0.5rem;

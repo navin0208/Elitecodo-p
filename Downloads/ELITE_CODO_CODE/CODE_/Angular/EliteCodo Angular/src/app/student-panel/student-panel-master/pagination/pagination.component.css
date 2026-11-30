@@ -3,9 +3,9 @@
     justify-content: space-between;
     align-items: center;
     padding: 1rem;
-    background: white;
+    background: var(--ec-surface);
     border-radius: 8px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    box-shadow: var(--ec-shadow-1);
     margin: 2rem 0;
 }
 
@@ -16,8 +16,8 @@
 }
 
 .pagination-btn {
-    background: white;
-    border: 2px solid #e2e8f0;
+    background: var(--ec-surface);
+    border: 2px solid var(--ec-accent-soft-2);
     border-radius: 8px;
     padding: 0.5rem 1rem;
     cursor: pointer;
@@ -25,8 +25,8 @@
 }
 
 .pagination-btn:hover:not(.disabled) {
-    background: #f8fafc;
-    border-color: #94a3b8;
+    background: var(--ec-surface-2);
+    border-color: var(--ec-accent);
 }
 
 .pagination-btn.disabled {
@@ -43,25 +43,25 @@
     min-width: 40px;
     height: 40px;
     border: none;
-    background: white;
+    background: var(--ec-surface);
     border-radius: 8px;
     cursor: pointer;
     transition: all 0.3s ease;
 }
 
 .page-number:hover:not(.active) {
-    background: #f8fafc;
+    background: var(--ec-surface-2);
 }
 
 .page-number.active {
-    background: #3b82f6;
+    background: var(--ec-accent);
     color: white;
     font-weight: bold;
 }
 
 .items-per-page select {
     padding: 0.5rem;
-    border: 2px solid #e2e8f0;
+    border: 2px solid var(--ec-accent-soft-2);
     border-radius: 8px;
     outline: none;
     cursor: pointer;
@@ -69,7 +69,7 @@
 }
 
 .items-per-page select:hover {
-    border-color: #94a3b8;
+    border-color: var(--ec-accent);
 }
 
 .items-per-page {
@@ -80,10 +80,10 @@
 
 .items-select {
     padding: 0.5rem;
-    border: 2px solid #e2e8f0;
+    border: 2px solid var(--ec-accent-soft-2);
     border-radius: 8px;
-    background: white;
-    color: #1e293b;
+    background: var(--ec-surface);
+    color: var(--ec-accent-ink);
     font-weight: 500;
     cursor: pointer;
     transition: all 0.2s ease;
@@ -91,7 +91,7 @@
 }
 
 .items-select:hover {
-    border-color: #94a3b8;
+    border-color: var(--ec-accent);
 }
 
 /* Responsive Styles */

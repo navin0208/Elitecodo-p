@@ -1,12 +1,12 @@
-<section [ngStyle]="{ 'background-color':http.getBackgroundColor()}">
+<section>
     <div class="container mt-4">
         <!-- Header Stats Cards -->
         <div class="row mb-4">
             <div class="col-md-3">
                 <nz-card class="stats-card" [nzBordered]="false">
                     <div class="d-flex align-items-center">
-                        <div class="stats-icon" style="background: #e6f7ff;">
-                            <i nz-icon nzType="team" nzTheme="outline" style="color: #1890ff;"></i>
+                        <div class="stats-icon" style="background: var(--ec-accent-soft);">
+                            <i nz-icon nzType="team" nzTheme="outline" style="color: var(--ec-accent-ink);"></i>
                         </div>
                         <div class="ms-3">
                             <p class="mb-0 text-muted">Total Students</p>
@@ -18,8 +18,8 @@
             <div class="col-md-3">
                 <nz-card class="stats-card" [nzBordered]="false">
                     <div class="d-flex align-items-center">
-                        <div class="stats-icon" style="background: #f6ffed;">
-                            <i nz-icon nzType="user" nzTheme="outline" style="color: #52c41a;"></i>
+                        <div class="stats-icon" style="background: var(--ec-success-soft);">
+                            <i nz-icon nzType="user" nzTheme="outline" style="color: var(--ec-success);"></i>
                         </div>
                         <div class="ms-3">
                             <p class="mb-0 text-muted">Total Parents</p>
@@ -31,8 +31,8 @@
             <div class="col-md-3">
                 <nz-card class="stats-card" [nzBordered]="false">
                     <div class="d-flex align-items-center">
-                        <div class="stats-icon" style="background: #fff7e6;">
-                            <i nz-icon nzType="book" nzTheme="outline" style="color: #fa8c16;"></i>
+                        <div class="stats-icon" style="background: var(--ec-warning-soft);">
+                            <i nz-icon nzType="book" nzTheme="outline" style="color: var(--ec-warning);"></i>
                         </div>
                         <div class="ms-3">
                             <p class="mb-0 text-muted">Total Questions</p>
@@ -44,8 +44,8 @@
             <div class="col-md-3">
                 <nz-card class="stats-card" [nzBordered]="false">
                     <div class="d-flex align-items-center">
-                        <div class="stats-icon" style="background: #f9f0ff;">
-                            <i nz-icon nzType="calendar" nzTheme="outline" style="color: #722ed1;"></i>
+                        <div class="stats-icon" style="background: var(--ec-surface-2);">
+                            <i nz-icon nzType="calendar" nzTheme="outline" style="color: var(--ec-accent-ink);"></i>
                         </div>
                         <div class="ms-3">
                             <p class="mb-0 text-muted">Test</p>
@@ -116,30 +116,30 @@
                                     </td>
                                     <td>
 
-                                        <button style="color: #1976d2;" type="button" class="btn " title="Edit student"
+                                        <button style="color: var(--ec-accent-ink);" type="button" class="btn " title="Edit student"
                                             (click)="edit('student',data.id,myDialog)">
                                             <i class="fa fa-pencil-square"></i>
                                         </button>
-                                        <button style="color: #17a2b8;" type="button" class="btn mx-1"
+                                        <button style="color: var(--ec-accent-ink);" type="button" class="btn mx-1"
                                             title="Access Management" (click)="seeStandard(data.id)">
                                             <i class="fa fa-plus-circle" aria-hidden="true"></i>
                                         </button>
-                                        <button style="color: #3bd643;" type="button" class="btn " title="Manage Parent"
+                                        <button style="color: var(--ec-success);" type="button" class="btn " title="Manage Parent"
                                             (click)="seeParent(data.id,data.firstName,data.lastName,data.parentStatus)">
                                             <i class="fa fa-address-card" aria-hidden="true"></i>
                                         </button>
                                         <button *ngIf="data.status === 'inactive'"
-                                            style="background: #28a745;color: white;" type="button" class="btn mx-1"
+                                            style="background: var(--ec-success);color: white;" type="button" class="btn mx-1"
                                             title="Activate Teacher" (click)="updateStatus(data.id, true)">
                                             <i class="fa fa-check-circle" aria-hidden="true"></i> Activate
                                         </button>
 
                                         <button *ngIf="data.status === 'Active'"
-                                            style="background: #dc3545;color: white;" type="button" class="btn mx-1"
+                                            style="background: var(--ec-danger);color: white;" type="button" class="btn mx-1"
                                             title="Deactivate Teacher" (click)="updateStatus(data.id, false)">
                                             <i class="fa fa-times-circle" aria-hidden="true"></i> Deactivate
                                         </button>
-                                        <button style="color: #ce0707;" type="button" class="btn mx-1"
+                                        <button style="color: var(--ec-danger);" type="button" class="btn mx-1"
                                             title="Delete student" (click)="deleteStudent(data.id)">
                                             <i class="fa fa-trash" aria-hidden="true"></i>
                                         </button>
@@ -280,7 +280,7 @@
 
                                 <!-- Password -->
 
-                                <label class="d-block" style="color: rgb(161, 154, 154); "
+                                <label class="d-block" style="color: var(--ec-text-3); "
                                     *ngIf="passwordStatus">Password should be
                                     atleast 8 characters
                                     with atleast one number and one special character.</label>

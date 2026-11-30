@@ -1,4 +1,4 @@
-<section [ngStyle]="{ 'background-color':http.getBackgroundColor()}" *ngIf="!isMobile()">
+<section *ngIf="!isMobile()">
     <div class="advanced-navigation-container">
         <div class="navigation-sidebar">
             <div class="standard-selector">
@@ -157,7 +157,7 @@
 
 
 
-<section [ngStyle]="{ 'background-color': http.getBackgroundColor() }" *ngIf="isMobile()">
+<section *ngIf="isMobile()">
     <!-- Mobile Header -->
     <div class="mobile-header">
         <button class="menu-button" (click)="toggleSidebar()">

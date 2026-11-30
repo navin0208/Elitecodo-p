@@ -36,7 +36,7 @@
 
 /* Error State */
 .is-invalid .form-control {
-    border-color: red;
+    border-color: var(--ec-danger);
 }
 
 /* Additional Styles */
