@@ -101,11 +101,11 @@
 
             <!-- Column 2 -->
             <div class="column-2">
-                <div class="question-content" [innerHTML]="question.question"></div>
+                <div class="question-content" [ecMath]="question.question"></div>
                 <div class="options-grid">
                     <div class="option-wrapper">
                         <span class="option-label">Option A.</span>
-                        <div class="option" [innerHTML]="question.option1"
+                        <div class="option" [ecMath]="question.option1"
                             [class.correct-answer]="isCorrectAnswer(question.multiAnswers, 'option1')"
                             [class.user-selected]="isUserSelected(question.userSelectedOptions, 'option1')"
                             [class.incorrect-selection]="isIncorrectSelection(question.userSelectedOptions, question.multiAnswers, 'option1')">
@@ -113,7 +113,7 @@
                     </div>
                     <div class="option-wrapper">
                         <span class="option-label">Option B.</span>
-                        <div class="option" [innerHTML]="question.option2"
+                        <div class="option" [ecMath]="question.option2"
                             [class.correct-answer]="isCorrectAnswer(question.multiAnswers, 'option2')"
                             [class.user-selected]="isUserSelected(question.userSelectedOptions, 'option2')"
                             [class.incorrect-selection]="isIncorrectSelection(question.userSelectedOptions, question.multiAnswers, 'option2')">
@@ -121,7 +121,7 @@
                     </div>
                     <div class="option-wrapper">
                         <span class="option-label">Option C.</span>
-                        <div class="option" [innerHTML]="question.option3"
+                        <div class="option" [ecMath]="question.option3"
                             [class.correct-answer]="isCorrectAnswer(question.multiAnswers, 'option3')"
                             [class.user-selected]="isUserSelected(question.userSelectedOptions, 'option3')"
                             [class.incorrect-selection]="isIncorrectSelection(question.userSelectedOptions, question.multiAnswers, 'option3')">
@@ -129,7 +129,7 @@
                     </div>
                     <div class="option-wrapper">
                         <span class="option-label">Option D.</span>
-                        <div class="option" [innerHTML]="question.option4"
+                        <div class="option" [ecMath]="question.option4"
                             [class.correct-answer]="isCorrectAnswer(question.multiAnswers, 'option4')"
                             [class.user-selected]="isUserSelected(question.userSelectedOptions, 'option4')"
                             [class.incorrect-selection]="isIncorrectSelection(question.userSelectedOptions, question.multiAnswers, 'option4')">
@@ -167,7 +167,7 @@
                     <!-- Explanation -->
                     <div *ngIf="question.explanation">
                         <span class="explanation-title"><i class="fas fa-lightbulb"></i> Explanation:</span>
-                        <span [innerHTML]="question.explanation" class="explanation-content"></span>
+                        <span [ecMath]="question.explanation" class="explanation-content"></span>
                     </div>
 
                     <!-- ...Marks Display... -->

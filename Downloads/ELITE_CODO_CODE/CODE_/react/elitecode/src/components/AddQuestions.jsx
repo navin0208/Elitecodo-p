@@ -909,7 +909,7 @@ const AddQuestions = () => {
                       validateField('standardId', e.target.value)
                     }
                   >
-                    <option style={{ color: '#9ca3af' }} value=''>
+                    <option style={{ color: 'var(--ec-text-3)' }} value=''>
                       Select Standard
                     </option>
 

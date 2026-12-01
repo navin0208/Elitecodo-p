@@ -1,0 +1,5 @@
+declare module 'katex/dist/contrib/auto-render.mjs' {
+  const renderMathInElement: (element: HTMLElement, options?: Record<string, unknown>) => void;
+  export default renderMathInElement;
+}
+declare module 'katex/dist/contrib/mhchem.mjs';

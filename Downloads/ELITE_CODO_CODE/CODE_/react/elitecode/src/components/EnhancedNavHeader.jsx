@@ -59,16 +59,16 @@ const EnhancedNavHeader = () => {
     },
     navbar: {
       width: '100%',
-      backgroundColor: 'white',
-      borderBottom: '1px solid #E5E7EB',
+      backgroundColor: 'var(--ec-surface)',
+      borderBottom: '1px solid var(--ec-border)',
       position: 'sticky',
       top: 0,
       zIndex: 40,
     },
     navContent: {
-      maxWidth: '1024px',
+      maxWidth: '1280px',
       margin: '0 auto',
-      padding: '6px 35px',
+      padding: '0 24px',
     },
     navInner: {
       display: 'flex',
@@ -82,11 +82,11 @@ const EnhancedNavHeader = () => {
       gap: '0.75rem',
     },
     backButton: {
-      borderRadius: '10px',
+      borderRadius: 'var(--ec-radius)',
       padding: '0.5rem',
-      color: '#3B82F6',
+      color: 'var(--ec-accent)',
       transition: 'all 0.2s',
-      border: '1px solid #3B82F6',
+      border: '1px solid var(--ec-border-strong)',
       background: 'transparent',
       cursor: 'pointer',
       display: 'flex',
@@ -105,8 +105,8 @@ const EnhancedNavHeader = () => {
       width: '40px',
     },
     className: {
-      fontSize: '1.25rem',
-      fontWeight: 'bold',
+      fontSize: '1.05rem',
+      fontWeight: 700,
     },
     rightSection: {
       display: 'flex',
@@ -121,7 +121,7 @@ const EnhancedNavHeader = () => {
     },
     notificationButton: {
       padding: '0.5rem',
-      color: '#4B5563',
+      color: 'var(--ec-text-2)',
       background: 'transparent',
       border: 'none',
       cursor: 'pointer',
@@ -139,7 +139,7 @@ const EnhancedNavHeader = () => {
       fontSize: '0.75rem',
       fontWeight: 'bold',
       color: 'white',
-      backgroundColor: '#EF4444',
+      backgroundColor: 'var(--ec-danger)',
       borderRadius: '50%',
     },
     profileDropdown: {
@@ -164,7 +164,7 @@ const EnhancedNavHeader = () => {
       right: 0,
       marginTop: '0.5rem',
       width: '12rem',
-      backgroundColor: 'white',
+      backgroundColor: 'var(--ec-surface)',
       borderRadius: '0.375rem',
       boxShadow:
         '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)',
@@ -175,23 +175,23 @@ const EnhancedNavHeader = () => {
       display: 'block',
       padding: '0.5rem 1rem',
       fontSize: '0.875rem',
-      color: '#374151',
+      color: 'var(--ec-text)',
       textDecoration: 'none',
       cursor: 'pointer',
     },
     divider: {
-      borderTop: '1px solid #F3F4F6',
+      borderTop: '1px solid var(--ec-border)',
       margin: '0.25rem 0',
     },
     logoutButton: {
       display: 'flex',
       alignItems: 'center',
       gap: '0.25rem',
-      backgroundColor: 'white',
-      color: '#EF4444',
-      border: '1px solid #EF4444',
+      backgroundColor: 'var(--ec-surface)',
+      color: 'var(--ec-danger)',
+      border: '1px solid var(--ec-border-strong)',
       padding: '0.5rem 1rem',
-      borderRadius: '10px',
+      borderRadius: 'var(--ec-radius)',
       transition: 'all 0.2s',
       cursor: 'pointer',
     },
@@ -205,22 +205,22 @@ const EnhancedNavHeader = () => {
     const logoutButton = document.getElementById('logoutButton');
     if (backButton) {
       backButton.addEventListener('mouseover', () => {
-        backButton.style.backgroundColor = '#3B82F6';
-        backButton.style.color = 'white';
+        backButton.style.backgroundColor = 'var(--ec-accent)';
+        backButton.style.color = 'var(--ec-text)';
       });
       backButton.addEventListener('mouseout', () => {
         backButton.style.backgroundColor = 'transparent';
-        backButton.style.color = '#3B82F6';
+        backButton.style.color = 'var(--ec-accent)';
       });
     }
     if (logoutButton) {
       logoutButton.addEventListener('mouseover', () => {
-        logoutButton.style.backgroundColor = '#EF4444';
-        logoutButton.style.color = 'white';
+        logoutButton.style.backgroundColor = 'var(--ec-danger)';
+        logoutButton.style.color = 'var(--ec-danger)';
       });
       logoutButton.addEventListener('mouseout', () => {
-        logoutButton.style.backgroundColor = 'white';
-        logoutButton.style.color = '#EF4444';
+        logoutButton.style.backgroundColor = 'var(--ec-surface)';
+        logoutButton.style.color = 'var(--ec-danger)';
       });
     }
     // Media query for responsive design

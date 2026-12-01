@@ -1153,7 +1153,7 @@ const ViewQuestions = () => {
                               }
                             >
                               <option
-                                style={{ color: '#9ca3af' }}
+                                style={{ color: 'var(--ec-text-3)' }}
                                 value=''
                               >
                                 Select Standard

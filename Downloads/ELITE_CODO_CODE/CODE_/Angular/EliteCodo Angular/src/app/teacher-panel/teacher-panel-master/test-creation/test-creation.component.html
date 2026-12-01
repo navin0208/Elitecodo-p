@@ -139,20 +139,20 @@
       <div *ngIf="questionObj.question.length > 0" class="question-preview">
         <div class="question-text">
           <strong>Q{{ questionObj.index + 1 }}.</strong>
-          <span [innerHTML]="questionObj.question"></span>
+          <span [ecMath]="questionObj.question"></span>
         </div>
         <div class="options-grid">
           <div class="option-item">
-            <strong>1.</strong> <span [innerHTML]="questionObj.option1"></span>
+            <strong>1.</strong> <span [ecMath]="questionObj.option1"></span>
           </div>
           <div class="option-item">
-            <strong>2.</strong> <span [innerHTML]="questionObj.option2"></span>
+            <strong>2.</strong> <span [ecMath]="questionObj.option2"></span>
           </div>
           <div class="option-item">
-            <strong>3.</strong> <span [innerHTML]="questionObj.option3"></span>
+            <strong>3.</strong> <span [ecMath]="questionObj.option3"></span>
           </div>
           <div class="option-item">
-            <strong>4.</strong> <span [innerHTML]="questionObj.option4"></span>
+            <strong>4.</strong> <span [ecMath]="questionObj.option4"></span>
           </div>
         </div>
         <div class="answer-section">
@@ -164,7 +164,7 @@
           </div>
           <div class="explanation">
             <strong>Explanation:</strong>
-            <span [innerHTML]="questionObj.explanation"></span>
+            <span [ecMath]="questionObj.explanation"></span>
           </div>
         </div>
       </div>

@@ -55,31 +55,31 @@
                 </div>
 
                 <!-- Question Content -->
-                <div class="question-content" [innerHTML]="question.question"></div>
+                <div class="question-content" [ecMath]="question.question"></div>
                 
                 <!-- Options Grid -->
                 <div class="options-grid">
                     <div class="option-wrapper">
                         <span class="option-label">Option A.</span>
-                        <div class="option" [innerHTML]="question.option1"
+                        <div class="option" [ecMath]="question.option1"
                             [class.correct-answer]="isCorrectAnswer(question.multiAnswers, 'option1')">
                         </div>
                     </div>
                     <div class="option-wrapper">
                         <span class="option-label">Option B.</span>
-                        <div class="option" [innerHTML]="question.option2"
+                        <div class="option" [ecMath]="question.option2"
                             [class.correct-answer]="isCorrectAnswer(question.multiAnswers, 'option2')">
                         </div>
                     </div>
                     <div class="option-wrapper">
                         <span class="option-label">Option C.</span>
-                        <div class="option" [innerHTML]="question.option3"
+                        <div class="option" [ecMath]="question.option3"
                             [class.correct-answer]="isCorrectAnswer(question.multiAnswers, 'option3')">
                         </div>
                     </div>
                     <div class="option-wrapper">
                         <span class="option-label">Option D.</span>
-                        <div class="option" [innerHTML]="question.option4"
+                        <div class="option" [ecMath]="question.option4"
                             [class.correct-answer]="isCorrectAnswer(question.multiAnswers, 'option4')">
                         </div>
                     </div>
@@ -119,13 +119,13 @@
                     <!-- Explanation -->
                     <div *ngIf="question.explanation">
                         <span class="explanation-title"><i class="fas fa-lightbulb"></i> Explanation:</span>
-                        <span [innerHTML]="question.explanation" class="explanation-content"></span>
+                        <span [ecMath]="question.explanation" class="explanation-content"></span>
                     </div>
 
                     <!-- Solution -->
                     <div *ngIf="question.solution">
                         <span class="solution-title"><i class="fas fa-check-circle"></i> Solution:</span>
-                        <span [innerHTML]="question.solution" class="solution-content"></span>
+                        <span [ecMath]="question.solution" class="solution-content"></span>
                     </div>
                 </div>
             </div>

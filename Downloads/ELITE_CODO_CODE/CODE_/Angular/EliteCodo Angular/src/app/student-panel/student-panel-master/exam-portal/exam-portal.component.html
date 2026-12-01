@@ -33,14 +33,14 @@
         </button>
       </div>
 
-      <div class="xp-q__text" [innerHTML]="sanitizeHtml(currentQuestion.question)"></div>
+      <div class="xp-q__text" [ecMath]="sanitizeHtml(currentQuestion.question)"></div>
       <p class="xp-q__multi" *ngIf="isMultiSelectQuestion()">More than one answer can be right. Select all that apply.</p>
 
       <div class="xp-opts" role="group" aria-label="Options">
         <button type="button" *ngFor="let optionNum of [1, 2, 3, 4]; let i = index" class="xp-opt" [class.on]="isChosen(i)"
           [class.multi]="isMultiSelectQuestion()" (click)="selectAnswer(i)" [attr.aria-pressed]="isChosen(i)">
           <span class="xp-opt__key">{{ letters[i] }}</span>
-          <span class="xp-opt__text" [innerHTML]="sanitizeHtml(currentQuestion['option' + optionNum])"></span>
+          <span class="xp-opt__text" [ecMath]="sanitizeHtml(currentQuestion['option' + optionNum])"></span>
         </button>
       </div>
 

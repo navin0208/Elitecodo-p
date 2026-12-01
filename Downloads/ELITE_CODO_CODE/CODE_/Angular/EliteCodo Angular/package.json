@@ -28,6 +28,7 @@
     "html2pdf.js": "^0.10.2",
     "jquery": "^3.7.1",
     "jspdf": "^2.5.2",
+    "katex": "^0.16.25",
     "ng-zorro-antd": "^16.2.2",
     "ng2-pdf-viewer": "^10.4.0",
     "ngx-echarts": "^19.0.0",

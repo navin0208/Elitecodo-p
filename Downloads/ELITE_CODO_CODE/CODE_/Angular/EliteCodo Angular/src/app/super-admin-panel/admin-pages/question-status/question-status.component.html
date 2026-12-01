@@ -20,33 +20,33 @@
 
     <!-- Column 2 -->
     <div class="column-2">
-      <div class="question-content" [innerHTML]="question.question"></div>
+      <div class="question-content" [ecMath]="question.question"></div>
 
       <div class="options-grid">
         <div class="option-wrapper">
           <span class="option-label">Option A.</span>
-          <div class="option" [innerHTML]="question.option1"
+          <div class="option" [ecMath]="question.option1"
             [class.correct-answer]="isCorrectAnswer(question.multiAnswers, 1)"></div>
         </div>
         <div class="option-wrapper">
           <span class="option-label">Option B.</span>
-          <div class="option" [innerHTML]="question.option2"
+          <div class="option" [ecMath]="question.option2"
             [class.correct-answer]="isCorrectAnswer(question.multiAnswers, 2)"></div>
         </div>
         <div class="option-wrapper">
           <span class="option-label">Option C.</span>
-          <div class="option" [innerHTML]="question.option3"
+          <div class="option" [ecMath]="question.option3"
             [class.correct-answer]="isCorrectAnswer(question.multiAnswers, 3)"></div>
         </div>
         <div class="option-wrapper">
           <span class="option-label">Option D.</span>
-          <div class="option" [innerHTML]="question.option4"
+          <div class="option" [ecMath]="question.option4"
             [class.correct-answer]="isCorrectAnswer(question.multiAnswers, 4)"></div>
         </div>
       </div>
 
       <div class="metadata">
-        <div>Explanation: <span [innerHTML]="question.explanation"></span></div>
+        <div>Explanation: <span [ecMath]="question.explanation"></span></div>
         <div class="text-capitalize">
           Exam: {{ question.entranceExamName }}
           <span>

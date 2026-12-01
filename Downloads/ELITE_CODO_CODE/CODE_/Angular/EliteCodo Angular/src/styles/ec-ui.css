@@ -709,3 +709,46 @@ td:has([data-ec-act]) {
   background: var(--ec-surface) !important;
   box-shadow: -10px 0 10px -10px rgba(20, 16, 12, 0.18);
 }
+
+/* ================= Question content with equations (ecMath) ================= */
+.ec-math {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overflow-wrap: anywhere;
+}
+span.ec-math,
+.ec-math:is(span) { display: inline-block; vertical-align: top; }
+.ec-math p { margin: 0 0 0.5em; }
+.ec-math p:last-child { margin-bottom: 0; }
+.ec-math img { max-width: 100%; height: auto; }
+.ec-math .katex { font-size: 1.08em; text-rendering: auto; }
+.ec-math .katex-display {
+  margin: 0.55em 0;
+  padding: 0.2em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.ec-math .katex-display > .katex { white-space: nowrap; }
+.ec-math table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: 0.5em 0;
+}
+.ec-math th,
+.ec-math td {
+  border: 1px solid var(--ec-border-strong);
+  padding: 0.35rem 0.6rem;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: inherit;
+  font-weight: inherit;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+}
+.ec-math .katex-error { color: var(--ec-danger); font-family: var(--ec-font); }
